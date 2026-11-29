@@ -1,5 +1,5 @@
 /* wanted.js — ওয়ান্টেড লেভেল (ঢাকা ও কাপ্তাই): ধাক্কা বাড়লে পুলিশ → বাহিনী → হেলিকপ্টার/নৌ-পুলিশ.
-   পালানোর উপায়: সেফ হাউস (মানচিত্রে বেগুনি চিহ্ন) অথবা চোখের আড়ালে থেকে টানা লুকানো.
+   পালানোর উপায়: আয়নাঘর (মানচিত্রে বেগুনি চিহ্ন) অথবা চোখের আড়ালে থেকে টানা লুকানো.
    game1.js বদলানো হয়নি — শুধু crime(), gameTick(), hud(), drawMini(), endTrip()-এ হুক। */
 (function(){
 if(window.__BPW||typeof G==='undefined'||typeof S==='undefined'||typeof sc==='undefined'||typeof THREE==='undefined'||!window.BPJ_T)return;
@@ -191,7 +191,7 @@ function starsOf(){return Math.min(5,pedStar(W.ped)+Math.floor(W.cop/5))}
 function setStars(n){const o=W.stars;if(n===o)return;W.stars=n;if(n<=0)W.mp=null;if(n>o){W.mp={k:UK.filter(q=>q!=='boat'&&need(n)[q]>0),seen:new Set(W.units.concat(W.rbu))};toast(MSG[n],3.8);W.spT=0;if(o===0){W.nx=rnd(5.5,8);W.arr=W.nx}else W.nx=Math.min(W.nx,rnd(4,6))}else if(n===0){toast('🕶️ পুলিশ আপনাকে হারিয়ে ফেলেছে — ওয়ান্টেড শেষ!',3.4)}else toast('⭐ ওয়ান্টেড কমে '+bn(n)+'★ — '+LV[n],2.6)}
 function addHeat(k){if(k==='ped')W.ped++;else if(k==='cop')W.cop++;else return;W.cc=0;W.dec=0;setStars(starsOf())}
 function dropStar(){const n=starsOf();if(n<=0){W.ped=W.cop=0;return}if(W.cop>=5)W.cop-=5;else{const p=pedStar(W.ped);W.ped=p>1?TP[p-1]:0}setStars(starsOf());if(W.stars===0)W.ped=W.cop=0}
-/* ---------- সেফ হাউস ---------- */
+/* ---------- আয়নাঘর ---------- */
 function label(txt){const c=document.createElement('canvas');c.width=256;c.height=64;const x=c.getContext('2d');x.fillStyle='rgba(76,29,149,.92)';x.beginPath();x.roundRect?x.roundRect(2,4,252,56,14):x.rect(2,4,252,56);x.fill();x.fillStyle='#fff';x.font='800 28px "Hind Siliguri","Noto Sans Bengali",sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(txt,128,34);
 const m=new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false}),s=new THREE.Sprite(m);s.scale.set(9,2.25,1);s.userData.own=1;return s}
 function gIcon(glyph,col){const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');x.fillStyle='#fff';x.beginPath();x.arc(64,64,60,0,7);x.fill();x.fillStyle=col;x.beginPath();x.arc(64,64,52,0,7);x.fill();x.fillStyle='#fff';x.font='800 40px "Hind Siliguri","Noto Sans Bengali",sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(glyph,64,68);const m=new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthTest:false,depthWrite:false,sizeAttenuation:false,fog:false}),s=new THREE.Sprite(m);s.scale.set(.07,.07,1);s.renderOrder=999;s.userData.own=1;return s}
@@ -212,7 +212,7 @@ const rg=new THREE.Mesh(new THREE.RingGeometry(4.2,4.7,36),new THREE.MeshBasicMa
 add(new THREE.Mesh(geo(18,6.4,7),mat(0x7b8794)),0,3.2,-8);add(new THREE.Mesh(geo(18.6,.5,7.6),mat(0x37414f)),0,6.6,-8);
 add(new THREE.Mesh(geo(6,4.2,.2),mat(0xd9a21b)),0,2.1,-4.42);add(new THREE.Mesh(geo(6,.5,.22),mat(0x222428)),0,3.7,-4.4);
 for(const sx of[-1,1]){add(new THREE.Mesh(geo(.6,2.4,13),mat(0x8c8f94)),sx*12.2,1.2,2);add(new THREE.Mesh(geo(.3,5,.3),mat(0x333333)),sx*10,2.5,8);add(new THREE.Mesh(geo(1.2,.3,.6),mat(0xfff3b0)),sx*10,5.1,8)}
-const lb=label('সেফ হাউস');add(lb,0,9,-2);
+const lb=label('আয়নাঘর');add(lb,0,9,-2);
 g.position.set(x,0,z);g.rotation.y=ry;g.userData.own=1;sc.add(g);
 regB(x,z,ry,0,-8,18,7);regB(x,z,ry,-12.2,2,.6,13);regB(x,z,ry,12.2,2,.6,13);
 const gb2=gBeam(0x7c3aed),gi2=gIcon('🏠','#7c3aed');gb2.position.set(x,0,z);gi2.position.set(x,14,z);gb2.visible=gi2.visible=false;sc.add(gb2);sc.add(gi2);W.gar.push({x,z,g,bm:gb2,ic:gi2});return true}
@@ -221,9 +221,9 @@ for(const k in cells){const L=cells[k].sort((a,b)=>a[0]-b[0]).slice(0,16);let be
 function garTick(dt){W.gcd-=dt;W.gmsg-=dt;W.hid=W.hid||0;if(!W.gar){if(G.started)placeGar();return}
 const dmg=window.BPD?BPD.v:0;let inq=null;for(const q of W.gar){const d=dist(q.x,q.z,S.x,S.z);q.g.visible=d<650||W.stars>0;q.d=d;if(d<12.5)inq=q}
 const nr=W.gar.slice().sort((a,b)=>a.d-b.d);nr.forEach((q,i)=>{const on=W.stars>0?i<3&&q.d<2500:q.d<650;q.ic.visible=on;q.bm.visible=on&&q.d<800;if(on){const dx=q.x-S.x,dz=q.z-S.z,k=q.d>780?780/q.d:1;q.ic.position.set(S.x+dx*k,14+(1-k)*30,S.z+dz*k)}});
-if(inq&&W.stars>0){if(W.gcd>0){W.hz=null;W.hid=Math.max(0,W.hid-dt*2);if(W.gmsg<=0){W.gmsg=4;toast('🔒 সেফ হাউস এখন বন্ধ — '+bn(Math.ceil(W.gcd))+' সেকেন্ড পরে আসুন',2)}}
-else{W.hz=inq;W.hid+=dt;if(W.hid>=12){const fee=Math.min(Math.max(0,G.cash),500+W.stars*1500+Math.round(dmg*25));G.cash-=fee;W.hz=null;W.hid=0;W.ped=W.cop=W.dec=0;W.cc=99;setStars(0);clearAll();if(window.BPD)BPD.repair();W.gcd=45;toast('🏠 সেফ হাউস: পুলিশ আপনাকে হারিয়ে ফেলেছে, গাড়ি মেরামত — ফি '+money(fee),3.8)}}}
-else{W.hz=null;W.hid=Math.max(0,W.hid-dt*2);if(inq&&dmg>=10&&Math.abs(S.vf)<7&&W.gcd<=0){const fee=Math.min(Math.max(0,G.cash),500+Math.round(dmg*25));G.cash-=fee;if(window.BPD)BPD.repair();W.gcd=45;toast('🏠 সেফ হাউস: গাড়ি মেরামত হয়ে গেল — ফি '+money(fee),3)}}}
+if(inq&&W.stars>0){if(W.gcd>0){W.hz=null;W.hid=Math.max(0,W.hid-dt*2);if(W.gmsg<=0){W.gmsg=4;toast('🔒 আয়নাঘর এখন বন্ধ — '+bn(Math.ceil(W.gcd))+' সেকেন্ড পরে আসুন',2)}}
+else{W.hz=inq;W.hid+=dt;if(W.hid>=12){const fee=Math.min(Math.max(0,G.cash),500+W.stars*1500+Math.round(dmg*25));G.cash-=fee;W.hz=null;W.hid=0;W.ped=W.cop=W.dec=0;W.cc=99;setStars(0);clearAll();if(window.BPD)BPD.repair();W.gcd=45;toast('🏠 আয়নাঘর: পুলিশ আপনাকে হারিয়ে ফেলেছে, গাড়ি মেরামত — ফি '+money(fee),3.8)}}}
+else{W.hz=null;W.hid=Math.max(0,W.hid-dt*2);if(inq&&dmg>=10&&Math.abs(S.vf)<7&&W.gcd<=0){const fee=Math.min(Math.max(0,G.cash),500+Math.round(dmg*25));G.cash-=fee;if(window.BPD)BPD.repair();W.gcd=45;toast('🏠 আয়নাঘর: গাড়ি মেরামত হয়ে গেল — ফি '+money(fee),3)}}}
 /* ---------- সাইরেন ---------- */
 let ctx=null,osc=null,gn=null;
 function siren(near){if(near<=0){if(!ctx||!W.sOn)return;W.sOn=0}else W.sOn=1;try{if(!ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;ctx=new C();osc=ctx.createOscillator();osc.type='sawtooth';gn=ctx.createGain();gn.gain.value=0;const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1700;osc.connect(lp);lp.connect(gn);gn.connect(ctx.destination);osc.start()}
@@ -232,7 +232,7 @@ if(ctx.state==='suspended')ctx.resume();const t=ctx.currentTime,f=820+300*Math.s
 let pill=null,lastTxt='';
 function mkPill(){pill=document.createElement('div');pill.id='wn';pill.className='p';pill.style.cssText='right:8px;top:calc(var(--st) + 166px);font-size:13px;display:none;z-index:12;max-width:62vw;text-align:right';document.body.appendChild(pill)}
 function hudTick(){if(!pill)mkPill();if(!G.started||G.over||W.stars<=0){pill.style.display='none';lastTxt='';return}
-let t='🚨 '+'★'.repeat(W.stars)+'☆'.repeat(5-W.stars);if(W.bust>.2)t+=' · ⛓️ ধরা পড়ছেন '+bn(Math.min(100,Math.round(W.bust/(BT[W.stars]||4)*100)))+'%';else if(W.cc>10&&nearest()>75)t+=' · 🕶️ লুকিয়ে আছেন…';else t+=' · '+LV[W.stars];if(W.hz)t='🚨 '+'★'.repeat(W.stars)+'☆'.repeat(5-W.stars)+' · 🏠 সেফ হাউসে লুকিয়ে আছেন — '+bn(Math.max(1,Math.ceil(12-W.hid)))+' সেকেন্ড';else{let gd=1e9,gq=null;if(W.gar)for(const q of W.gar){const d=dist(q.x,q.z,S.x,S.z);if(d<gd){gd=d;gq=q}}if(gd<1e9){const rel=Math.atan2(gq.x-S.x,-(gq.z-S.z))-S.h,ai=((Math.round(rel/(Math.PI/4))%8)+8)%8;t+=' · 🏠 '+'↑↗→↘↓↙←↖'[ai]+' '}if(gd<1e9)t+=''+(gd>=1000?bn((gd/1000).toFixed(1))+' কিমি':bn(Math.round(gd))+' মি')}
+let t='🚨 '+'★'.repeat(W.stars)+'☆'.repeat(5-W.stars);if(W.bust>.2)t+=' · ⛓️ ধরা পড়ছেন '+bn(Math.min(100,Math.round(W.bust/(BT[W.stars]||4)*100)))+'%';else if(W.cc>10&&nearest()>75)t+=' · 🕶️ লুকিয়ে আছেন…';else t+=' · '+LV[W.stars];if(W.hz)t='🚨 '+'★'.repeat(W.stars)+'☆'.repeat(5-W.stars)+' · 🏠 আয়নাঘরে লুকিয়ে আছেন — '+bn(Math.max(1,Math.ceil(12-W.hid)))+' সেকেন্ড';else{let gd=1e9,gq=null;if(W.gar)for(const q of W.gar){const d=dist(q.x,q.z,S.x,S.z);if(d<gd){gd=d;gq=q}}if(gd<1e9){const rel=Math.atan2(gq.x-S.x,-(gq.z-S.z))-S.h,ai=((Math.round(rel/(Math.PI/4))%8)+8)%8;t+=' · 🏠 '+'↑↗→↘↓↙←↖'[ai]+' '}if(gd<1e9)t+=''+(gd>=1000?bn((gd/1000).toFixed(1))+' কিমি':bn(Math.round(gd))+' মি')}
 if(t!==lastTxt){lastTxt=t;pill.textContent=t;pill.style.color=W.stars>=4?'#ff6b6b':'#ffd166'}pill.style.display='block'}
 function mini(){const dmg=window.BPD?BPD.v:0;if(W.stars<=0&&dmg<20)return;if(!W.gar)return;const c=MC,ca=Math.cos(-S.h),sa=Math.sin(-S.h);c.save();c.translate(150,150);
 const P=(x,z)=>{const X=(x-S.x)*K,Y=(z-S.z)*K;let px=X*ca-Y*sa,py=X*sa+Y*ca;const r=Math.hypot(px,py),lim=132;if(r>lim){px*=lim/r;py*=lim/r}return[px,py]};
