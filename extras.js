@@ -50,10 +50,10 @@ for(const q of [[.3,.7],[-.3,.7],[.3,-.7],[-.3,-.7]])add(.2,.7,.2,d,q[0],.4,q[1]
 function tyre(){const g=new THREE.Group(),t=new THREE.Mesh(new THREE.CylinderGeometry(.55,.55,.35,12),MT(0x151515));t.rotation.x=Math.PI/2;t.position.y=.55;g.add(t);
 const f=new THREE.Mesh(new THREE.ConeGeometry(.32,1,6),new THREE.MeshBasicMaterial({color:0xff7a1a,transparent:true,opacity:.85,fog:false}));f.position.y=1.3;g.add(f);g.userData.own=1;g.userData.flame=f;sc.add(g);return g}
 function stumps(){const g=new THREE.Group();for(const x of[-.14,0,.14]){const m=new THREE.Mesh(new THREE.BoxGeometry(.04,.7,.04),MT(0xe8d9a0));m.position.set(x,.35,0);g.add(m)}g.userData.own=1;sc.add(g);return g}
-const EVT=KM?[['tour',1]]:[['wedding',.6],['hartal',.4]];
+const EVT=[];
 const EVN={cow:{n:'গরু',t:'🐄 সামনে গরু রাস্তায় — ঈদের আগেই হাট বসে গেছে!',col:'#8d6e63',ttl:130},cricket:{n:'ক্রিকেট',t:'🏏 রাস্তায় ক্রিকেট চলছে — আম্পায়ার কিন্তু ট্রাফিক পুলিশ নয়!',col:'#2e7d32',ttl:140},wedding:{n:'বরযাত্রী',t:'🎺 বরযাত্রী যাচ্ছে — বাজনা ও নাচে রাস্তা বন্ধ!',col:'#c2185b',ttl:150},hartal:{n:'হরতাল',t:'🔥 সামনে হরতাল — টায়ার জ্বলছে, ঝুঁকি নিলে নিজ দায়িত্বে!',col:'#e65100',ttl:75},tour:{n:'সেলফি',t:'📸 পর্যটকরা রাস্তায় সেলফি তুলছে — লেক দেখলে সবারই মাথা খারাপ!',col:'#1976d2',ttl:140}};
 function wpick(l){let t=0;for(const e of l)t+=e[1];let r=Math.random()*t;for(const e of l){r-=e[1];if(r<=0)return e[0]}return l[0][0]}
-function spawnEv(){const fx=Math.sin(S.h),fz=-Math.cos(S.h);let l=T.ring(S.x,S.z,230,430,fx,fz);if(!l.length)l=T.ring(S.x,S.z,120,700,fx,fz);if(!l.length){X.evCd=20;return}
+function spawnEv(){if(!EVT.length){X.evCd=1e9;return}const fx=Math.sin(S.h),fz=-Math.cos(S.h);let l=T.ring(S.x,S.z,230,430,fx,fz);if(!l.length)l=T.ring(S.x,S.z,120,700,fx,fz);if(!l.length){X.evCd=20;return}
 let tot=0;for(const e of l)tot+=e[1];let r=Math.random()*tot,p=l[l.length-1][0];for(const e of l){r-=e[1];if(r<=0){p=e[0];break}}
 const type=wpick(EVT),I=EVN[type],ux=p[2],uz=p[3],nx=-uz,nz=ux,w=p[5],ry=Math.atan2(ux,uz);
 const ev={type,I,x:p[0],z:p[1],age:0,ttl:I.ttl,objs:[],its:[],ico:icon(I.n,I.col),said:0};

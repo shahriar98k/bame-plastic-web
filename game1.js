@@ -1126,7 +1126,7 @@ else if(o.fill&&(d>20||full)){if(full)toast(bpk('fc'),3.4);o.fill=0}}}}
 
 /* what you drive: each vehicle has its own speed, weight, size, camera, passengers and fares */
 const PCFG={
-bus:{kind:'bus',n:'বাস',em:'🚌',models:['B','A'],top:22,acc:5.2,pullA:7.5,pullTop:30,drag:.0018,brk:9,steer:.55,ol:3.4,hw:1.3,co:2.8,cd:22,ch:21,la:26,ly:0,sr:9.2,ly2:1.5,cap:3,f0:.5,use:1,pm:40,p0:14,fare:30,cab:[.1,2.55,-.9],cabL:[.1,2.3,-30],mass:19.8,ex:[-.95,.55,3.95],bl:21,info:'৪০ যাত্রী · ধীরে চলে, ভারী'},
+bus:{kind:'bus',n:'বাস',em:'🚌',models:['B','A'],top:22,acc:5.2,pullA:7.5,pullTop:30,drag:.0018,brk:9,steer:.55,ol:3.4,hw:1.3,co:2.8,cd:18,ch:17,la:24,ly:0,sr:9.2,ly2:1.5,cap:3,f0:.5,use:1,pm:40,p0:14,fare:30,cab:[.1,2.55,-.9],cabL:[.1,2.3,-30],mass:19.8,ex:[-.95,.55,3.95],bl:21,info:'৪০ যাত্রী · ধীরে চলে, ভারী'},
 rick:{kind:'rick',n:'টেসলা প্রো',em:'🛺',models:['rick'],top:7.5,acc:2.4,pullA:3.6,pullTop:11,drag:.004,brk:5,steer:.8,ol:1.0,hw:.75,co:1.0,cd:5.2,ch:2.9,la:6,ly:1,sr:5.2,ly2:1,cap:3,f0:3,use:0,pm:2,p0:1,fare:60,cab:[0,1.75,.45],cabL:[0,1.4,-20],mass:3,ex:[0,.4,1.4],bl:9,info:'২ যাত্রী · তেল লাগে না, গলিতে ওস্তাদ'},
 auto:{kind:'auto',n:'টেসলা প্রো ম্যাক্স',em:'🔋',models:['auto'],top:13,acc:3.2,pullA:5,pullTop:18,drag:.0025,brk:7,steer:.75,ol:1.2,hw:.9,co:1.2,cd:5.8,ch:3.2,la:7,ly:1.1,sr:5.8,ly2:1.1,cap:3,f0:1.2,use:.4,pm:4,p0:1,fare:45,cab:[0,1.6,.4],cabL:[0,1.3,-20],mass:5,ex:[0,.4,1.7],bl:10,info:'৪ যাত্রী · শান্ত ও সস্তা'},
 cng:{kind:'cng',n:'সিএনজি',em:'🚖',models:['cng'],top:17,acc:3.8,pullA:6,pullTop:23,drag:.0022,brk:8,steer:.7,ol:1.3,hw:.95,co:1.3,cd:6,ch:3.4,la:8,ly:1.1,sr:6,ly2:1.2,cap:3,f0:1.5,use:.55,pm:6,p0:2,fare:40,cab:[0,1.7,.45],cabL:[0,1.4,-20],mass:6,ex:[0,.4,1.8],bl:11,info:'৬ যাত্রী · চটপটে মাঝারি'},
