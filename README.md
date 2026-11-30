@@ -17,3 +17,4 @@ Scores are checked for range (0 – 100,000,000) and limited to one submit per 2
 ## Credits
 - Car model "mercedes-benz amg c63 dtm mk III" by amogusstrikesback2 (Sketchfab), licence CC BY 4.0 — https://sketchfab.com/3d-models/mercedes-benz-amg-c63-dtm-mk-iii-248bbea6a38e42c88a796582a568b366 (file: models/c63-dtm-v1.glb, used unmodified).
 - GLTFLoader.js: three.js r128 examples (MIT).
+- Car model "2027 Lamborghini Revuelto SV" by HYPR:IMPS 3D (Sketchfab), licence CC BY 4.0 — https://sketchfab.com/3d-models/2027-lamborghini-revuelto-sv-031cf08c87154c228d1eee6f9d582cca (file: models/revuelto-sv-v1.glb, optimised copy: fewer triangles, smaller textures, wheel pivots added; paint/design unchanged).
