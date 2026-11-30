@@ -13,3 +13,7 @@ Players who already have the page open get an "update" notice within ~5 minutes;
 
 The anon key is meant to be public. Players can only call two functions (`submit_score`, `get_top`); they cannot read or edit the table.
 Scores are checked for range (0 – 100,000,000) and limited to one submit per 20 s per device, but a determined cheater can still send fake scores.
+
+## Credits
+- Car model "mercedes-benz amg c63 dtm mk III" by amogusstrikesback2 (Sketchfab), licence CC BY 4.0 — https://sketchfab.com/3d-models/mercedes-benz-amg-c63-dtm-mk-iii-248bbea6a38e42c88a796582a568b366 (file: models/c63-dtm-v1.glb, used unmodified).
+- GLTFLoader.js: three.js r128 examples (MIT).
