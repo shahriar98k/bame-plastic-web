@@ -2,7 +2,8 @@
    ঢাকা ও কাপ্তাই দুই ম্যাপেই চলে। কোন মডেল কতবার আসবে তা ঠিক করা নেই — প্রতিবার র‍্যান্ডম, আর ওজনও মাঝেমধ্যে নতুন করে র‍্যান্ডম হয়।
    খেলোয়াড়ের গাড়ি, বাস, ট্রাক, সিএনজি, বাইক, সাইকেল, রিকশা বদলায়নি।
    নতুন চার গাড়ির বদলে আরও ৪টা বসাতে: নিচের MODELS তালিকায় আরেকটা লাইন যোগ করুন ({u:'models/ফাইল.glb', type:'sedan' বা 'mpv'}) আর ফাইলটা models/ এ রাখুন।
-   বাদ দিতে: index.html থেকে tcars.js-এর লাইনটা মুছুন (পুরনো গাড়ি আবার আগের মতো ফিরে আসবে). */
+   বাদ দিতে: index.html থেকে tcars.js-এর লাইনটা মুছুন (পুরনো গাড়ি আবার আগের মতো ফিরে আসবে). 
+   আরও ৪টা (মোট ৮টা): Toyota Prius 2012 — Doz3 (Sketchfab, CC BY 4.0); 2005 Toyota TownAce GL, 2006 Corolla Fielder S 40th Anniversary, 2005 Corolla Fielder Z Aero Tourer — OUTPISTON (Sketchfab, CC BY-NC-SA 4.0 — অবাণিজ্যিক ব্যবহার + একই লাইসেন্সে শেয়ার; পরিবর্তন করা হয়েছে: ছোট করা, চাকা আলাদা করা). */
 (function(){
 if(window.__BPTC||typeof THREE==='undefined'||!THREE.GLTFLoader||typeof VEH==='undefined'||typeof V6==='undefined'||typeof sc==='undefined'||typeof placeNear!=='function')return;
 window.__BPTC=1;
@@ -11,7 +12,11 @@ const MODELS=[
  {u:'models/tcar-corolla2008.glb',type:'sedan',w:1.95,l:4.55},
  {u:'models/tcar-corolla2005.glb',type:'sedan',w:1.8,l:4.5},
  {u:'models/tcar-corolla.glb',type:'sedan',w:1.95,l:4.5},
- {u:'models/tcar-hiace2005.glb',type:'mpv',w:2.1,l:4.7}
+ {u:'models/tcar-hiace2005.glb',type:'mpv',w:2.1,l:4.7},
+ {u:'models/tcar-prius2012.glb',type:'sedan',w:2.0,l:4.5},
+ {u:'models/tcar-townace2005.glb',type:'mpv',w:2.1,l:4.5},
+ {u:'models/tcar-fielder2006.glb',type:'sedan',w:1.95,l:4.4},
+ {u:'models/tcar-fielder2005z.glb',type:'sedan',w:1.95,l:4.4}
 ];
 let W=MODELS.map(()=>1),loaded=0,failed=0;
 function reroll(){W=MODELS.map(m=>m.src?.1+Math.random()*1.4:0)}
