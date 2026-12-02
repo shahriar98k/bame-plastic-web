@@ -9,7 +9,7 @@ if(window.__BPB1||typeof THREE==='undefined'||!THREE.GLTFLoader||typeof PCFG==='
 window.__BPB1=1;
 const KEY='fz16',URL_='models/yamaha-fz16-v1.glb';
 /* আসল FZ16: ১৫৩ সিসি, সর্বোচ্চ ~১১৫ কিমি/ঘ, ওজন ~১৩৫ কেজি */
-const CFG={n:'ইয়ামাহা FZ16',em:'🏍️',top:31,acc:6.8,pullA:9.5,pullTop:38,drag:.0016,brk:11.5,steer:1.08,ol:.95,hw:.42,mass:1.5,
+const CFG={ord:1,n:'ইয়ামাহা FZ16',em:'🏍️',top:31,acc:6.8,pullA:9.5,pullTop:38,drag:.0016,brk:11.5,steer:1.08,ol:.95,hw:.42,mass:1.5,
  info:'১৫৩ সিসি স্ট্রিট বাইক · চওড়া পেছনের চাকা, হালকা ও চটপটে · মডেল: Javier.Herrera (Sketchfab, CC BY 4.0)'};
 /* আরোহী বসানো (game1.js-এর seatRider-এর মতো, নিজের কপি) */
 function ik2(par,pv,kn,L1,L2,tw,pref){par.updateMatrixWorld(true);const t=par.worldToLocal(tw.clone()),p=pv.position;const dy=t.y-p.y,dz=t.z-p.z,d0=Math.hypot(dy,dz),dist=Math.min(Math.max(d0,Math.abs(L1-L2)+.01),L1+L2-.005),th0=Math.atan2(-dz,-dy),al=Math.acos(Math.max(-1,Math.min(1,(L1*L1+dist*dist-L2*L2)/(2*L1*dist)))),c=[th0+al,th0-al];

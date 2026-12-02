@@ -53,7 +53,9 @@ function setup(){bb=vs.querySelector('button[data-k=bike]');if(!bb)return;bb.cla
  const vc=document.getElementById('vcard');(vc||vs).insertAdjacentElement('afterend',card);state()}
 window.BPBIKE={
  wait(k){WAIT.add(k);state()},
- add(k,cfg){WAIT.delete(k);if(REG[k])return;REG[k]=cfg;BK.models.push(k);
+ add(k,cfg){WAIT.delete(k);if(REG[k])return;REG[k]=cfg;/* cfg.ord = দেখানোর ক্রম (ছোট আগে); না দিলে শেষে */
+  const o=+cfg.ord||999;let at=BK.models.length;while(at>0&&(+REG[BK.models[at-1]].ord||999)>o)at--;
+  BK.models.splice(at,0,k);if(typeof PKIND!=='undefined'&&PKIND==='bike'&&at<=PVAR)PVAR++;
   try{PENG[k]='bike'}catch(e){}state()},
  fail(k){WAIT.delete(k);state()}};
 setup();
