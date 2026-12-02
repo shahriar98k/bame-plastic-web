@@ -1,0 +1,72 @@
+/* cars28.js — নতুন গাড়ি: বুগাটি Divo (দ্বিতীয় মডেল, SLB) (GLB মডেল). বিদ্যমান কোনো গাড়ি/ফাইল বদলায়নি; আগের Divo (cars19.js) আলাদাই থাকে।
+   মডেল: "Bugatti Divo" — তৈরি করেছেন SLB (Sketchfab), লাইসেন্স CC BY 4.0 (নাম উল্লেখ বাধ্যতামূলক)
+   উৎস: https://sketchfab.com/3d-models/bugatti-divo-77c0448b1f68438a826ad1c0594d49a1
+   (মূল ফাইল হালকা করা হয়েছে: ত্রিভুজ ১,১৩,৪৫৮ → ৫৪,৫৫৮, ১১.৯ MB → ২.৫ MB, মাপ ঠিক করা; চাকা বডি থেকে কেটে আলাদা করে পিভট বসানো — রঙ একই, তবে বডির গড়ন কিছুটা সরল হয়েছে)
+   বাদ দিতে: index.html থেকে cars28.js-এর লাইনটা মুছুন (বাকি সব আগের মতো চলবে). */
+(function(){
+if(window.__BPC28||typeof THREE==='undefined'||!THREE.GLTFLoader||typeof PCFG==='undefined'||typeof PLY==='undefined'||typeof setPlayer!=='function'||typeof sc==='undefined')return;
+window.__BPC28=1;
+const KEY='divo2',URL_='models/bugatti-divo-slb-v1.glb';
+const CFG=Object.assign({},PCFG.car,{kind:'car',n:'বুগাটি Divo (দ্বিতীয় মডেল)',em:'🟥',models:[KEY],
+ top:45,acc:9,pullA:13,pullTop:57,drag:.00122,brk:13.8,steer:.57,ol:2.4,hw:1,co:2.1,cd:7.8,ch:3.2,mass:11,
+ cab:[-.38,.88,.1],cabL:[-.38,.83,-30],ex:[-.5,.45,2.8],bl:14,pm:1,p0:0,
+ info:'হাইপারকার · দ্বিতীয় Divo মডেল (লাল) · মডেল: SLB (Sketchfab, CC BY 4.0)'});
+let READY=false,btn=null;
+function build(gltf){
+ const root=new THREE.Group(),pv=new THREE.Group(),m=gltf.scene;pv.rotation.y=Math.PI;/* মডেলের সামনে +Z, গেমের সামনে −Z */
+ pv.add(m);root.add(pv);root.updateMatrixWorld(true);
+ const b0=new THREE.Box3().setFromObject(m);m.position.z=(b0.min.z+b0.max.z)/2;m.position.y=-b0.min.y;
+ root.updateMatrixWorld(true);
+ const seen=new Set(),wheels=[],lightM=[];
+ m.traverse(o=>{
+  if(o.name&&/^spin_(FL|FR|RL|RR)$/.test(o.name)){
+   const r=(o.userData&&o.userData.r)||.36;wheels.push({o,r:-r});/* r ঋণাত্মক: মডেল ঘুরানো (π) বলে চাকা উল্টো না ঘুরতে */
+   o.traverse(q=>{if(q.isMesh)q.userData.own=1});
+  }
+  if(!o.isMesh)return;
+  o.castShadow=true;o.receiveShadow=false;
+  const mt=o.material,mn=mt.name||'',gl=/^Material\.002$/.test(mn),lg=false;
+  if(gl){o.userData.glass=1;o.renderOrder=2}
+  if(lg){o.userData.own=1;o.renderOrder=2}
+  if(/^Material\.(010|003|016)$/.test(mn))o.userData.own=1;/* ক্ষতির সময় ক্যালিপার/লাইট/ব্যাজ চুপসে না যায় */
+  if(seen.has(mt))return;seen.add(mt);
+  ['map','emissiveMap'].forEach(k=>{if(mt[k]){mt[k].encoding=THREE.LinearEncoding;mt[k].anisotropy=4;mt[k].needsUpdate=true}});
+  if(gl){mt.transparent=true;mt.depthWrite=false;mt.side=THREE.DoubleSide;mt.roughness=.08;mt.metalness=.5;mt.envMapIntensity=1.2}
+  else if(lg){mt.transparent=true;mt.depthWrite=false;mt.side=THREE.FrontSide;mt.roughness=.05;mt.envMapIntensity=1.2}
+  else{if(mt.transparent){mt.transparent=false;mt.depthWrite=true;mt.alphaTest=.5}/* ভেতর/ইঞ্জিন/ব্যাজ: স্বচ্ছতার এলোমেলো স্তর এড়াতে কাট-আউট */
+   mt.side=/InteriorA_|InteriorTilling/.test(mn)?THREE.DoubleSide:THREE.FrontSide;mt.envMapIntensity=/Paint_Material1$|Textured2A/.test(mn)?.9:.6}
+  if(typeof ENV!=='undefined'){mt.envMap=ENV;if(typeof ENVM!=='undefined')ENVM.push(mt)}
+  if(/^Material\.(010|003|016)$/.test(mn)){mt.userData.em0=mt.emissive.clone();lightM.push(mt)}
+  mt.needsUpdate=true;
+ });
+ const bb=new THREE.Box3().setFromObject(root);
+ root.userData.wheels=wheels;root.userData.lightM=lightM;root.userData.pol=1;root.userData.hasGlass=1;
+ return{root,wheels,bb};
+}
+window.BPC28={build,CFG};
+function night(n){const g=PLY[KEY];if(!g)return;for(const mt of g.userData.lightM||[]){
+ mt.emissive.copy(n&&mt.userData.em0?mt.userData.em0:new THREE.Color(0));/* হেডলাইট/টেইললাইট: রাতে জ্বলে, দিনে নিভে থাকে */
+ mt.needsUpdate=true}}
+const sn=window.setNight;if(typeof sn==='function')window.setNight=function(n){const r=sn.apply(this,arguments);try{night(n)}catch(e){}return r};
+function reg(){
+ try{PENG[KEY]='sports'}catch(e){}
+ try{ENCL[KEY]=ENCL.car}catch(e){}try{LNCH[KEY]=LNCH.car}catch(e){}
+ const ho=window.hornOn;if(typeof ho==='function'&&!ho.__c28){const f=function(){if(PKIND===KEY){PKIND='car';try{return ho.apply(this,arguments)}finally{PKIND=KEY}}return ho.apply(this,arguments)};for(const q in ho)if(/^__c\d+$/.test(q))f[q]=ho[q];f.__c28=1;window.hornOn=f}
+}
+function addBtn(){const vs=document.getElementById('vs');if(!vs)return;btn=document.createElement('button');btn.dataset.k=KEY;btn.disabled=true;btn.style.opacity=.5;btn.textContent=CFG.em+' লোড হচ্ছে…';
+ btn.onclick=()=>{if(!READY)return;try{setPlayer(KEY)}catch(e){console.error('DIVO2',e);return}
+  vs.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k===PKIND));const c1=document.getElementById('c1');if(c1)c1.textContent=PV.em+' '+PV.n+' · '+PV.info};
+ vs.appendChild(btn)}
+function fail(e){console.warn('DIVO2 লোড হয়নি',e);if(btn&&btn.parentNode)btn.parentNode.removeChild(btn);btn=null}
+function load(){
+ try{new THREE.GLTFLoader().load(URL_,gl=>{try{
+  const o=build(gl);
+  if(typeof shadow==='function')shadow(o.root,2.1,4.9);
+  const bm=mkBeam(CFG.bl,6);bm.position.set(0,.22,-(CFG.bl/2+2));o.root.add(bm);o.root.userData.beam=bm;
+  o.root.visible=false;PLY[KEY]=o.root;PCFG[KEY]=CFG;reg();night(typeof NIGHT!=='undefined'?NIGHT:0);
+  READY=true;if(btn){btn.disabled=false;btn.style.opacity='';btn.textContent=CFG.em+' '+CFG.n}
+ }catch(e){fail(e)}},undefined,fail)}catch(e){fail(e)}
+}
+addBtn();
+const go=()=>setTimeout(load,3000);if(document.readyState==='complete')go();else window.addEventListener('load',go);
+})();
