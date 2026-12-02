@@ -21,7 +21,11 @@ const MODELS=[
  {u:'models/tcar-alto.glb',type:'sedan',w:1.8,l:3.5},
  {u:'models/tcar-evo.glb',type:'sedan',w:2.0,l:4.5},
  {u:'models/tcar-xtrail.glb',type:'mpv',w:2.05,l:4.5},
- {u:'models/tcar-city.glb',type:'sedan',w:1.85,l:4.45}
+ {u:'models/tcar-city.glb',type:'sedan',w:1.85,l:4.45},
+ {u:'models/tcar-fit2016.glb',type:'sedan',w:1.75,l:4.0},
+ {u:'models/tcar-rv2023.glb',type:'mpv',w:1.9,l:4.55},
+ {u:'models/tcar-civic-rs.glb',type:'sedan',w:1.9,l:4.55},
+ {u:'models/tcar-prius2010.glb',type:'sedan',w:1.8,l:4.5}
 ];
 let W=MODELS.map(()=>1),loaded=0,failed=0;
 function reroll(){W=MODELS.map(m=>m.src?.1+Math.random()*1.4:0)}
