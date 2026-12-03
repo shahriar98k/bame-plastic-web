@@ -4,7 +4,7 @@
    বাস/সিএনজি/বাইক ইত্যাদি বাটন অপরিবর্তিত। বাদ দিতে: index.html থেকে carsec.js-এর লাইনটা মুছুন। */
 (function(){
 const vs=document.getElementById('vs');if(!vs||typeof PCFG==='undefined'||typeof setPlayer!=='function')return;
-const BASE={bus:1,rick:1,auto:1,cng:1,bike:1,cycle:1,mtb:1,car:1,boat:1};
+const BASE={bus:1,rksa:1,cng:1,bike:1,cycle:1,mtb:1,car:1,boat:1};
 const st=document.createElement('style');
 st.textContent='#vsc{display:none}'+
 '#vs .cn{max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}'+
