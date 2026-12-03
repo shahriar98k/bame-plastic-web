@@ -86,8 +86,7 @@ const BX=(P,w,h,d,x,y,z,mat,sh)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w
 const wood=new THREE.MeshLambertMaterial({color:0x8a5a2b}),dark=new THREE.MeshLambertMaterial({color:0x4a3320});
 /* jetty pier into the lake */
 BX(sc,38,.25,4,24,.6,48,wood);for(let i=0;i<10;i++)for(const dz of[-1.8,1.8])BX(sc,.3,1,.3,7+i*4,.1,48+dz,dark,0);
-/* boats */
-[[22,70,0x1f6fb5],[30,30,0xc62828],[36,58,0xf2b705],[18,-20,0x2e7d32],[28,90,0x6a1b9a]].forEach((b,i)=>{const G2=new THREE.Group();G2.position.set(b[0],.1,b[1]);G2.rotation.y=i*.7;sc.add(G2);BX(G2,6.5,.9,2.2,0,.4,0,new THREE.MeshLambertMaterial({color:b[2]}));BX(G2,2.2,1.2,1.8,-.8,1.3,0,new THREE.MeshLambertMaterial({color:0xf5f0e0}));BX(G2,6.7,.15,2.4,0,.9,0,new THREE.MeshLambertMaterial({color:0xffffff}),0)});
+/* boats: পুরোনো বোট সরানো হয়েছে — নতুন বোট boats1.js/boatsec.js-এ */
 /* ---- Kaptai Dhaba Restaurant & Resort ---- */
 const DH=new THREE.Group();DH.position.set(KAP.dh.x,0,KAP.dh.z);sc.add(DH);window.KDH=KAP.dh;
 const M=(c,o)=>new THREE.MeshLambertMaterial(Object.assign({color:c},o||{}));
@@ -294,7 +293,7 @@ const NF=[],NFin=(x,z)=>NF.some(f=>{const dx=x-f[0],dz=z-f[1],c=Math.cos(f[4]),s
  const fl=new THREE.Mesh(new THREE.CylinderGeometry(3.7,3.7,.3,6),MC(0xd8d2c0));fl.position.y=2.6;g.add(fl);for(let i=0;i<6;i++){const a=i/6*Math.PI*2,p=new THREE.Mesh(new THREE.CylinderGeometry(.14,.14,3,6),MC(0x6b3a22));p.position.set(Math.cos(a)*3.3,4.1,Math.sin(a)*3.3);g.add(p)}const rf=new THREE.Mesh(new THREE.ConeGeometry(4.6,2,6),MC(0x8a3b2a));rf.position.y=6.6;g.add(rf);
  const pts=[];for(let i=0;i<14;i++){const a=i/14*Math.PI*2;pts.push(ix+Math.cos(a)*15,iz+Math.sin(a)*15)}kLB.push({p:pts,x0:ix-15,x1:ix+15,z0:iz-15,z1:iz+15});
  const hm=MC(0x4f7d2a);let n=0,t=0;while(n<34&&t<900){t++;const x=30+Math.random()*900,z=-320+Math.random()*640,r=6+Math.random()*16;if(!kWater(x,z)||!kWater(x+r,z)||!kWater(x-r,z))continue;if(Math.hypot(x-ix,z-iz)<26||Math.hypot(x-24,z-64)<30||(x<60&&z>20&&z<80))continue;const d=new THREE.Mesh(new THREE.CircleGeometry(r,10),hm);d.rotation.x=-Math.PI/2;d.position.set(x,.08,z);d.scale.set(1,1.4,1);sc.add(d);n++}
- let nb=0;t=0;while(nb<6&&t<400){t++;const ax=100+Math.random()*900,az=-700+Math.random()*900,a=Math.random()*6.28,L=300+Math.random()*500,bx=ax+Math.cos(a)*L,bz=az+Math.sin(a)*L;let ok=1;for(let k=0;k<=12;k++){const px=ax+(bx-ax)*k/12,pz=az+(bz-az)*k/12;if(!kWater(px,pz)||Math.hypot(px-ix,pz-iz)<40){ok=0;break}}if(!ok)continue;const m=V6.mk('boat');sc.add(m);kBoats.push({g:m,ax,az,bx,bz,L,u:Math.random()*2,sp:2.2+Math.random()*1.6,ph:Math.random()*6});nb++}}
+ /* ভেসে বেড়ানো পুরোনো বোট সরানো হয়েছে */}
 /* ---- poster billboards (the Kaptai Dhaba poster) beside the main roads + at the Dhaba road ---- */
 {const pm=new THREE.MeshBasicMaterial({map:new THREE.TextureLoader().load('ad.jpg')}),dk=MC(0x4a3320);let cnt=0,carry=120;const put=(bx,bz,fx,fz)=>{const P=new THREE.Group();P.position.set(bx,0,bz);sc.add(P);const g=new THREE.Group();g.rotation.y=Math.atan2(fx,fz);P.add(g);BXm(g,.3,9.4,.3,-4.2,4.7,0,dk,0);BXm(g,.3,9.4,.3,4.2,4.7,0,dk,0);const b=new THREE.Mesh(new THREE.PlaneGeometry(9.6,7),pm);b.position.set(0,6.1,0);kBoth(g,b);kBoardOBS(P,bx,bz,g.rotation.y,4.2)};
  put(-36,-4,0,1);put(-70,44,0,-1);put(-20,66,-1,0);
