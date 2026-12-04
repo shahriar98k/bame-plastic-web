@@ -1,8 +1,8 @@
-/* two characters standing by the road near the start, playing the motion that came inside their own files:
-   the punching-bag man shadow-boxes, the striped-shirt man stands with a hand on his hip. Can be knocked down. */
+/* characters standing by the road near the start, playing the motion that came inside their own files:
+   the punching-bag man shadow-boxes, the saree woman looks around, the striped-shirt man stands with a hand on his hip. Can be knocked down. */
 (function(){
 if(window.__BPSTAND||typeof THREE==='undefined'||!THREE.GLTFLoader||typeof pedLaunch==='undefined')return;window.__BPSTAND=1;
-const KINDS=[{k:'punching',d:16,side:-1},{k:'overweight',d:24,side:1}],LIST=[];window.BPSTAND=LIST;
+const KINDS=[{k:'punching',d:16,side:-1},{k:'overweight',d:24,side:1},{k:'saree',d:20,side:-1,fem:true}],LIST=[];window.BPSTAND=LIST;
 const X=new THREE.Vector3(1,0,0),Q=new THREE.Quaternion();
 const close=(list,x,z,r)=>!!list&&list.some(c=>Math.hypot((c.x!==undefined?c.x:c[0])-x,(c.z!==undefined?c.z:c[1])-z)<r);
 /* top surface under a point (footpath is about .22 high, asphalt under .1) */
@@ -23,12 +23,12 @@ function spot(d,side){const px=S.x+Math.sin(S.h)*d,pz=S.z-Math.cos(S.h)*d,rx=Mat
 function add(kind,gl){const at_=spot(kind.d,kind.side);if(!at_)return;const m=gl.scene,mixer=new THREE.AnimationMixer(m),clip=gl.animations[0];if(clip){mixer.clipAction(clip).play();mixer.update(0)}
  m.updateMatrixWorld(true);const box=new THREE.Box3(),v=new THREE.Vector3();let spine=null;
  m.traverse(o=>{if(o.isBone){box.expandByPoint(o.getWorldPosition(v));if(!spine&&/Spine1/.test(o.name))spine=o}
-  if(o.isMesh){const t=o.material.map;if(t){t.encoding=THREE.LinearEncoding;t.needsUpdate=true}o.material=new THREE.MeshLambertMaterial({map:t,skinning:true,side:THREE.DoubleSide,emissive:0x1c1c1c});o.frustumCulled=false}});
+  if(o.isMesh){const t=o.material.map,hair=o.material.name==='hair';if(t){t.encoding=THREE.LinearEncoding;t.needsUpdate=true}o.material=new THREE.MeshLambertMaterial({map:t,skinning:true,side:THREE.DoubleSide,emissive:0x1c1c1c,alphaTest:hair?.45:0});o.frustumCulled=false}});
  const k=1.75/(box.max.y-box.min.y),c=box.getCenter(new THREE.Vector3()),body=new THREE.Group(),g=new THREE.Group();
  body.add(m);body.scale.setScalar(k);body.position.set(-c.x*k,-box.min.y*k+.02,-c.z*k);
  const lift=new THREE.Group();lift.add(body);g.add(lift);g.rotation.order='YXZ';MS=null;const hy=at_.y;g.position.set(at_.x,hy,at_.z);g.rotation.y=at_.ry;sc.add(g);
  const still=!clip||clip.duration<.1;
- LIST.push({kind:kind.k,g,lift,mixer,still,spine:still?spine:null,base:still&&spine?spine.quaternion.clone():null,t:0,cd:0,hx:at_.x,hz:at_.z,hy,ry:at_.ry,cr:null,hold:0,ri:0,s:0,sd:1,dir:1,o:2,fem:false,placed:true})}
+ LIST.push({kind:kind.k,g,lift,mixer,still,spine:still?spine:null,base:still&&spine?spine.quaternion.clone():null,t:0,cd:0,hx:at_.x,hz:at_.z,hy,ry:at_.ry,cr:null,hold:0,ri:0,s:0,sd:1,dir:1,o:2,fem:!!kind.fem,placed:true})}
 function home(w){w.cr=null;w.hold=0;w.g.position.set(w.hx,w.hy,w.hz);w.g.rotation.set(0,w.ry,0)}
 function tick(dt){for(const w of LIST){const g=w.g;w.cd-=dt;
  if(w.cr){pedFlight(w,dt);if(!w.cr)home(w)}
@@ -42,7 +42,7 @@ function tick(dt){for(const w of LIST){const g=w.g;w.cd-=dt;
  if(w.cd<=0&&G.started&&Math.abs(S.vf)>1){const lat=dx*Math.cos(S.h)+dz*Math.sin(S.h),lon=dx*Math.sin(S.h)-dz*Math.cos(S.h);
   if(Math.abs(lat)<PV.hw+.26&&Math.abs(lon)<PV.ol+.28){const spd=Math.abs(S.vf),x=g.position.x,z=g.position.z;
    if(LNCH[PKIND]&&spd>=LNCH_MIN)pedLaunch(w,spd,x,z);else w.hold=2.6;
-   w.cd=3;S.vf*=.6;pedSnd(false);crime(50000,'🚶 পথচারীকে ধাক্কা! ছিটকে পড়ল','ped');panic(x,z)}}}}
+   w.cd=3;S.vf*=.6;pedSnd(w.fem);crime(50000,'🚶 পথচারীকে ধাক্কা! ছিটকে পড়ল','ped');panic(x,z)}}}}
 const walk=walkTick;walkTick=function(dt){walk(dt);tick(dt)};
 const L=new THREE.GLTFLoader();
 KINDS.forEach(kind=>L.load('models/ped-'+kind.k+'-stand-v1.glb',gl=>{try{add(kind,gl)}catch(e){console.warn('stand '+kind.k,e)}},undefined,e=>console.warn('stand '+kind.k,e)));
