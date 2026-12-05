@@ -73,3 +73,4 @@ Scores are checked for range (0 – 100,000,000) and limited to one submit per 2
 
 ## Player character
 - "Muscular Male by Tripo" by TripoAI-user — https://sketchfab.com/3d-models/muscular-male-by-tripo-554f55f11d7b485ea459403bb30bf5f1 — licensed CC BY 4.0. Modified: decimated to ~20k triangles, texture 1024px, humanoid skeleton, skin weights and animations added (`models/player-man-v1.glb`, `char.js`).
+- "Couple Walking Hand in Hand" by restore50 — https://sketchfab.com/3d-models/couple-walking-hand-in-hand-5315af8df6a34576b49090781aa8b838 — licensed CC BY 4.0. Modified: decimated to ~30k triangles, texture 1536px, two skeletons and skin weights added (`models/couple-walking-v1.glb`, `couple.js`).
