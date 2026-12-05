@@ -25,6 +25,7 @@ const DEFS=[
  {k:'office',url:'models/ped-office-v1.glb',fem:1,names:OLD,out:.19,step:.68,h:[.95,1.04],w:[.95,1.05],tex:[],old:-1,wt:.08},
  {k:'panjabi',url:'models/ped-panjabi-v1.glb',fem:0,names:MIX,out:.16,h:[.94,1.06],w:[.92,1.12],tex:['ped-panjabi-v1-t1','ped-panjabi-v1-t2','ped-panjabi-v1-t3','ped-panjabi-v1-t4'],old:3,wt:.26},
  {k:'shalwar',url:'models/ped-shalwar-v1.glb',fem:0,names:OLD,out:.25,h:[.94,1.05],w:[.93,1.08],tex:[],old:-1,wt:.12},
+ {k:'woman',url:'models/ped-woman-v1.glb',fem:1,names:OLD,out:.24,step:.9,h:[.95,1.04],w:[.95,1.05],tex:[],old:-1,wt:.1},
  {k:'shirt',url:'models/ped-overweight-v1.glb',fem:0,names:OLD,out:.28,h:[.93,1.03],w:[.95,1.1],tex:[],old:-1,wt:.13},
  {k:'polo',url:'models/ped-gangster-v1.glb',fem:0,names:OLD,out:.22,h:[.93,1.05],w:[.9,1.06],tex:[],old:-1,wt:.13},
  {k:'polo2',url:'models/ped-punching-v1.glb',fem:0,names:OLD,out:.22,h:[.94,1.06],w:[.9,1.06],tex:[],old:-1,wt:.12},
