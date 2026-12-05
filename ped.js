@@ -3,7 +3,7 @@
 (function(){
 if(window.__BPPED||typeof THREE==='undefined'||!THREE.GLTFLoader||typeof WLK==='undefined')return;window.__BPPED=1;
 /* out = how far the hanging arm stays away from the body, per character */
-const KINDS=[{k:'gangster',out:.22},{k:'overweight',out:.28},{k:'punching',out:.22},{k:'muscular',out:.25},{k:'kurta',out:.27,step:.8},{k:'saree',out:.24,fem:true,step:.55}];
+const KINDS=[{k:'gangster',out:.22},{k:'overweight',out:.28},{k:'punching',out:.22},{k:'muscular',out:.25},{k:'kurta',out:.27,step:.8},{k:'saree',out:.24,fem:true,step:.55},{k:'shalwar',out:.25}];
 const EACH=5,FAR=130,LIST=[];window.BPPED=LIST;
 const Q=()=>new THREE.Quaternion(),V=()=>new THREE.Vector3(),X=new THREE.Vector3(1,0,0),E=new THREE.Euler(),I=new THREE.Quaternion();
 const NAMES=['Hips','Spine','Chest','Neck','Head','LArm','LFore','LHand','RArm','RFore','RHand','LUp','LLeg','LFoot','RUp','RLeg','RFoot'];
