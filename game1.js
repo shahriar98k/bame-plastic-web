@@ -840,12 +840,7 @@ function luxCar(g,t,PLt){const X=CARX[t],c=pick(X.c),W=X.w,GL=0x15222b,CH=0xcfd4
   slab(g,.16,.11,.22,c,q*(W/2+.08),X.sp?.98:1.06,X.sp?-.35:-.7);
   for(const z of[-X.wz,X.wz])wheel(q*(W/2+.02),z,X.wr,.24,X.sp?0xe0e0e0:0xdadde0)}
  pl(g,.62,.2,PLt,0,.62,rz+.04,0)}
-const BKX={
-crz:{c:[0x141414,0x5a0f12,0x7d8084,0x0f2a4a],f:(g,BC,CHR)=>{P_(g,CYL,mx(0,1.02,-.8,PI/2,0,0,.17,.1,.17),CHR);slab(g,.95,.035,.035,CHR,0,1.36,-.5);for(const q of[-1,1]){slab(g,.03,.34,.03,CHR,q*.46,1.2,-.52);slab(g,.16,.34,.5,BC,q*.3,.58,.78);P_(g,CYL,mx(q*.24,.36,.55,PI/2,0,0,.06,1.3,.06),CHR)}slab(g,.36,.3,.62,BC,0,.9,-.28);slab(g,.24,.03,.55,BC,0,.8,.95)}},
-thump:{c:[0x3d4a2e,0x141414,0x6b1f1f,0x2b2f33],f:(g,BC,CHR)=>{P_(g,CYL,mx(0,1.04,-.78,PI/2,0,0,.15,.16,.15),CHR);slab(g,.3,.3,.5,BC,0,.93,-.25);P_(g,CYL,mx(0,.62,.06,0,0,0,.13,.32,.13),0x8a8d92);slab(g,.28,.06,.42,0x3a2a1a,0,.9,.38);slab(g,.18,.03,.75,CHR,0,.78,-.82);for(const q of[-1,1])P_(g,CYL,mx(q*.22,.38,.5,PI/2,0,0,.07,1.4,.07),CHR);slab(g,.7,.03,.03,CHR,0,1.14,-.55)}},
-nkd:{c:[0x1565c0,0x141414,0xc62828,0xf9a825],f:(g,BC)=>{slab(g,.3,.26,.1,BC,0,1.04,-.72);for(const q of[-1,1]){slab(g,.06,.22,.36,BC,q*.2,.92,-.22);slab(g,.05,.8,.06,0xd4a017,q*.1,.72,-.72,.3,0,0)}slab(g,.16,.04,.5,BC,0,.98,.92,-.2,0,0);P_(g,CYL,mx(.2,.42,.8,PI/2,0,0,.05,.8,.05),0x9aa0a6)}},
-sfb:{c:[0x0b3c9c,0x141414,0xc62828,0xe8e8e8],f:(g,BC)=>{prof(g,[[-1.0,.74],[-1.05,1.02],[-.72,1.22],[-.46,1.0],[-.42,.72]],.36,BC,0,0,0,.05);hl(g,-.07,.96,-1.12,.12,.1);hl(g,.07,.96,-1.12,.12,.1);slab(g,.2,.2,.03,0x223344,0,1.28,-.64,-.5,0,0);slab(g,.18,.12,.5,BC,0,.98,.9,-.2,0,0)}},
-rr:{c:[0x1565c0,0x141414,0xe8e8e8,0xc62828],f:(g,BC)=>{prof(g,[[-1.02,.6],[-1.08,1.0],[-.72,1.32],[-.3,1.16],[-.1,.7],[-.4,.52]],.42,BC,0,0,0,.05);hl(g,-.1,1.0,-1.16,.14,.1);hl(g,.1,1.0,-1.16,.14,.1);slab(g,.28,.34,.03,0x223344,0,1.4,-.66,-.6,0,0);slab(g,.34,.14,.7,BC,0,.46,0);slab(g,.22,.2,.55,BC,0,1.0,.88,-.15,0,0)}}};
+
 function mk(t){const g=new THREE.Group();g.userData.mg=mkMerge();g.userData.mge=mkMerge();const A=ART[(artN++)%ART.length],PLt=PL[Math.floor(Math.random()*PL.length)];
  if(t==='rk1'||t==='rk2'||t==='rk3'){/* রিক্সা: জায়গা ধরা মাত্র; rksec.js-এর GLB মডেল এখানে বসে */slab(g,.02,.02,.02,0x111111,0,.01,0)}
  else if(t==='boat'){const SCH=pick([[0x1e8a6a,0xa93226,0xc0392b,0xd8c24a,0x58c4b0],[0x2a6fb5,0xa93226,0xc0392b,0x6bb79a,0x6ec0e8],[0x1e8a6a,0x8e2b22,0xc0392b,0x3b6fb6,0x58c4b0],[0x2f7fb8,0x9b2d20,0xe8e0c8,0xc7b84a,0x8ad0c0]]),HC=SCH[0],BT=SCH[1],RD=SCH[2],TP=SCH[3],FD=SCH[4];
@@ -888,17 +883,7 @@ function mk(t){const g=new THREE.Group();g.userData.mg=mkMerge();g.userData.mge=
  if(M2){tube(g,[0,.72,-.42],[0,.88,-.40],.02,0x9aa0a6);P_(g,CYL,mx(.06,r,-.56,0,0,PI/2,.1,.012,.1),0xb0b4b8);P_(g,CYL,mx(.06,r,.56,0,0,PI/2,.1,.012,.1),0xb0b4b8);P_(g,CYL,mx(0,.6,.1,.5,0,0,.025,.22,.025),0x444444);slab(g,.1,.03,.05,0x555555,0,.4,.12)}
  else{slab(g,.06,.015,.5,FC,0,.76,-.56);slab(g,.06,.015,.55,FC,0,.76,.56);slab(g,.22,.02,.3,0x333333,0,.82,.72);ball(g,.05,0xf2c300,0,1.07,-.42);hl(g,0,.95,-.62,.1,.07);bx(g,.06,.04,.03,0xff2020,0,.8,.88,0xff2020)}
  const hl2=M2?pick([0x111111,0xe65100,0xffffff]):pick([0x222222,0xf9a825,0xc62828]);g.userData.cyc.h=seatRider(g,{shirt:pick([0x1565c0,0xd32f2f,0x37474f,0x2e7d32,0xf9a825]),pants:pick([0x2b3a67,0x222222,0x3a3a3a]),hs:'short',stache:Math.random()<.4,helmet:M2?hl2:(Math.random()<.35?hl2:0),shoe:0x1a1a1a,h:1},{hipY:.99,hipZ:.18,lean:M2?.62:.45,gx:BW/2-.04,gy:1.04,gz:-.42,ab:.1,feet:[[.17,.38,-.1],[-.17,.38,.1]]})}
- else{const BXc=BKX[t],A2=t==='bikeA',BC=BXc?pick(BXc.c):(A2?pick([0xc62828,0xd81b60,0xf9a825]):pick([0x1565c0,0x222222,0x2e7d32])),JK=pick([0x3b4a6b,0xd32f2f,0x2e7d32,0x222222]),HM=pick([0x222222,0xf9a825,0xc62828,0xffffff]),CHR=0xd0d4d8,BKc=0x141416;
-  const wh=(z,r,w)=>spinW(g,0,z,r,()=>{P_(g,CYL,mx(0,r,z,0,0,PI/2,r,w,r),0x141414);P_(g,CYL,mx(0,r,z,0,0,PI/2,r*.64,w*1.3,r*.64),0xb8bcc2);P_(g,CYL,mx(0,r,z,0,0,PI/2,r*.62,w*1.45,r*.62),0x222222);for(let i=0;i<5;i++)slab(g,.2,r*1.2,.03,0xc9cdd1,0,r,z,i*PI/5,0,0);P_(g,CYL,mx(0,r,z,0,0,PI/2,.07,w*1.6,.07),0x555555)});
-  wh(-.82,.36,.13);wh(.82,.36,.15);
-  for(const q of[-1,1]){slab(g,.04,.78,.05,CHR,q*.1,.72,-.7,.3,0,0);slab(g,.05,.3,.05,0x333333,q*.1,.55,-.8,.3,0,0);slab(g,.04,.36,.05,0x555555,q*.23,.7,.85,.0)}
-  slab(g,.14,.05,.6,BC,0,.82,-.88);slab(g,.1,.04,.5,BC,0,.82,.95);
-  prof(g,[[-.5,.98],[-.08,1.22,-.34,1.2],[.28,1.04],[.2,.8],[-.5,.8]],.34,BC,0,0,0,.06);prof(g,[[.12,.98],[.98,1.0,.55,1.05],[.98,.9],[.12,.88]],.3,BKc,0,0,0,.05);
-  slab(g,.34,.42,.5,0x4a4d52,0,.6,.1);for(let i=0;i<4;i++)slab(g,.38,.03,.4,0x8a8d92,0,.45+i*.07,.1);slab(g,.1,.5,.5,0x888c90,0,.52,-.1);slab(g,.36,.3,.5,BC,0,.72,.52);
-  P_(g,CYL,mx(.24,.44,.55,PI/2,0,0,.055,1.1,.055),CHR);P_(g,CYL,mx(.24,.44,1.12,PI/2,0,0,.075,.2,.075),0x666a6e);
-  slab(g,.7,.04,.04,CHR,0,1.12,-.55);for(const q of[-1,1]){slab(g,.12,.05,.05,0x111111,q*.38,1.12,-.55);slab(g,.03,.2,.03,CHR,q*.34,1.22,-.55);slab(g,.1,.07,.04,0x222222,q*.34,1.33,-.55)}
-  slab(g,.28,.22,.18,0x222222,0,1.05,-.62);hl(g,0,1.02,-.78,.26,.2);slab(g,.3,.22,.04,CHR,0,1.02,-.74);bx(g,.3,.08,.06,0xff2020,0,.88,1.05,0xff2020);pl(g,.4,.13,PLt,0,.66,1.07,0);
-  if(BXc){try{BXc.f(g,BC,CHR)}catch(e){console.warn(e)}}seatRider(g,{shirt:JK,pants:pick([0x2b3a67,0x222222,0x37474f]),hs:'short',stache:Math.random()<.5,helmet:HM,shoe:0x1a1a1a,shades:Math.random()<.4,h:1},{hipY:.99,hipZ:.28,lean:.55,gx:.3,gy:1.12,gz:-.52,ab:.28,feet:[[.23,.54,.02],[-.23,.54,.02]]})}
+ /* মোটরবাইক: কোডে-আঁকা পুরোনো মডেল সরানো হয়েছে — রাস্তার বাইক bikest.js বসায় */
  finV(g);const d=VT[t];shadow(g,d.w,d.l);g.visible=false;scene.add(g);g.userData.k=t;return g}
 const POOL={};for(const k in VT){POOL[k]=[];for(let i=0;i<VT[k].n2;i++)POOL[k].push(mk(k))}
 /* player buses with a real cab: driver, helper, dashboard */

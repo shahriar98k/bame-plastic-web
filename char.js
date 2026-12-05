@@ -9,7 +9,7 @@ if(window.__BPCH||typeof THREE==='undefined'||!THREE.GLTFLoader||typeof setPlaye
 window.__BPCH=1;
 const URL_='models/player-man-v1.glb',HS=1.76;/* মডেল ১.০ একক লম্বা = ১.৭৬ মিটার */
 const HIPH=.485;/* পা থেকে কোমরের উচ্চতা (মডেল এককে) */
-const BIKEP={fz16:{hipY:.95,hipZ:.22,lean:.55,gx:.3,gy:1.06,gz:-.3,feet:[[.2,.3,.18],[-.2,.3,.18]]},iron883:{hipY:.78,hipZ:.42,lean:.32,gx:.42,gy:1.0,gz:-.28,feet:[[.22,.3,.2],[-.22,.3,.2]]},hd72:{hipY:.74,hipZ:.52,lean:.38,gx:.39,gy:1.12,gz:-.26,feet:[[.2,.3,-.05],[-.2,.3,-.05]]},xdiavel:{hipY:.86,hipZ:.38,lean:.45,gx:.36,gy:1.05,gz:-.42,feet:[[.22,.3,-.12],[-.22,.3,-.12]]},pulsar:{hipY:.93,hipZ:.34,lean:.4,gx:.33,gy:1.0,gz:-.2,feet:[[.22,.33,.14],[-.22,.33,.14]]},ironcus:{hipY:.68,hipZ:.47,lean:.32,gx:.37,gy:.94,gz:-.32,feet:[[.22,.24,.1],[-.22,.24,.1]]},r15:{hipY:.93,hipZ:.3,lean:.82,gx:.27,gy:.97,gz:-.34,feet:[[.2,.38,.22],[-.2,.38,.22]]},gixxer:{hipY:.93,hipZ:.35,lean:.62,gx:.34,gy:.97,gz:-.4,feet:[[.2,.36,.25],[-.2,.36,.25]]}};
+const BIKEP={fz16:{hipY:.95,hipZ:.22,lean:.55,gx:.3,gy:1.06,gz:-.3,feet:[[.2,.3,.18],[-.2,.3,.18]]},iron883:{hipY:.78,hipZ:.42,lean:.32,gx:.42,gy:1.0,gz:-.28,feet:[[.22,.3,.2],[-.22,.3,.2]]},hd72:{hipY:.74,hipZ:.52,lean:.38,gx:.39,gy:1.12,gz:-.26,feet:[[.2,.3,-.05],[-.2,.3,-.05]]},xdiavel:{hipY:.86,hipZ:.38,lean:.45,gx:.36,gy:1.05,gz:-.42,feet:[[.22,.3,-.12],[-.22,.3,-.12]]},pulsar:{hipY:.93,hipZ:.34,lean:.4,gx:.33,gy:1.0,gz:-.2,feet:[[.22,.33,.14],[-.22,.33,.14]]},ironcus:{hipY:.68,hipZ:.47,lean:.32,gx:.37,gy:.94,gz:-.32,feet:[[.22,.24,.1],[-.22,.24,.1]]},r15:{hipY:.93,hipZ:.3,lean:.82,gx:.27,gy:.97,gz:-.34,feet:[[.2,.38,.22],[-.2,.38,.22]]},gixxer:{hipY:.93,hipZ:.35,lean:.62,gx:.34,gy:.97,gz:-.4,feet:[[.2,.36,.25],[-.2,.36,.25]]},cb750f:{hipY:.9,hipZ:.28,lean:.42,gx:.33,gy:1.08,gz:-.45,feet:[[.22,.3,.05],[-.22,.3,.05]]},motogp:{hipY:.92,hipZ:.24,lean:.95,gx:.27,gy:.94,gz:-.5,feet:[[.2,.4,.2],[-.2,.4,.2]]},v4r:{hipY:.95,hipZ:.24,lean:.85,gx:.28,gy:.93,gz:-.45,feet:[[.2,.4,.2],[-.2,.4,.2]]},sfv4:{hipY:.91,hipZ:.26,lean:.52,gx:.34,gy:.99,gz:-.46,feet:[[.22,.38,.16],[-.22,.38,.16]]},jawa:{hipY:.88,hipZ:.28,lean:.36,gx:.34,gy:1.07,gz:-.28,feet:[[.22,.3,0],[-.22,.3,0]]},fatboy:{hipY:.72,hipZ:.45,lean:.2,gx:.4,gy:1.16,gz:-.13,feet:[[.24,.26,-.3],[-.24,.26,-.3]]},bronze:{hipY:.84,hipZ:.36,lean:.4,gx:.34,gy:1.05,gz:-.22,feet:[[.22,.3,-.08],[-.22,.3,-.08]]},tracker:{hipY:.88,hipZ:.3,lean:.55,gx:.32,gy:1.0,gz:-.42,feet:[[.22,.34,.1],[-.22,.34,.1]]},scrambler:{hipY:.88,hipZ:.3,lean:.3,gx:.35,gy:1.11,gz:-.3,feet:[[.22,.32,0],[-.22,.32,0]]}};window.BPBIKEP=BIKEP;
 const BIKE0={hipY:.99,hipZ:.28,lean:.55,gx:.3,gy:1.12,gz:-.52,feet:[[.23,.54,.02],[-.23,.54,.02]]};
 const WHEEL={};/* গাড়ির নিজস্ব স্টিয়ারিং-হুইল বসানো: KEY:{c:[x,y,z],r:.18} (ফাঁকা = কেবিন থেকে আন্দাজ) */
 const V={VW:1.34,VR:4.0,VB:.9,JUMP:4.8,G:14};
@@ -66,6 +66,7 @@ function L2W(v){return bus.localToWorld(new THREE.Vector3(v[0],v[1],v[2]))}
 function applyVehIK(w){const si=M.seat,B=M.B;if(!si||!B.Hips||w<=0)return;bus.updateMatrixWorld(true);M.rig.updateMatrixWorld(true);
  const fw=bus.localToWorld(new THREE.Vector3(0,0,-1)).sub(bus.getWorldPosition(new THREE.Vector3())).normalize();
  const st=(typeof S!=='undefined'?S.st:0)||0;
+ M.undo=[B.Spine,B.Chest,B.Head].map(b=>[b,b.quaternion.clone()]);/* ঝোঁক প্রতি ফ্রেমে জমে মাথা ঘুরতে থাকত — পরের ফ্রেমে আগের অবস্থায় ফেরাই */
  if(si.c==='bike'){const lean=si.P.lean-.62;B.Spine.rotation.x+=lean*.55;B.Chest.rotation.x+=lean*.45;B.Chest.rotation.z=-st*.06;B.Head.rotation.z=st*.05;B.Head.rotation.x-=lean*.4;B.Hips.updateMatrixWorld(true)}
  else{B.Chest.rotation.y=-st*.12;B.Head.rotation.y=-st*.18;B.Hips.updateMatrixWorld(true)}
  let gl,gr;
@@ -185,7 +186,7 @@ window.BPBUSTCAM=function(dt){if(prevH)prevH(dt);if(!M.ready)return;dt=Math.min(
  if(M.mode==='foot'){footTick(dt);M.px=S.x;M.pz=S.z;M.yaw=Math.PI-S.h;M.rig.position.set(S.x,M.y,S.z);M.rig.rotation.y=M.yaw;M.rig.visible=true;if(!document.body.classList.contains('bpb'))footCam(dt);if(!G.started){}}
  else if(M.mode==='enter'||M.mode==='exit'){trTick(dt);M.rig.getWorldPosition(Va);M.px=Va.x;M.pz=Va.z;M.y=Va.y}
  if(M.mode==='veh'&&M.seat){M.rig.visible=(typeof cm==='undefined'||cm!==2)&&M.rig.parent===bus}
- if(M.mix)M.mix.update(dt);
+ if(M.mix){if(M.undo){for(const[b,q]of M.undo)b.quaternion.copy(q);M.undo=null}M.mix.update(dt)}
  if((M.mode==='veh'||M.mode==='enter'||M.mode==='exit')&&M.seat&&M.rig.visible)applyVehIK(M.mode==='veh'?1:(M.ikw||0));
  if(M.mode==='foot'&&M.rig.parent!==sc)sc.add(M.rig);
  setBtn()};

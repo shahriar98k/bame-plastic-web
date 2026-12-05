@@ -8,16 +8,6 @@ if(window.__BPB5||typeof THREE==='undefined'||!THREE.GLTFLoader||typeof PCFG==='
 window.__BPB5=1;
 const KEY='pulsar',URL_='models/bajaj-pulsar-v1.glb';
 const CFG={ord:5,n:'বাজাজ পালসার ১৫০',em:'🏍️',top:28,acc:6.3,pullA:9,pullTop:34,drag:.0016,brk:10.5,steer:1.08,ol:.95,hw:.42,mass:1.5,info:'১৫০ সিসি কমিউটার-স্পোর্টস বাইক · চেনা বাংলাদেশি রাস্তার রাজা, হালকা ও চটপটে · মডেল: raobott (Sketchfab, Standard লাইসেন্স)'};
-/* আরোহী বসানো (game1.js-এর seatRider-এর মতো, নিজের কপি) */
-function ik2(par,pv,kn,L1,L2,tw,pref){par.updateMatrixWorld(true);const t=par.worldToLocal(tw.clone()),p=pv.position;const dy=t.y-p.y,dz=t.z-p.z,d0=Math.hypot(dy,dz),dist=Math.min(Math.max(d0,Math.abs(L1-L2)+.01),L1+L2-.005),th0=Math.atan2(-dz,-dy),al=Math.acos(Math.max(-1,Math.min(1,(L1*L1+dist*dist-L2*L2)/(2*L1*dist)))),c=[th0+al,th0-al];
- const kz=th=>p.z-Math.sin(th)*L1,ky=th=>p.y-Math.cos(th)*L1;let th1;if(pref==='fwd')th1=kz(c[0])>kz(c[1])?c[0]:c[1];else th1=ky(c[0])<ky(c[1])?c[0]:c[1];
- const Ey=ky(th1),Ez=kz(th1),th2=Math.atan2(-(t.z-Ez),-(t.y-Ey));pv.rotation.x=th1;kn.rotation.x=th2-th1}
-function rider(g,P){if(typeof V6==='undefined'||!V6.mkHuman)return null;const pk=a=>a[Math.floor(Math.random()*a.length)];
- const h=V6.mkHuman(V6.humanSpec(0,{shirt:pk([0x3b4a6b,0xd32f2f,0x2e7d32,0x222222]),pants:pk([0x2b3a67,0x222222,0x37474f]),hs:'short',stache:Math.random()<.5,helmet:pk([0x222222,0xf9a825,0xc62828,0xffffff]),shoe:0x1a1a1a,shades:Math.random()<.4,h:1}),true),u=h.userData,s=h.scale.x;
- h.rotation.y=Math.PI;h.position.set(0,P.hipY-.92*s,P.hipZ);u.bp.rotation.x=P.lean;g.add(h);g.updateMatrixWorld(true);
- for(const [pv,kn,x] of[[u.aL,u.eL,-1],[u.aR,u.eR,1]])ik2(u.bp,pv,kn,.3,.3,new THREE.Vector3(-x*P.gx,P.gy,P.gz),'low');
- [[u.lL,u.kL,0],[u.lR,u.kR,1]].forEach(([pv,kn,k])=>{const f=P.feet[k];ik2(h,pv,kn,.46,.44,new THREE.Vector3(f[0],f[1],f[2]),'fwd')});
- u.lL.rotation.z=-P.ab;u.lR.rotation.z=P.ab;h.traverse(o=>{if(o.isMesh){o.userData.own=1;o.castShadow=true}});g.userData.rdr=h;return h}
 function build(gltf){
  const root=new THREE.Group(),pv=new THREE.Group(),m=gltf.scene;pv.rotation.y=Math.PI;/* মডেলের সামনে +Z, গেমের সামনে −Z */
  pv.add(m);root.add(pv);root.updateMatrixWorld(true);
@@ -37,7 +27,6 @@ function build(gltf){
   if(typeof ENV!=='undefined'){mt.envMap=ENV;if(typeof ENVM!=='undefined')ENVM.push(mt)}
   mt.needsUpdate=true;
  });
- rider(root,{hipY:.93,hipZ:.34,lean:.4,gx:.33,gy:1.0,gz:-.2,ab:.28,feet:[[.22,.33,.14],[-.22,.33,.14]]});
  const LA=[[0,.83,-.7,.16,.12,.03,0xffffff],[0,.81,.86,.1,.06,.03,0xff1a1a]];root.userData.lamps=LA.map(a=>{const mm=new THREE.Mesh(new THREE.BoxGeometry(a[3],a[4],a[5]),new THREE.MeshBasicMaterial({color:a[6]}));mm.position.set(a[0],a[1],a[2]);mm.userData.own=1;mm.userData.c=a[6];root.add(mm);return mm});
  root.userData.wheels=wheels;root.userData.lightM=lightM;root.userData.pol=1;root.userData.hasGlass=1;
  return root;
