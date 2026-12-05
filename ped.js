@@ -3,7 +3,7 @@
 (function(){
 if(window.__BPPED||typeof THREE==='undefined'||!THREE.GLTFLoader||typeof WLK==='undefined')return;window.__BPPED=1;
 /* out = how far the hanging arm stays away from the body, per character */
-const KINDS=[{k:'gangster',out:.22},{k:'overweight',out:.28},{k:'punching',out:.22},{k:'muscular',out:.25},{k:'kurta',out:.27,step:.8},{k:'saree',out:.24,fem:true,step:.55},{k:'shalwar',out:.25}];
+const KINDS=[{k:'gangster',out:.22},{k:'overweight',out:.28},{k:'punching',out:.22},{k:'muscular',out:.25},{k:'kurta',out:.27,step:.8},{k:'saree',out:.24,fem:true,step:.55},{k:'shalwar',out:.25},{k:'office',out:.19,fem:true,step:.68}];
 const EACH=5,FAR=130,LIST=[];window.BPPED=LIST;
 const Q=()=>new THREE.Quaternion(),V=()=>new THREE.Vector3(),X=new THREE.Vector3(1,0,0),E=new THREE.Euler(),I=new THREE.Quaternion();
 const NAMES=['Hips','Spine','Chest','Neck','Head','LArm','LFore','LHand','RArm','RFore','RHand','LUp','LLeg','LFoot','RUp','RLeg','RFoot'];
@@ -60,6 +60,6 @@ function attach(T,w){const{c,bone}=clone(T),old=w.g.children.slice();w.g.add(c);
 function show(p,near){if(p.near===near)return;p.near=near;p.c.visible=near;for(const o of p.old)o.visible=!near}
 function tick(){if(!built)build();for(const p of LIST){const g=p.w.g;if(!g.visible)continue;const dx=g.position.x-S.x,dz=g.position.z-S.z,d=dx*dx+dz*dz,near=d<(p.near?(FAR+10)*(FAR+10):FAR*FAR);show(p,near);if(near)pose(p)}}
 const walk=walkTick;walkTick=function(dt){walk(dt);tick()};
-const men=WLK.filter(w=>!w.fem),women=WLK.filter(w=>w.fem),MEN=KINDS.filter(k=>!k.fem),L=new THREE.GLTFLoader();
-KINDS.forEach(kind=>L.load('models/ped-'+kind.k+'-v1.glb',gl=>{try{const T=setup(gl.scene,kind);for(let j=0;j<EACH;j++){const w=kind.fem?women[j]:men[j*MEN.length+MEN.indexOf(kind)];if(w)attach(T,w)}}catch(e){console.warn('ped '+kind.k,e)}},undefined,e=>console.warn('ped '+kind.k,e)));
+const men=WLK.filter(w=>!w.fem),women=WLK.filter(w=>w.fem),MEN=KINDS.filter(k=>!k.fem),FEM=KINDS.filter(k=>k.fem),L=new THREE.GLTFLoader();
+KINDS.forEach(kind=>L.load('models/ped-'+kind.k+'-v1.glb',gl=>{try{const T=setup(gl.scene,kind);for(let j=0;j<EACH;j++){const w=kind.fem?women[j*FEM.length+FEM.indexOf(kind)]:men[j*MEN.length+MEN.indexOf(kind)];if(w)attach(T,w)}}catch(e){console.warn('ped '+kind.k,e)}},undefined,e=>console.warn('ped '+kind.k,e)));
 })();

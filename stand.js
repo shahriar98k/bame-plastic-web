@@ -1,8 +1,9 @@
 /* characters standing by the road near the start, playing the motion that came inside their own files:
-   the punching-bag man shadow-boxes, the saree woman looks around, the striped-shirt man stands with a hand on his hip. Can be knocked down. */
+   the punching-bag man shadow-boxes, the saree woman looks around, the office woman folds her arms and rests hands on hips, the striped-shirt man stands with a hand on his hip,
+   the green-dress woman holds her pose (her file has no skeleton). Can be knocked down. */
 (function(){
 if(window.__BPSTAND||typeof THREE==='undefined'||!THREE.GLTFLoader||typeof pedLaunch==='undefined')return;window.__BPSTAND=1;
-const KINDS=[{k:'punching',d:16,side:-1},{k:'overweight',d:24,side:1},{k:'saree',d:20,side:-1,fem:true}],LIST=[];window.BPSTAND=LIST;
+const KINDS=[{k:'punching',d:16,side:-1},{k:'overweight',d:24,side:1},{k:'saree',d:20,side:-1,fem:true},{k:'office',d:30,side:1,fem:true},{k:'sage',d:34,side:-1,fem:true,h:1.68}],LIST=[];window.BPSTAND=LIST;
 const X=new THREE.Vector3(1,0,0),Q=new THREE.Quaternion();
 const close=(list,x,z,r)=>!!list&&list.some(c=>Math.hypot((c.x!==undefined?c.x:c[0])-x,(c.z!==undefined?c.z:c[1])-z)<r);
 /* top surface under a point (footpath is about .22 high, asphalt under .1) */
@@ -23,8 +24,9 @@ function spot(d,side){const px=S.x+Math.sin(S.h)*d,pz=S.z-Math.cos(S.h)*d,rx=Mat
 function add(kind,gl){const at_=spot(kind.d,kind.side);if(!at_)return;const m=gl.scene,mixer=new THREE.AnimationMixer(m),clip=gl.animations[0];if(clip){mixer.clipAction(clip).play();mixer.update(0)}
  m.updateMatrixWorld(true);const box=new THREE.Box3(),v=new THREE.Vector3();let spine=null;
  m.traverse(o=>{if(o.isBone){box.expandByPoint(o.getWorldPosition(v));if(!spine&&/Spine1/.test(o.name))spine=o}
-  if(o.isMesh){const t=o.material.map,hair=o.material.name==='hair';if(t){t.encoding=THREE.LinearEncoding;t.needsUpdate=true}o.material=new THREE.MeshLambertMaterial({map:t,skinning:true,side:THREE.DoubleSide,emissive:0x1c1c1c,alphaTest:hair?.45:0});o.frustumCulled=false}});
- const k=1.75/(box.max.y-box.min.y),c=box.getCenter(new THREE.Vector3()),body=new THREE.Group(),g=new THREE.Group();
+  if(o.isMesh){const sk=!!o.isSkinnedMesh,t=o.material.map,hair=o.material.name==='hair';if(t){t.encoding=THREE.LinearEncoding;t.needsUpdate=true}o.material=new THREE.MeshLambertMaterial({map:t,skinning:sk,side:THREE.DoubleSide,emissive:0x1c1c1c,alphaTest:hair?.45:0});o.frustumCulled=false}});
+ if(box.isEmpty())box.setFromObject(m);
+ const k=(kind.h||1.75)/(box.max.y-box.min.y),c=box.getCenter(new THREE.Vector3()),body=new THREE.Group(),g=new THREE.Group();
  body.add(m);body.scale.setScalar(k);body.position.set(-c.x*k,-box.min.y*k+.02,-c.z*k);
  const lift=new THREE.Group();lift.add(body);g.add(lift);g.rotation.order='YXZ';MS=null;const hy=at_.y;g.position.set(at_.x,hy,at_.z);g.rotation.y=at_.ry;sc.add(g);
  const still=!clip||clip.duration<.1;
