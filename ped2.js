@@ -9,7 +9,7 @@ if(window.__PED2||typeof THREE==='undefined'||!THREE.GLTFLoader||typeof WLK==='u
 const K=!!window.KMODE,rnd=Math.random,PI=Math.PI,TAU=PI*2,cl=(v,a,b)=>v<a?a:v>b?b:v;
 const NEAR2=85*85,FARSIM2=150*150,LOD1_2=34*34,HIDE2=118*118,LOWMEM=((navigator.deviceMemory||4)<=3);
 const CFG=K?{pool:WLK.length,idle:.035,cross:.012,edge:.55,hurry:.002,spd:[.8,1.3],turn:.003}:{pool:WLK.length,idle:.02,cross:.03,edge:.3,hurry:.004,spd:[.95,1.5],turn:.004};
-const EV={cross:0,wait:0,dodge:0,turn:0,idle:0,junction:0,stuck:0,hurry:0,stepback:0,vehPush:0,respawn:0};
+const EV={escape:0,cross:0,wait:0,dodge:0,turn:0,idle:0,junction:0,stuck:0,hurry:0,stepback:0,vehPush:0,respawn:0};
 const Qn=()=>new THREE.Quaternion(),Vn=()=>new THREE.Vector3(),AX=Vn().set(1,0,0),AY=Vn().set(0,1,0),AZ=Vn().set(0,0,1);
 const qa=Qn(),qb=Qn(),qc=Qn(),qd=Qn(),va=Vn(),vb=Vn();
 const rx=(a,o)=>(o||Qn()).setFromAxisAngle(AX,a),ry=(a,o)=>(o||Qn()).setFromAxisAngle(AY,a),rz=(a,o)=>(o||Qn()).setFromAxisAngle(AZ,a);
@@ -29,13 +29,18 @@ const DEFS=[
  {k:'shirt',url:'models/ped-overweight-v1.glb',fem:0,names:OLD,out:.28,h:[.93,1.03],w:[.95,1.1],tex:[],old:-1,wt:.13},
  {k:'polo',url:'models/ped-gangster-v1.glb',fem:0,names:OLD,out:.22,h:[.93,1.05],w:[.9,1.06],tex:[],old:-1,wt:.13},
  {k:'polo2',url:'models/ped-punching-v1.glb',fem:0,names:OLD,out:.22,h:[.94,1.06],w:[.9,1.06],tex:[],old:-1,wt:.12},
- {k:'couple',url:'models/couple-walking-v1.glb',couple:1,fem:0,names:OLD,out:.08,tex:[],old:-1,wt:0,scale:.95}];
+ {k:'couple',url:'models/couple-walking-v1.glb',couple:1,fem:0,names:OLD,out:.08,tex:[],old:-1,wt:0,scale:.95,pair:1},
+ {k:'dogwalker',url:'models/dogwalker-v1.glb',pair:1,dogw:1,delta:1,armScale:.45,fem:0,names:PF('h_'),out:.1,tex:[],old:-1,wt:0,scale:.93}];
 const RIG={};let loaded=0,wanted=DEFS.length,READY=false,POPULATED=false;
 /* ---------------------------------------------------------------- template: rest pose data + clips */
 function mkTemplate(def,scene,opt){opt=opt||{};
  scene.updateMatrixWorld(true);let sk=null;scene.traverse(o=>{if(o.isSkinnedMesh&&!sk)sk=o});if(!sk)throw new Error('no skin');
  const byName={};for(const b of sk.skeleton.bones)byName[b.name]=b;const N=opt.names||def.names,need=[N.hips,N.neck,N.head,N.lu,N.ll,N.lf,N.ru,N.rl,N.rf,N.la,N.lo,N.ra,N.ro].concat(N.sp);
  for(const n of need)if(!byName[n])throw new Error('bone '+n);
+ if(def.couple){/* the source rig has unequal left/right legs (up to 7 cm): equalise them so the pelvis does not bounce */
+  const len=(l,f)=>byName[l].position.length()+byName[f].position.length(),a=len(N.ll,N.lf),b2=len(N.rl,N.rf),m=(a+b2)/2;
+  for(const[l,f,k]of[[N.ll,N.lf,m/a],[N.rl,N.rf,m/b2]]){byName[l].position.multiplyScalar(k);byName[f].position.multiplyScalar(k)}
+  scene.updateMatrixWorld(true)}
  const T={def,names:N,corr:!!def.couple,src:scene,byName,P:{},RQ:{},q0:{},p0:{},roles:{},roleOf:{},D:{},W:{},sp:N.sp};
  for(const b of sk.skeleton.bones){T.P[b.name]=b.getWorldPosition(Vn());T.RQ[b.name]=b.getWorldQuaternion(Qn());T.q0[b.name]=b.quaternion.clone();T.p0[b.name]=b.position.clone()}
  const hb=byName[N.hips];T.root=hb;T.PQ=hb.parent?hb.parent.getWorldQuaternion(Qn()):Qn();T.PQi=T.PQ.clone().invert();
@@ -49,7 +54,12 @@ function mkTemplate(def,scene,opt){opt=opt||{};
  role('hips',N.hips);N.sp.forEach((n,i)=>role('sp'+i,n));role('neck',N.neck);role('head',N.head);
  for(const s of['p','n']){const l=T.S[s];role('u'+s,l.u);role('l'+s,l.l);role('f'+s,l.f);role('a'+s,l.a);role('o'+s,l.o)}
  const idq=()=>Qn();
- if(def.couple){/* two people in one file: the rest pose is corrected per bone (legs, feet, free arm) and the hand-held arm follows the chest */
+ if(def.delta){/* the scanned stride pose IS the rest pose: clips are rest-relative, so frame 0 reproduces the scan exactly */
+  T.delta=true;T.r={};const fe=opt.fe||{};
+  for(const s of['p','n']){const l=T.S[s];T.r['h'+s]=Math.atan2(T.P[l.l].z-T.P[l.u].z,T.P[l.u].y-T.P[l.l].y);T.r['s'+s]=Math.atan2(T.P[l.f].z-T.P[l.l].z,T.P[l.l].y-T.P[l.f].y);
+   const v=fe[l.f]||[0,-.1,.2];T.r['f'+s]=Math.atan2(-v[1],v[2])-Math.atan2(.3,1);if(l.a===opt.held)T.held=s}}
+ if(def.delta){T.down={ap:idq(),an:idq(),op:idq(),on:idq()}}
+ else if(def.couple){/* two people in one file: the rest pose is corrected per bone (legs, feet, free arm) and the hand-held arm follows the chest */
   const arc=(a,b)=>Qn().setFromUnitVectors(a.clone().normalize(),b.clone().normalize()),dv=(a,b)=>T.P[b].clone().sub(T.P[a]),FE=opt.fe||{};
   for(const n in T.RQ)T.RQ[n]=idq();
   for(const s of['p','n']){const l=T.S[s];T.RQ[l.u]=arc(dv(l.u,l.l),Vn().set(0,-1,.03));T.RQ[l.l]=arc(dv(l.l,l.f),Vn().set(0,-1,0));
@@ -63,11 +73,15 @@ function mkTemplate(def,scene,opt){opt=opt||{};
   /* forearm direction: use the hand if present (Mixamo: LeftHand), else keep along the arm */
   const hand=l.o.replace('ForeArm','Hand').replace('Fore','Hand');let h2=T.byName[hand]?hand:null;if(!h2){for(const bn in T.byName)if(T.byName[bn].parent===T.byName[l.o]&&!/ForeArm\d/.test(bn)){h2=bn;break}}
   T.down['o'+s]=h2?Qn().setFromUnitVectors(d(l.o,h2),Vn().set(x*def.out*.45,-1,.1).normalize()):Qn()}}
- T.rv=(a,b,o)=>{o.copy(T.P[b]).sub(T.P[a]);if(T.corr)o.applyQuaternion(T.RQ[a]);return o};T.legLen=T.P[N.hips].y-T.P[T.S.p.f].y;T.hipsY=T.P[N.hips].y;
+ T.ankleY=(def.couple||def.delta)?.1:T.P[T.S.p.f].y;T.rv=(a,b,o)=>{o.copy(T.P[b]).sub(T.P[a]);if(T.corr)o.applyQuaternion(T.RQ[a]);return o};T.legLen=T.P[N.hips].y-T.P[T.S.p.f].y;T.hipsY=T.P[N.hips].y;
  T.clips=mkClips(T);return T}
 /* ---------------------------------------------------------------- pose solver -> local bone quaternions */
 const Pz={h:[0,0],k:[0,0],a:[0,0],e:[0,0],lean:0,twist:0,hipTwist:0,roll:0,headYaw:0,headPitch:0,hx:0,hy:0,hipRoll:0};
 const mq=(y,x,z,o)=>{o=o||Qn();ry(y,qd).multiply(rx(x,qc)).multiply(rz(z,qb));return o.copy(qd)};
+function toLocal(T,out){const D=T.D; const q=out.q;(function walk(b,pw){const nm=b.name,role=T.roleOf[nm];let w;
+  if(role){w=T.W[nm]||(T.W[nm]=Qn());w.copy(D[role]).multiply(T.RQ[nm]);const L=q[nm]||(q[nm]=Qn());L.copy(pw).invert().multiply(w)}
+  else{w=T.W[nm]||(T.W[nm]=Qn());w.copy(pw).multiply(T.q0[nm])}
+  for(const c of b.children)if(c.isBone)walk(c,w)})(T.root,T.PQ);}
 function solve(T,p,out){
  const D=T.D,sp=T.sp,n=sp.length;
  mq(p.hipTwist,0,p.hipRoll,D.hips);
@@ -76,21 +90,19 @@ function solve(T,p,out){
  const ss=['p','n'];
  for(let i=0;i<2;i++){const s=ss[i],h=p.h[i],k=p.k[i];
   D['u'+s].copy(ry(p.hipTwist)).multiply(rx(-h));
-  D['l'+s].copy(ry(p.hipTwist)).multiply(rx(-h+k));D['f'+s].copy(ry(p.hipTwist)).multiply(rx(-.38*h+.25*k));
-  D['a'+s].copy(ry(p.twist*.8)).multiply(rx(-p.a[i])).multiply(T.down['a'+s]);
-  D['o'+s].copy(ry(p.twist*.8)).multiply(rx(-p.a[i]-p.e[i])).multiply(T.down['o'+s])}
+  if(T.delta){D['u'+s].copy(ry(p.hipTwist)).multiply(rx(-(h-T.r['h'+s])));D['l'+s].copy(ry(p.hipTwist)).multiply(rx(-((h-k)-T.r['s'+s])));D['f'+s].copy(ry(p.hipTwist)).multiply(rx((-.38*h+.25*k)-T.r['f'+s]))}
+  else{D['l'+s].copy(ry(p.hipTwist)).multiply(rx(-h+k));D['f'+s].copy(ry(p.hipTwist)).multiply(rx(-.38*h+.25*k))}
+  const as=T.delta?(T.def.armScale||1):1;D['a'+s].copy(ry(p.twist*.8)).multiply(rx(-p.a[i]*as)).multiply(T.down['a'+s]);
+  D['o'+s].copy(ry(p.twist*.8)).multiply(rx(-p.a[i]*as-(T.delta?Math.min(.7,(p.e[i]-.14)*as):p.e[i]))).multiply(T.down['o'+s])}
  if(T.held){D['a'+T.held].copy(D['sp'+(n-1)]);D['o'+T.held].copy(D['sp'+(n-1)])}
  /* keep the lower foot on the ground */
  let low=1e9;const N=T.names;
  for(const s of ss){const l=T.S[s];T.rv(N.hips,l.u,va).applyQuaternion(D.hips);
   T.rv(l.u,l.l,vb).applyQuaternion(D['u'+s]);va.add(vb);T.rv(l.l,l.f,vb).applyQuaternion(D['l'+s]);va.add(vb);
-  low=Math.min(low,va.y+T.P[N.hips].y+p.hy-T.P[l.f].y)}
+  low=Math.min(low,va.y+T.P[N.hips].y+p.hy-T.ankleY)}
  const hy=p.hy-low;
  /* world -> local */
- const q=out.q;(function walk(b,pw){const nm=b.name,role=T.roleOf[nm];let w;
-  if(role){w=T.W[nm]||(T.W[nm]=Qn());w.copy(D[role]).multiply(T.RQ[nm]);const L=q[nm]||(q[nm]=Qn());L.copy(pw).invert().multiply(w)}
-  else{w=T.W[nm]||(T.W[nm]=Qn());w.copy(pw).multiply(T.q0[nm])}
-  for(const c of b.children)if(c.isBone)walk(c,w)})(T.root,T.PQ);
+ toLocal(T,out);
  out.hips.set(p.hx,hy,0).applyQuaternion(T.PQi).add(T.p0[N.hips])}
 /* ---------------------------------------------------------------- generated animation clips */
 function mkClips(T){
@@ -116,6 +128,45 @@ function mkClips(T){
  gen('kick',.9,24,(u,p)=>{const kc=Math.pow(sn(PI*u),1.2);p.h=[1.25*kc,-.05];p.k=[.2+.8*(1-kc)*kc*2,.1];p.lean=-.12*kc;p.a=[.5,.5];p.e=[.9,.9];p.hx=-.03*kc;p.hipTwist=.1*kc});
  gen('flail',.8,24,(u,p)=>{const f=u*TAU*2;p.a=[2.3+.4*sn(f),2.3-.4*sn(f)];p.e=[.4,.4];p.h=[.55*sn(f),-.55*sn(f)];p.k=[.6,.6];p.roll=.25*sn(f*.5);p.lean=.1;p.headYaw=.3*sn(f)});
  return clips}
+/* ---------------------------------------------------------------- quadruped (dog) rig, solver and clips */
+const LEGS=['FL','FR','BL','BR'];
+function mkDogTemplate(def,scene,opt){
+ let sk=null;scene.traverse(o=>{if(o.isSkinnedMesh&&!sk)sk=o});const byName={};for(const b of sk.skeleton.bones)byName[b.name]=b;
+ const T={def,names:{hips:'d_Hips'},src:scene,byName,P:{},RQ:{},q0:{},p0:{},roleOf:{},D:{},W:{},dog:true};scene.updateMatrixWorld(true);
+ for(const n in byName)if(n.startsWith('d_')){const b=byName[n];T.P[n]=b.getWorldPosition(Vn());T.RQ[n]=b.getWorldQuaternion(Qn());T.q0[n]=b.quaternion.clone();T.p0[n]=b.position.clone();T.roleOf[n]=n;T.D[n]=Qn()}
+ T.root=byName.d_Hips;T.PQ=T.root.parent.getWorldQuaternion(Qn());T.PQi=T.PQ.clone().invert();
+ const ang=(a,b)=>Math.atan2(T.P[b].z-T.P[a].z,T.P[a].y-T.P[b].y);T.a0={};T.tip={};
+ for(const s of LEGS){const t=(opt.tips&&opt.tips[s])||[0,-.16,.08];T.tip[s]=Vn().fromArray(t);T.a0[s]=[ang('d_'+s+'Up','d_'+s+'Low'),ang('d_'+s+'Low','d_'+s+'Paw'),Math.atan2(t[2],-t[1])]}
+ const avg=(a,b)=>[0,1,2].map(i=>(T.a0[a][i]+T.a0[b][i])/2);T.nf=avg('FL','FR');T.nh=avg('BL','BR');
+ T.clips=mkDogClips(T);return T}
+function solveDog(T,p,out){const D=T.D;
+ mq(p.yaw,0,p.roll,D.d_Hips);mq(0,0,p.roll*.5,D.d_Spine);mq(-p.yaw*.7,p.pitch*.5,-p.roll*.3,D.d_Chest);
+ mq(-p.yaw*.7+p.hy*.5,p.pitch*.5+p.hp*.5,0,D.d_Neck);mq(-p.yaw*.7+p.hy,p.pitch*.5+p.hp,0,D.d_Head);mq(p.tail*.6+p.yaw,0,0,D.d_Tail1);mq(p.tail+p.yaw,0,0,D.d_Tail2);
+ for(const s of LEGS){const par=D[s[0]==='F'?'d_Chest':'d_Hips'],a0=T.a0[s],t=p.leg[s];
+  D['d_'+s+'Up'].copy(par).multiply(rx(-(t[0]-a0[0])));D['d_'+s+'Low'].copy(par).multiply(rx(-(t[1]-a0[1])));D['d_'+s+'Paw'].copy(par).multiply(rx(-(t[2]-a0[2])))}
+ /* forward kinematics for ground contact */
+ const A={},pos={};const kids={d_Hips:['d_Spine','d_Tail1','d_BLUp','d_BRUp'],d_Spine:['d_Chest'],d_Chest:['d_Neck','d_FLUp','d_FRUp'],d_Tail1:['d_Tail2'],d_Neck:['d_Head']};
+ for(const s of LEGS)kids['d_'+s+'Up']=['d_'+s+'Low'],kids['d_'+s+'Low']=['d_'+s+'Paw'];
+ (function f(n,pp,pa){A[n]=D[n];pos[n]=pp;for(const c of kids[n]||[]){va.copy(T.P[c]).sub(T.P[n]).applyQuaternion(A[n]);f(c,pp.clone().add(va),A[n])}})('d_Hips',T.P.d_Hips.clone(),null);
+ let low=1e9;for(const s of LEGS){const n='d_'+s+'Paw';vb.copy(T.tip[s]).applyQuaternion(A[n]);low=Math.min(low,pos[n].y+vb.y)}
+ low-=.015;out.hips.set(0,-low,0).applyQuaternion(T.PQi).add(T.p0.d_Hips);toLocal(T,out)}
+function mkDogClips(T){
+ const clips={},pos=v=>v>0?v:0,sn=Math.sin,cs=Math.cos;
+ const base=()=>{const leg={};for(const s of LEGS){const N=s[0]==='F'?T.nf:T.nh;leg[s]=[N[0],N[1],N[2]]}return{yaw:0,roll:0,pitch:0,hy:0,hp:0,tail:0,leg}};
+ function gen(name,dur,Ns,fn){const out={q:{},hips:Vn()},times=[],tr={},hp=[],prev={};
+  for(let i=0;i<=Ns;i++){const u=i/Ns,p=base();fn(u,p);solveDog(T,p,out);times.push(u*dur);
+   for(const nm in out.q){const q=out.q[nm];let sg=1;if(prev[nm]&&prev[nm].dot(q)<0)sg=-1;(tr[nm]||(tr[nm]=[])).push(q.x*sg,q.y*sg,q.z*sg,q.w*sg);prev[nm]=new THREE.Quaternion(q.x*sg,q.y*sg,q.z*sg,q.w*sg)}hp.push(out.hips.x,out.hips.y,out.hips.z)}
+  const tracks=[];for(const nm in tr)tracks.push(new THREE.QuaternionKeyframeTrack(nm+'.quaternion',times,tr[nm]));tracks.push(new THREE.VectorKeyframeTrack('d_Hips.position',times,hp));clips[name]=new THREE.AnimationClip(name,dur,tracks)}
+ const gait=(p,u,A,Fk,off,lean)=>{for(const s of LEGS){const N=s[0]==='F'?T.nf:T.nh,ph=TAU*(u+off[s]),sw=sn(ph),fl=Fk*Math.pow(pos(cs(ph)),1.2),tu=N[0]+A*sw,tl=N[1]+A*.55*sw-fl,tp=N[2]-A*.2*sw-fl*.35;p.leg[s]=[tu,tl,tp]}};
+ const WALK={BL:0,FL:.25,BR:.5,FR:.75},TROT={FL:0,BR:0,FR:.5,BL:.5};
+ gen('idle',4,16,(u,p)=>{const a=u*TAU;p.pitch=.012*sn(a);p.tail=.35*sn(a*2);p.hy=.12*sn(a);p.hp=.03*sn(a*2)});
+ gen('look',6,24,(u,p)=>{const a=u*TAU;p.hy=.7*sn(a);p.hp=.1*sn(a*2);p.tail=.3*sn(a*3)});
+ clips.phone=clips.idle;clips.kick=clips.idle;
+ gen('walk',1.05,24,(u,p)=>{const a=u*TAU;gait(p,u,.62,.55,WALK);p.yaw=.045*sn(a*2);p.roll=.025*sn(a*2);p.pitch=.02*cs(a*4);p.hp=.04*sn(a*4);p.tail=.25*sn(a*2)});
+ gen('run',.62,24,(u,p)=>{const a=u*TAU;gait(p,u,1.0,.9,TROT);p.yaw=.05*sn(a);p.roll=.03*sn(a);p.pitch=.1*sn(a*2);p.hp=-.08;p.tail=.5*sn(a*2)});
+ gen('punch',.7,16,(u,p)=>{const a=u*TAU,l=Math.pow(sn(PI*(u%.5)*2),2);p.pitch=.12*l;p.hp=.25*l;p.hy=.15*sn(a*2)});
+ gen('flail',.8,24,(u,p)=>{const a=u*TAU*2;for(const s of LEGS){const N=s[0]==='F'?T.nf:T.nh,k=(s==='FL'||s==='BR')?1:-1;p.leg[s]=[N[0]+.7*k*sn(a),N[1]+.4*sn(a+1),N[2]]}p.roll=.2*sn(a*.5)});
+ return clips}
 /* ---------------------------------------------------------------- instances */
 function cloneRig(T){const src=T.src,c=src.clone(true),a=[],b=[];src.traverse(o=>a.push(o));c.traverse(o=>b.push(o));
  a.forEach((o,i)=>{if(o.isSkinnedMesh){const bones=o.skeleton.bones.map(q=>b[a.indexOf(q)]);b[i].bind(new THREE.Skeleton(bones,o.skeleton.boneInverses),o.bindMatrix)}});return c}
@@ -126,15 +177,17 @@ function setupMaterials(T,scene){const def=T.def;
  T.mats=[];
  if(def.tex.length){T.mats[0]=mk(m0);const nv=LOWMEM?Math.min(def.tex.length,1):def.tex.length;
   def.tex.forEach((u,i)=>{if(i<nv||i===def.old){const t=TL.load('models/'+u+'.webp');t.flipY=false;T.mats[i+1]=mk(t)}});T.vars=T.mats.map((m,i)=>m?i:-1).filter(i=>i>=0)}
- else{T.keep=true;scene.traverse(o=>{if(o.isMesh){const hair=o.material&&o.material.name==='hair';o.material=new THREE.MeshLambertMaterial({map:(function(m){if(m){m.encoding=THREE.LinearEncoding;m.needsUpdate=true}return m})(o.material&&o.material.map),skinning:true,side:THREE.DoubleSide,emissive:0x1c1c1c,alphaTest:hair?.45:0})}});T.vars=[0]}}
+ else{T.keep=true;scene.traverse(o=>{if(o.isMesh){const hair=o.material&&o.material.name==='hair',vc=!!(o.geometry.attributes&&o.geometry.attributes.color);o.material=new THREE.MeshLambertMaterial({vertexColors:vc,map:(function(m){if(m){m.encoding=THREE.LinearEncoding;m.needsUpdate=true}return m})(o.material&&o.material.map),skinning:true,side:THREE.DoubleSide,emissive:0x1c1c1c,alphaTest:hair?.45:0})}});T.vars=[0]}}
 function prepTemplate(def,gl){const scene=gl.scene;
- if(def.couple){const ex=(gl.parser.json.asset&&gl.parser.json.asset.extras)||{},fe=ex.footEnd||{};
+ const ex=(gl.parser.json.asset&&gl.parser.json.asset.extras)||{},fe=ex.footEnd||{};
+ if(def.dogw){const Th=mkTemplate(def,scene,{names:PF('h_'),held:'h_RArm',fe}),Td=mkDogTemplate(def,scene,{tips:ex.dogTips});const T={def,src:scene,pair:[Th,Td],couple:1};setupMaterials(T,scene);Th.src=Td.src=scene;return T}
+ if(def.couple){
   const T1=mkTemplate(def,scene,{names:PF('w_'),held:'w_LArm',fe}),T2=mkTemplate(def,scene,{names:PF('m_'),held:'m_RArm',fe});
   const T={def,src:scene,pair:[T1,T2],couple:1};setupMaterials(T,scene);T1.src=T2.src=scene;return T}
  const T=mkTemplate(def,scene);setupMaterials(T,scene);return T}
-function attachCouple(w){const T=RIG.couple;if(!T)return false;const c=cloneRig(T);c.scale.setScalar(T.def.scale||1);w.g.add(c);
+function attachCouple(w,key){const T=RIG[key||'couple'];if(!T)return false;const c=cloneRig(T);c.scale.setScalar(T.def.scale||1);w.g.add(c);
  w.body={c,m0:null,m1:null,T:T.pair[0],Ts:T.pair,mixer:new THREE.AnimationMixer(c),acts:{},cur:'',lod:-1,sy:T.def.scale||1,acc:0,couple:1};
- w.fem=0;w.old=0;w.sp=K?.75+rnd()*.2:.9+rnd()*.2;w.couple=1;act(w,'idle');return true}
+ w.fem=0;w.old=0;w.sp=K?.75+rnd()*.2:.9+rnd()*.2;w.couple=1;w.pairKey=key||'couple';act(w,'idle');return true}
 function attach(w){
  const fem=rnd()<(K?.3:.36)?1:0,pool=Object.values(RIG).filter(T=>!T.couple&&!!T.def.fem===!!fem);
  const list=pool.length?pool:Object.values(RIG).filter(T=>!T.couple);if(!list.length)return false;
@@ -179,10 +232,10 @@ const VT_=()=>(typeof V6!=='undefined'&&V6.VT)||{};
 function vehicles(dt){VL.length=0;const VT=VT_(),dm=95*95;
  for(const v of VEH){if(!v.placed||!v.g.visible)continue;const x=v.px,z=v.pz,dx=x-S.x,dz=z-S.z;if(dx*dx+dz*dz>dm)continue;
   let vx=0,vz=0;if(v._t&&dt>0){vx=(x-v._x)/dt;vz=(z-v._z)/dt;if(vx*vx+vz*vz>900)vx=vz=0}v._x=x;v._z=z;v._t=1;
-  const sp=Math.hypot(vx,vz),f=sp>.5?[vx/sp,vz/sp]:[Math.sin(v.hd),-Math.cos(v.hd)],t=VT[v.type]||{l:4,w:1.8};
-  VL.push({x,z,fx:f[0],fz:f[1],hl:Math.max(.5,t.l/2),hw:Math.max(.4,t.w/2),sp,pl:0})}
- {const vf=S.vf||0,sp=Math.abs(vf),sg=vf<0?-1:1,fx=Math.sin(S.h)*sg,fz=-Math.cos(S.h)*sg;VL.push({x:S.x,z:S.z,fx,fz,hl:PV.ol,hw:PV.hw,sp,pl:1})}
- try{const us=window.BPW&&BPW.W&&BPW.W.units;if(us)for(const u of us){if(u.kind==='boat'||u.wrk)continue;const dx=u.x-S.x,dz=u.z-S.z;if(dx*dx+dz*dz>dm)continue;VL.push({x:u.x,z:u.z,fx:Math.sin(u.h),fz:-Math.cos(u.h),hl:(u.L||4)/2,hw:(u.Wd||1.8)/2,sp:Math.abs(u.v||0),pl:0})}}catch(e){}}
+  const sp=Math.hypot(vx,vz),hx=Math.sin(v.hd),hz=-Math.cos(v.hd),t=VT[v.type]||{l:4,w:1.8};
+  VL.push({x,z,fx:hx,fz:hz,hl:Math.max(.5,t.l/2),hw:Math.max(.4,t.w/2),sp,mx:sp>.5?vx/sp:hx,mz:sp>.5?vz/sp:hz,pl:0})}
+ {const vf=S.vf||0,sp=Math.abs(vf),sg=vf<0?-1:1,fx=Math.sin(S.h)*sg,fz=-Math.cos(S.h)*sg;VL.push({x:S.x,z:S.z,fx:Math.sin(S.h),fz:-Math.cos(S.h),hl:PV.ol,hw:PV.hw,sp,mx:fx,mz:fz,pl:1})}
+ try{const us=window.BPW&&BPW.W&&BPW.W.units;if(us)for(const u of us){if(u.kind==='boat'||u.wrk)continue;const dx=u.x-S.x,dz=u.z-S.z;if(dx*dx+dz*dz>dm)continue;VL.push({x:u.x,z:u.z,fx:Math.sin(u.h),fz:-Math.cos(u.h),hl:(u.L||4)/2,hw:(u.Wd||1.8)/2,sp:Math.abs(u.v||0),mx:Math.sin(u.h),mz:-Math.cos(u.h),pl:0})}}catch(e){}}
 function nearVeh(x,z,r){for(const v of VEH){if(!v.placed)continue;const t=VT_()[v.type],h=t?t.l/2:2.5;if(Math.abs(v.px-x)<h+r&&Math.abs(v.pz-z)<h+r)return true}return false}
 function nearPed(x,z,r,self){for(const q of WLK){if(q===self||!q.placed)continue;const p=q.g.position;if(Math.abs(p.x-x)<r&&Math.abs(p.z-z)<r)return true}return false}
 const laneLat=(w,wd)=>w.lane===1?wd/2-.45-rnd()*.6:wd/2+.7+rnd()*(wd>=9?1.7:1.0);
@@ -203,7 +256,7 @@ function spawn(w,mn,mx){if(!READY)return false;if(!w.body&&!attach(w))return fal
   w.ri=ri;w.k=k;w.s=s;w.dir=rnd()<.5?1:-1;w.sd=sd;w.pl=lat;w.la=Math.abs(lat);w.st='walk';w.tmr=0;w.cs=null;w.vs=w.sp*.8;w.stuck=0;w.flips=0;w.jt=0;w.acc=0;w.hurry=0;w.idleK=null;w.chk=0;
   w.cr=null;w.hold=0;w.fl=0;w.ch=0;w.g.rotation.set(0,Math.atan2(a[2]*w.dir,a[3]*w.dir),0);w.g.position.set(x,0,z);w.placed=true;w.g.visible=true;return true}
  return false}
-function populate(){if(POPULATED)return;POPULATED=true;let nc=RIG.couple?(K?2:3):0;WLK.forEach((w,i)=>{w.id=i;if(nc>0&&i%9===4){if(attachCouple(w))nc--}spawn(w,8,260)})}
+function populate(){if(POPULATED)return;POPULATED=true;let nc=RIG.couple?(K?2:3):0,nd=RIG.dogwalker?(K?1:2):0;WLK.forEach((w,i)=>{w.id=i;if(nc>0&&i%9===4){if(attachCouple(w,'couple'))nc--}else if(nd>0&&i%9===7){if(attachCouple(w,'dogwalker'))nd--}spawn(w,8,260)})}
 /* ---------------------------------------------------------------- traffic awareness */
 const TH={u:0,dx:0,dz:0,frz:false};
 function threat(w,hw){TH.u=0;TH.dx=0;TH.dz=0;TH.frz=false;const p=w.g.position;let ox=-w.tz*(w.pl>=0?1:-1),oz=w.tx*(w.pl>=0?1:-1);
@@ -216,7 +269,7 @@ function threat(w,hw){TH.u=0;TH.dx=0;TH.dz=0;TH.frz=false;const p=w.g.position;l
  const m=Math.hypot(TH.dx,TH.dz);if(m>1e-3){TH.dx/=m;TH.dz/=m}return TH}
 function crossSafe(w,hw){const p=w.g.position,cs=w.cs,a=at(w.ri,cs.s),kx=a[0]-a[3]*cs.kerb,kz=a[1]+a[2]*cs.kerb,ex=cs.ex,ez=cs.ez,dist=Math.hypot(ex-kx,ez-kz),tc=dist/(w.sp*1.2)+.7;
  for(const V of VL){if(V.sp<1.2||V.pl&&V.sp<.6)continue;const dx=V.x-kx,dz=V.z-kz;if(dx*dx+dz*dz>3600)continue;
-  for(let t=0;t<=tc;t+=.35){const f=Math.min(1,t/tc),px=kx+(ex-kx)*f,pz=kz+(ez-kz)*f,vx=V.x+V.fx*V.sp*t,vz=V.z+V.fz*V.sp*t,rx=px-vx,rz=pz-vz,aa=rx*V.fx+rz*V.fz,bb=-rx*V.fz+rz*V.fx;
+  for(let t=0;t<=tc;t+=.35){const f=Math.min(1,t/tc),px=kx+(ex-kx)*f,pz=kz+(ez-kz)*f,vx=V.x+V.mx*V.sp*t,vz=V.z+V.mz*V.sp*t,rx=px-vx,rz=pz-vz,aa=rx*V.fx+rz*V.fz,bb=-rx*V.fz+rz*V.fx;
    if(Math.abs(aa)<V.hl+1.3&&Math.abs(bb)<V.hw+1)return false}}
  return true}
 function pathBlocked(x0,z0,x1,z1){const d=Math.hypot(x1-x0,z1-z0),n=Math.max(1,Math.ceil(d/1.2));for(let i=1;i<=n;i++){const f=i/n;if(blocked(x0+(x1-x0)*f,z0+(z1-z0)*f))return true}return false}
@@ -224,6 +277,10 @@ function pathBlocked(x0,z0,x1,z1){const d=Math.hypot(x1-x0,z1-z0),n=Math.max(1,M
 const fwd=(g)=>[Math.sin(g.rotation.y),Math.cos(g.rotation.y)];
 function feel(p,dx,dz,rr){/* free direction near (dx,dz): tries straight, then +-40, +-80 degrees */
  const base=Math.atan2(dx,dz);for(const o of[0,.7,-.7,1.4,-1.4]){const a=base+o,sx=Math.sin(a),sz=Math.cos(a);if(!blocked(p.x+sx*rr,p.z+sz*rr)&&!blocked(p.x+sx*rr*.5,p.z+sz*rr*.5))return a}return null}
+function escapeVeh(w){const p=w.g.position;
+ for(let k=0;k<16;k++){const a=k*.4+rnd()*.3,r=1.6+k*.22,x=p.x+Math.cos(a)*r,z=p.z+Math.sin(a)*r;if(blocked(x,z))continue;let ok=true;
+  for(const V of VL){if(V.pl)continue;const rx=x-V.x,rz=z-V.z,aa=rx*V.fx+rz*V.fz,bb=-rx*V.fz+rz*V.fx;if(Math.abs(aa)<V.hl+.4&&Math.abs(bb)<V.hw+.4){ok=false;break}}
+  if(ok){p.x=x;p.z=z;w.inV=0;EV.escape++;return}}w.inV=0}
 function move(w,dt,tx,tz,want,th,dodge){
  const g=w.g,p=g.position;let dx=tx-p.x,dz=tz-p.z,dd=Math.hypot(dx,dz);if(dd>.001){dx/=dd;dz/=dd}else{dx=dz=0;want=0}
  let ax=0,az=0,sl=want;
@@ -242,8 +299,11 @@ function move(w,dt,tx,tz,want,th,dodge){
   if(window.BPMEDX&&BPMEDX(o0x,o0z,nx,nz,.35)){nx=o0x;nz=o0z;w.vs=0;w.stuck+=dt}}
  p.x=nx;p.z=nz;
  /* never inside a (non-player) vehicle */
- for(const V of VL){if(V.pl)continue;const rx=p.x-V.x,rz=p.z-V.z;if(rx*rx+rz*rz>64)continue;const a=rx*V.fx+rz*V.fz,b=-rx*V.fz+rz*V.fx,ha=V.hl+.25,hb=V.hw+.25;
+ for(let pass=0;pass<2;pass++)for(const V of VL){if(V.pl)continue;const rx=p.x-V.x,rz=p.z-V.z;if(rx*rx+rz*rz>64)continue;const a=rx*V.fx+rz*V.fz,b=-rx*V.fz+rz*V.fx,ha=V.hl+.25,hb=V.hw+.25;
   if(Math.abs(a)<ha&&Math.abs(b)<hb){const pa=ha-Math.abs(a),pb=hb-Math.abs(b);if(pa<pb){const s=a>=0?pa:-pa;p.x+=V.fx*s;p.z+=V.fz*s}else{const s=b>=0?pb:-pb;p.x+=-V.fz*s;p.z+=V.fx*s}EV.vehPush++}}
+ let inside=false;for(const V of VL){if(V.pl)continue;const rx=p.x-V.x,rz=p.z-V.z;if(rx*rx+rz*rz>64)continue;const a=rx*V.fx+rz*V.fz,b=-rx*V.fz+rz*V.fx;if(Math.abs(a)<V.hl+.2&&Math.abs(b)<V.hw+.2){inside=true;break}}
+ w.inV=inside?(w.inV||0)+dt:0;if(w.inV>1.1)escapeVeh(w);
+ for(const q of PLs){if(q===w)continue;const qp=q.g.position,ex=p.x-qp.x,ez=p.z-qp.z;if(Math.abs(ex)>1.6||Math.abs(ez)>1.6)continue;const r=Math.hypot(ex,ez),md=(w.couple?.8:.28)+(q.couple?.8:.28);if(r<md&&r>.001){const k=(md-r)*.5;if(!blocked(p.x+ex/r*k,p.z+ez/r*k)){p.x+=ex/r*k;p.z+=ez/r*k}}}
  const moved=Math.hypot(p.x-o0x,p.z-o0z);if(want>.4&&moved<want*dt*.25)w.stuck+=dt;else w.stuck=Math.max(0,w.stuck-dt*2)}
 /* ---------------------------------------------------------------- behaviour */
 function farStep(w,dt){const c=CUM[w.ri],len=c[c.length-1];w.s+=w.dir*w.sp*dt;if(w.s<0){w.s=0;w.dir=1}else if(w.s>len){w.s=len;w.dir=-1}
