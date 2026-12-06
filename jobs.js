@@ -91,8 +91,8 @@ function icon(glyph,col,tc){const c=document.createElement('canvas');c.width=c.h
 const m=new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthTest:false,depthWrite:false,sizeAttenuation:false,fog:false}),s=new THREE.Sprite(m);s.scale.set(.07,.07,1);s.renderOrder=999;s.userData.own=1;return s}
 function beam(col){const g=new THREE.Group(),b=new THREE.Mesh(new THREE.CylinderGeometry(2.4,2.4,70,16,1,true),new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.28,depthWrite:false,side:THREE.DoubleSide,fog:false}));b.position.y=35;g.add(b);
 const r=new THREE.Mesh(new THREE.RingGeometry(3,4.2,32),new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.6,depthWrite:false,side:THREE.DoubleSide,fog:false}));r.rotation.x=-Math.PI/2;r.position.y=.2;g.add(r);g.userData.own=1;return g}
-function person(x,z,ry){const g=V6.mkHuman(V6.humanSpec(Math.random()<.45,{h:.95+Math.random()*.12}),true);g.position.set(x,0,z);g.rotation.y=ry||0;g.visible=true;sc.add(g);return g}
-function kill(o){if(!o)return;try{sc.remove(o)}catch(e){}const own=o.userData&&o.userData.own;o.traverse&&o.traverse(m=>{try{if(m.geometry)m.geometry.dispose();if(own&&m.material){m.material.map&&m.material.map.dispose();m.material.dispose()}}catch(e){}})}
+function person(x,z,ry,mine){if(mine&&window.BPRIDER){const a=BPRIDER.actor();if(a){a.position.set(x,0,z);a.rotation.y=ry||0;sc.add(a);return a}}const g=V6.mkHuman(V6.humanSpec(Math.random()<.45,{h:.95+Math.random()*.12}),true);g.position.set(x,0,z);g.rotation.y=ry||0;g.visible=true;sc.add(g);return g}
+function kill(o){if(!o)return;if(o.userData&&o.userData.bpa){if(o.parent)o.parent.remove(o);return}/* আপলোড করা চরিত্র: ভাগ করা জ্যামিতি মুছি না */try{sc.remove(o)}catch(e){}const own=o.userData&&o.userData.own;o.traverse&&o.traverse(m=>{try{if(m.geometry)m.geometry.dispose();if(own&&m.material){m.material.map&&m.material.map.dispose();m.material.dispose()}}catch(e){}})}
 
 /* ---------- small UI ---------- */
 const st=document.createElement('style');
@@ -112,12 +112,14 @@ const V3=()=>new THREE.Vector3();
 const STAND={th:0,kn:0,arL:0,arR:0,tilt:0},HOLD={th:0,kn:0,arL:-1.35,arR:-1.35,tilt:0};
 const SEAT={bike:{x:0,y:.78,z:.5,th:-1.15,kn:1.3,arL:-.95,arR:-.95,tilt:.1}};
 const lerp=(a,b,k)=>a+(b-a)*k,ease=k=>k<0?0:k>1?1:k*k*(3-2*k);
-function pose(g,p){const u=g&&g.userData;if(!u||!u.lL)return;u.lL.rotation.x=u.lR.rotation.x=p.th;u.kL.rotation.x=u.kR.rotation.x=p.kn;u.aL.rotation.x=p.arL;u.aR.rotation.x=p.arR;u.bp.rotation.x=p.tilt}
+function pose(g,p){const u=g&&g.userData;if(u&&u.bpa){u.blend(p.th/SEAT.bike.th);return}if(!u||!u.lL)return;u.lL.rotation.x=u.lR.rotation.x=p.th;u.kL.rotation.x=u.kR.rotation.x=p.kn;u.aL.rotation.x=p.arL;u.aR.rotation.x=p.arR;u.bp.rotation.x=p.tilt}
 function mixPose(a,b,k){return{th:lerp(a.th,b.th,k),kn:lerp(a.kn,b.kn,k),arL:lerp(a.arL,b.arL,k),arR:lerp(a.arR,b.arR,k),tilt:lerp(a.tilt,b.tilt,k)}}
 const openVeh=()=>PKIND==='bike';
+/* আপলোড করা যাত্রী: চলতি বাইকের সিট অনুযায়ী চালকের পেছনে */
+function seatFor(g){const P=g&&g.userData.bpa&&window.BPBIKEP&&BPBIKEP[PCFG.bike.models[PVAR]];return P?Object.assign({},SEAT.bike,{y:P.hipY+.02,z:P.hipZ+.28}):SEAT.bike}
 function sidePt(zz){const sg=J.sg||1,v=new THREE.Vector3(sg*(PV.hw+.6),0,zz===undefined?(openVeh()?.45:0):zz);bus.updateMatrixWorld(true);return bus.localToWorld(v)}
 function chooseSide(px,pz){bus.updateMatrixWorld(true);const l=bus.worldToLocal(new THREE.Vector3(px,0,pz));J.sg=l.x<0?-1:1}
-function walkTo(g,tx,tz,sp,dt,o){const dx=tx-g.position.x,dz=tz-g.position.z,d=Math.hypot(dx,dz);if(d<.05)return 0;const st=Math.min(d,sp*dt);g.position.x+=dx/d*st;g.position.z+=dz/d*st;g.rotation.y=Math.atan2(dx,dz);o.ph=(o.ph||0)+dt*sp*2.2;try{V6.animH(g,o.ph,1)}catch(e){}return d-st}
+function walkTo(g,tx,tz,sp,dt,o){const dx=tx-g.position.x,dz=tz-g.position.z,d=Math.hypot(dx,dz);if(d<.05)return 0;const st=Math.min(d,sp*dt);g.position.x+=dx/d*st;g.position.z+=dz/d*st;g.rotation.y=Math.atan2(dx,dz);o.ph=(o.ph||0)+dt*sp*2.2;try{if(g.userData.bpa)g.userData.walk(o.ph*1.5);else V6.animH(g,o.ph,1)}catch(e){}return d-st}
 function mkParcel(col){const g=new THREE.Group(),b=new THREE.Mesh(new THREE.BoxGeometry(.34,.3,.26),new THREE.MeshLambertMaterial({color:0xc8a26b})),t=new THREE.Mesh(new THREE.BoxGeometry(.35,.07,.27),new THREE.MeshLambertMaterial({color:col?new THREE.Color(col):0xe53935}));t.position.y=.17;g.add(b);g.add(t);g.userData.own=1;sc.add(g);return g}
 function carryLocal(){return openVeh()?new THREE.Vector3(0,.98,.66):new THREE.Vector3(0,.9,0)}
 function hand(g,k){const v=new THREE.Vector3(0,1.2,.5);g.updateMatrixWorld(true);return g.localToWorld(v)}
@@ -126,10 +128,10 @@ function animsTick(dt){for(let i=anims.length-1;i>=0;i--){let done=true;try{done
 
 /* যাত্রী ওঠা */
 function boardTick(j,dt){const b=j.pg;if(!b||b.st==='seated'||b.st==='in')return;b.t+=dt;const g=b.g;
-if(b.t>7||Math.abs(S.vf)>6){if(openVeh()){bus.attach(g);g.position.set(SEAT.bike.x,SEAT.bike.y-.92,SEAT.bike.z);g.rotation.set(0,Math.PI,0);pose(g,SEAT.bike);b.st='seated'}else{kill(g);b.g=null;b.st='in'}return}
-if(b.st==='walk'){const t=sidePt();const d=walkTo(g,t.x,t.z,2.7,dt,b);if(d<.4){b.st='climb';b.t=0;b.k=0;bus.attach(g);b.l0=g.position.clone();b.r0=g.rotation.y;try{V6.animH(g,0,0)}catch(e){}}}
+if(b.t>7||Math.abs(S.vf)>6){if(openVeh()){const s=seatFor(g);bus.attach(g);g.position.set(s.x,s.y-.92,s.z);g.rotation.set(0,Math.PI,0);pose(g,s);b.st='seated'}else{kill(g);b.g=null;b.st='in'}return}
+if(b.st==='walk'){const t=sidePt();const d=walkTo(g,t.x,t.z,2.7,dt,b);if(d<.4){b.st='climb';b.t=0;b.k=0;bus.attach(g);b.l0=g.position.clone();b.r0=g.rotation.y;try{V6.animH(g,0,0);if(g.userData.bpa)g.userData.blend(0)}catch(e){}}}
 else if(b.st==='climb'){b.k=Math.min(1,b.k+dt/.9);const e=ease(b.k);
-if(openVeh()){const s=SEAT.bike;g.position.set(lerp(b.l0.x,s.x,e),lerp(b.l0.y,s.y-.92,e)+Math.sin(e*3.14)*.18,lerp(b.l0.z,s.z,e));g.rotation.y=lerp(b.r0,Math.PI+Math.round((b.r0-Math.PI)/6.283)*0,e);pose(g,mixPose(STAND,s,e))}
+if(openVeh()){const s=seatFor(g);g.position.set(lerp(b.l0.x,s.x,e),lerp(b.l0.y,s.y-.92,e)+Math.sin(e*3.14)*.18,lerp(b.l0.z,s.z,e));g.rotation.y=lerp(b.r0,Math.PI+Math.round((b.r0-Math.PI)/6.283)*0,e);pose(g,mixPose(STAND,s,e))}
 else{g.position.set(lerp(b.l0.x,0,e),b.l0.y,lerp(b.l0.z,0,e));g.scale.setScalar(Math.max(.01,1-e))}
 if(b.k>=1){if(openVeh())b.st='seated';else{kill(g);b.g=null;b.st='in'}}}}
 /* যাত্রী নামা */
@@ -189,7 +191,7 @@ else if(type==='med'){const cand=[];for(const a of MEDA){let ax=a.fx,az=a.fz;if(
 const w=weighted(cand);if(!w){J.cd=10;return}const s=side(w[1]);sp={x:s.x,z:s.z,ry:s.ry,ri:w[1][4]};o.brand=pick(w[0].n);o.col='#2e7d32';o.tc='#fff';o.item=pick(MED_ITEMS);o.where=w[0].pl;o.glyph='ওষুধ'}
 else{const lo=type==='pax'?(KM?100:130):(KM?150:180),hi=type==='pax'?(KM?380:450):(KM?520:650);let l=ring(S.x,S.z,lo,hi,fx,fz);if(!l.length)l=ring(S.x,S.z,60,1100,fx,fz);const p=weighted(l);if(!p){J.cd=10;return}const s=side(p);sp={x:s.x,z:s.z,ry:s.ry,ri:p[4]};
 if(type==='pax'){o.glyph='!';o.col='#ffc400';o.tc='#222';o.brand='যাত্রী'}else{const ch=pick(CH);o.brand=ch.n;o.col=ch.c;o.tc=ch.t;o.item=ch.it;o.glyph='খাবার'}o.where=roadN(p[4])}
-o.x=sp.x;o.z=sp.z;o.fig=person(sp.x,sp.z,sp.ry);o.ico=icon(o.glyph,o.col,o.tc);o.ico.position.set(sp.x,3.4,sp.z);sc.add(o.ico);if(type==='dhaba'||type==='med'){o.beam=beam(0x34d399);o.beam.position.set(sp.x,0,sp.z);sc.add(o.beam)}
+o.x=sp.x;o.z=sp.z;o.fig=person(sp.x,sp.z,sp.ry,type==='pax'&&PKIND==='bike');o.ico=icon(o.glyph,o.col,o.tc);o.ico.position.set(sp.x,3.4,sp.z);sc.add(o.ico);if(type==='dhaba'||type==='med'){o.beam=beam(0x34d399);o.beam.position.set(sp.x,0,sp.z);sc.add(o.beam)}
 J.offer=o;
 if(type==='pax')say('🙋 কেউ রাইড চাইছে — হলুদ চিহ্নের কাছে যান',3);
 else{say('📞 '+o.brand+': ভাই, একটা অর্ডার আছে — এখনই আসেন!',3.2);say2('📍 '+o.where+(type==='food'?' এলাকা':''),2.4)}}
