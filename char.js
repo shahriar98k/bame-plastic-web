@@ -1,5 +1,7 @@
 /* char.js — খেলার মূল চরিত্র (মানুষ): হাঁটা, দৌড়, লাফ, গাড়ি/বাইকে ওঠা-নামা, চালানো।
-   মডেল: "Muscular Male by Tripo" — TripoAI-user (Sketchfab), লাইসেন্স CC BY 4.0 (হাড়-কাঠামো, স্কিন-ওয়েট ও অ্যানিমেশন যোগ করা হয়েছে; ত্রিভুজ ~২০,০০০, টেক্সচার ১০২৪px)
+   চরিত্র বদল: 👤 বাটন (ডান-উপরে)। নতুন চরিত্র যোগ করতে নিচের CH তালিকায় এক লাইন।
+   মডেল ২: "Monk Robe by Tripo" (Sketchfab) — লেখক-লিংক ও লাইসেন্স README-তে নিশ্চিত করা বাকি (হাড়-কাঠামো/ওয়েট যোগ; অ্যানিমেশন প্রথম চরিত্রের)।
+   মডেল ১: "Muscular Male by Tripo" — TripoAI-user (Sketchfab), লাইসেন্স CC BY 4.0 (হাড়-কাঠামো, স্কিন-ওয়েট ও অ্যানিমেশন যোগ করা হয়েছে; ত্রিভুজ ~২০,০০০, টেক্সচার ১০২৪px)
    উৎস: https://sketchfab.com/3d-models/muscular-male-by-tripo-554f55f11d7b485ea459403bb30bf5f1
    নিয়ন্ত্রণ (হেঁটে চলার সময়): ▲/W = হাঁটা, টান/Shift = দৌড়, ▼/S = পিছনে, ◀ ▶ = ঘোরা, ব্রেক/Space = লাফ, F বা 🚪 বাটন = ওঠা/নামা, টেনে ঘোরানো = ক্যামেরা।
    এই ফাইল game1.js-এর কিছু বদলায়নি: শুধু step/render/setPlayer/engUpdate মুড়ে দেয় এবং BPBUSTCAM হুক ব্যবহার করে।
@@ -7,7 +9,10 @@
 (function(){
 if(window.__BPCH||typeof THREE==='undefined'||!THREE.GLTFLoader||typeof setPlayer!=='function'||typeof S==='undefined'||typeof PCFG==='undefined')return;
 window.__BPCH=1;
-const URL_='models/player-man-v1.glb',HS=1.76;/* মডেল ১.০ একক লম্বা = ১.৭৬ মিটার */
+const HS=1.76;
+const CH={man:{u:'models/player-man-v1.glb',n:'পালোয়ান'},monk:{u:'models/player-monk-v1.glb',n:'সন্ন্যাসী'}};/* নতুন চরিত্র: id:{u:'models/…glb',n:'নাম'} */
+let CUR='man';try{const c=localStorage.getItem('bpChar');if(CH[c])CUR=c}catch(e){}
+const CC={};/* মডেল ১.০ একক লম্বা = ১.৭৬ মিটার */
 const HIPH=.485;/* পা থেকে কোমরের উচ্চতা (মডেল এককে) */
 const BIKEP={fz16:{hipY:.95,hipZ:.22,lean:.55,gx:.3,gy:1.06,gz:-.3,feet:[[.2,.3,.18],[-.2,.3,.18]]},iron883:{hipY:.78,hipZ:.42,lean:.32,gx:.42,gy:1.0,gz:-.28,feet:[[.22,.3,.2],[-.22,.3,.2]]},hd72:{hipY:.74,hipZ:.52,lean:.38,gx:.39,gy:1.12,gz:-.26,feet:[[.2,.3,-.05],[-.2,.3,-.05]]},xdiavel:{hipY:.86,hipZ:.38,lean:.45,gx:.36,gy:1.05,gz:-.42,feet:[[.22,.3,-.12],[-.22,.3,-.12]]},pulsar:{hipY:.93,hipZ:.34,lean:.4,gx:.33,gy:1.0,gz:-.2,feet:[[.22,.33,.14],[-.22,.33,.14]]},ironcus:{hipY:.68,hipZ:.47,lean:.32,gx:.37,gy:.94,gz:-.32,feet:[[.22,.24,.1],[-.22,.24,.1]]},r15:{hipY:.93,hipZ:.3,lean:.82,gx:.27,gy:.97,gz:-.34,feet:[[.2,.38,.22],[-.2,.38,.22]]},gixxer:{hipY:.93,hipZ:.35,lean:.62,gx:.34,gy:.97,gz:-.4,feet:[[.2,.36,.25],[-.2,.36,.25]]},cb750f:{hipY:.9,hipZ:.28,lean:.42,gx:.33,gy:1.08,gz:-.45,feet:[[.22,.3,.05],[-.22,.3,.05]]},motogp:{hipY:.92,hipZ:.24,lean:.95,gx:.27,gy:.94,gz:-.5,feet:[[.2,.4,.2],[-.2,.4,.2]]},v4r:{hipY:.95,hipZ:.24,lean:.85,gx:.28,gy:.93,gz:-.45,feet:[[.2,.4,.2],[-.2,.4,.2]]},sfv4:{hipY:.91,hipZ:.26,lean:.52,gx:.34,gy:.99,gz:-.46,feet:[[.22,.38,.16],[-.22,.38,.16]]},jawa:{hipY:.88,hipZ:.28,lean:.36,gx:.34,gy:1.07,gz:-.28,feet:[[.22,.3,0],[-.22,.3,0]]},fatboy:{hipY:.72,hipZ:.45,lean:.2,gx:.4,gy:1.16,gz:-.13,feet:[[.24,.26,-.3],[-.24,.26,-.3]]},bronze:{hipY:.84,hipZ:.36,lean:.4,gx:.34,gy:1.05,gz:-.22,feet:[[.22,.3,-.08],[-.22,.3,-.08]]},tracker:{hipY:.88,hipZ:.3,lean:.55,gx:.32,gy:1.0,gz:-.42,feet:[[.22,.34,.1],[-.22,.34,.1]]},scrambler:{hipY:.88,hipZ:.3,lean:.3,gx:.35,gy:1.11,gz:-.3,feet:[[.22,.32,0],[-.22,.32,0]]}};window.BPBIKEP=BIKEP;
 const BIKE0={hipY:.99,hipZ:.28,lean:.55,gx:.3,gy:1.12,gz:-.52,feet:[[.23,.54,.02],[-.23,.54,.02]]};
@@ -20,15 +25,21 @@ const sm=t=>{t=Math.min(1,Math.max(0,t));return t*t*(3-2*t)};
 const key=()=>{const c=PCFG[PKIND];return(c&&c.models&&c.models[PVAR])||PKIND};
 const cls=()=>{const k=PV&&PV.kind;return k==='bike'?'bike':(k==='car'||k==='cng')?'car':null};
 /* ---------- লোড ---------- */
-new THREE.GLTFLoader().load(URL_,g=>{
- const rig=new THREE.Group(),mod=g.scene;mod.position.y=.5;rig.add(mod);rig.scale.setScalar(HS);
+function buildChar(g){const rig=new THREE.Group(),mod=g.scene;mod.position.y=.5;rig.add(mod);rig.scale.setScalar(HS);
  mod.traverse(o=>{if(o.isSkinnedMesh||o.isMesh){o.frustumCulled=false;o.castShadow=true;o.receiveShadow=false;o.userData.own=1;const m=o.material;if(m){if(m.map){m.map.encoding=THREE.LinearEncoding;m.map.anisotropy=4;m.map.needsUpdate=true}m.roughness=.82;m.metalness=0;if(typeof ENV!=='undefined'){m.envMap=ENV;m.envMapIntensity=.35;if(typeof ENVM!=='undefined')ENVM.push(m)}m.needsUpdate=true}}});
- M.rig=rig;M.mod=mod;M.mix=new THREE.AnimationMixer(mod);M.info=(g.parser&&g.parser.json&&g.parser.json.asset&&g.parser.json.asset.extras&&g.parser.json.asset.extras.clipInfo)||{};
- g.animations.forEach(c=>{M.A[c.name]=M.mix.clipAction(c)});
- const B={};mod.traverse(o=>{if(o.isBone)B[o.name]=o});M.B=B;
- M.ready=true;rig.visible=false;sc.add(rig);M.mix.addEventListener('finished',e=>onDone(e.action));
- attachIfDriving();
-},undefined,e=>console.warn('char.js: মডেল লোড হয়নি',e));
+ const mix=new THREE.AnimationMixer(mod),A={};g.animations.forEach(c=>{A[c.name]=mix.clipAction(c)});const B={};mod.traverse(o=>{if(o.isBone)B[o.name]=o});
+ const info=(g.parser&&g.parser.json&&g.parser.json.asset&&g.parser.json.asset.extras&&g.parser.json.asset.extras.clipInfo)||{};
+ mix.addEventListener('finished',e=>onDone(e.action));return{rig,mod,mix,A,B,info}}
+function loadChar(id,cb){if(CC[id])return cb(CC[id]);new THREE.GLTFLoader().load(CH[id].u,g=>{CC[id]=buildChar(g);cb(CC[id])},undefined,e=>{console.warn('char.js: মডেল লোড হয়নি',e);M.swBusy=0})}
+loadChar(CUR,c=>{M.rig=c.rig;M.mod=c.mod;M.mix=c.mix;M.A=c.A;M.B=c.B;M.info=c.info;M.ready=true;c.rig.visible=false;sc.add(c.rig);attachIfDriving()});
+/* চরিত্র বদল (খেলার মাঝেই) */
+function swapChar(id){if(!M.ready||M.swBusy||id===CUR||M.mode==='enter'||M.mode==='exit')return;M.swBusy=1;
+ loadChar(id,c=>{const o=M.rig,par=o.parent;c.rig.position.copy(o.position);c.rig.rotation.copy(o.rotation);c.rig.scale.copy(o.scale);c.rig.visible=o.visible;
+  if(M.mix)M.mix.stopAllAction();if(par){par.remove(o);par.add(c.rig)}
+  M.rig=c.rig;M.mod=c.mod;M.mix=c.mix;M.A=c.A;M.B=c.B;M.info=c.info;M.cur=null;CUR=id;try{localStorage.setItem('bpChar',id)}catch(e){}
+  if(M.mode==='veh')attachIfDriving();else{M.state='idle';M.idleT=0;play('idle',{fade:.01})}
+  M.swBusy=0;toast('চরিত্র: '+CH[id].n,2)})}
+function nextChar(){const k=Object.keys(CH);swapChar(k[(k.indexOf(CUR)+1)%k.length])}
 /* ---------- অ্যানিমেশন ---------- */
 function play(n,o){o=o||{};const a=M.A[n];if(!a)return null;const f=o.fade===undefined?.2:o.fade;
  a.enabled=true;a.setLoop(o.once?THREE.LoopOnce:THREE.LoopRepeat,Infinity);a.clampWhenFinished=!!o.once;
@@ -121,7 +132,7 @@ function footCam(dt){const mv=Math.abs(M.speed);if(!M.drag&&mv>.4&&inp.G)M.camOf
  const k=Math.min(1,10*dt);cam.position.x+=(tx-cam.position.x)*(M.camSnap?1:k);cam.position.y+=(ty-cam.position.y)*(M.camSnap?1:k);cam.position.z+=(tz-cam.position.z)*(M.camSnap?1:k);M.camSnap=0;
  cam.lookAt(px+fx*.4,M.y+1.35,pz+fz*.4);cam.fov=62;cam.updateProjectionMatrix();cp.copy(cam.position);if(typeof SKY!=='undefined')SKY.position.copy(cam.position)}
 /* ---------- ওঠা / নামা ---------- */
-function setBtn(){if(!M.btn)return;let t='',show=false;
+function setBtn(){if(M.cbtn){const sh=G.started&&!G.over?'block':'none';if(M.cbtn.style.display!==sh)M.cbtn.style.display=sh}if(!M.btn)return;let t='',show=false;
  if(M.mode==='veh'&&M.seat&&G.started&&!G.over){show=true;t='🚪 নামুন'}
  else if(M.mode==='foot'){if(nearVeh()){show=true;t='🚗 উঠুন'}}
  if(M.btn.dataset.t!==t){M.btn.dataset.t=t;M.btn.textContent=t}M.btn.style.display=show?'block':'none'}
@@ -193,9 +204,11 @@ window.BPBUSTCAM=function(dt){if(prevH)prevH(dt);if(!M.ready)return;dt=Math.min(
 /* ---------- UI ও ইনপুট ---------- */
 function initUI(){const b=document.createElement('button');b.id='bX';b.className='b';b.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--sb,0px) + 50px);z-index:30;display:none;width:auto;min-width:96px;height:48px;padding:0 12px;font:800 16px "Hind Siliguri",sans-serif;border-radius:14px;background:rgba(255,214,10,.88);color:#111;border:2px solid #fff';
  b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();interact()});document.body.appendChild(b);M.btn=b;
- addEventListener('keydown',e=>{if(e.target&&e.target.tagName==='INPUT')return;if((e.key==='f'||e.key==='F')&&!e.repeat)interact()});
+ const cb=document.createElement('button');cb.id='bC';cb.className='b';cb.textContent='👤';cb.title='চরিত্র বদল';cb.style.cssText='right:8px;top:calc(var(--st,0px) + 166px);z-index:30;width:44px;height:44px;font-size:22px;border-radius:14px';cb.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();nextChar()});document.body.appendChild(cb);M.cbtn=cb;
+ addEventListener('keydown',e=>{if(e.target&&e.target.tagName==='INPUT')return;if((e.key==='c'||e.key==='C')&&!e.repeat&&M.mode!=='enter'&&M.mode!=='exit')nextChar();if((e.key==='f'||e.key==='F')&&!e.repeat)interact()});
  const cv=document.getElementById('g');if(cv){cv.addEventListener('pointerdown',e=>{if(M.mode==='foot')M.drag={x:e.clientX,y:e.clientY}});
   addEventListener('pointermove',e=>{if(M.drag&&M.mode==='foot'){M.camOff-=(e.clientX-M.drag.x)*.006;M.camPitch=Math.min(.9,Math.max(-.05,M.camPitch+(e.clientY-M.drag.y)*.004));M.drag={x:e.clientX,y:e.clientY}}});
   addEventListener('pointerup',()=>{M.drag=null})}}
+M.swap=swapChar;M.next=nextChar;M.interact=interact;
 window.BPCHAR=M;
 })();
