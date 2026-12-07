@@ -30,7 +30,7 @@ function buildChar(g){const rig=new THREE.Group(),mod=g.scene;mod.position.y=.5;
  const mix=new THREE.AnimationMixer(mod),A={};g.animations.forEach(c=>{A[c.name]=mix.clipAction(c)});const B={};mod.traverse(o=>{if(o.isBone)B[o.name]=o});
  const info=(g.parser&&g.parser.json&&g.parser.json.asset&&g.parser.json.asset.extras&&g.parser.json.asset.extras.clipInfo)||{};
  mix.addEventListener('finished',e=>onDone(e.action));return{rig,mod,mix,A,B,info}}
-function loadChar(id,cb){if(CC[id])return cb(CC[id]);new THREE.GLTFLoader().load(CH[id].u,g=>{CC[id]=buildChar(g);cb(CC[id])},undefined,e=>{console.warn('char.js: মডেল লোড হয়নি',e);M.swBusy=0})}
+function loadChar(id,cb){if(CC[id])return cb(CC[id]);new THREE.GLTFLoader().load(CH[id].u,g=>{CC[id]=buildChar(g);if(window.BPOUT)BPOUT.dressPlayer(g.scene,id);/*outfit.js*/cb(CC[id])},undefined,e=>{console.warn('char.js: মডেল লোড হয়নি',e);M.swBusy=0})}
 loadChar(CUR,c=>{M.rig=c.rig;M.mod=c.mod;M.mix=c.mix;M.A=c.A;M.B=c.B;M.info=c.info;M.ready=true;c.rig.visible=false;sc.add(c.rig);attachIfDriving()});
 /* চরিত্র বদল (খেলার মাঝেই) */
 function swapChar(id){if(!M.ready||M.swBusy||id===CUR||M.mode==='enter'||M.mode==='exit')return;M.swBusy=1;

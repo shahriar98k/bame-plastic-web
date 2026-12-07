@@ -192,6 +192,7 @@ function attach(w){
  const fem=rnd()<(K?.3:.36)?1:0,pool=Object.values(RIG).filter(T=>!T.couple&&!!T.def.fem===!!fem);
  const list=pool.length?pool:Object.values(RIG).filter(T=>!T.couple);if(!list.length)return false;
  let tw=0;for(const T of list)tw+=T.def.wt;let r=rnd()*tw,T=list[0];for(const t of list){r-=t.def.wt;if(r<=0){T=t;break}}
+ if(window.BPOUT&&!BPOUT.ready(T))return false;/*outfit.js*/
  const def=T.def,c=cloneRig(T);let vi=0,old=0;
  if(def.old>=0&&T.mats[def.old+1]&&rnd()<.14){vi=def.old+1;old=1}
  else if(def.tex.length){const opts=T.vars.filter(i=>i!==def.old+1);vi=opts[Math.floor(rnd()*opts.length)]}
@@ -199,7 +200,7 @@ function attach(w){
  let m0=null,m1=null;c.traverse(o=>{if(o.isSkinnedMesh){if(!T.keep)o.material=mat;o.frustumCulled=true;if(o.name==='LOD1')m1=o;else if(!m0)m0=o}});
  if(m1===null||m1===m0)m1=null;if(m1)m1.visible=false;
  c.scale.set(sx,sy,sx);if(old)c.rotation.x=.08;w.g.add(c);
- w.body={c,m0,m1,T,mixer:new THREE.AnimationMixer(c),acts:{},cur:'',lod:-1,sy,acc:0,ts:1};
+ w.body={c,m0,m1,T,mixer:new THREE.AnimationMixer(c),acts:{},cur:'',lod:-1,sy,acc:0,ts:1};if(window.BPOUT)BPOUT.dress(w,T,c,m0);/*outfit.js*/
  w.fem=def.fem;w.old=old;w.sp=old?.7+rnd()*.25:CFG.spd[0]+rnd()*(CFG.spd[1]-CFG.spd[0]);if(!old&&rnd()<.12)w.sp*=1.3;
  act(w,'idle');return true}
 function act(w,name,ts){const B=w.body;if(!B)return;let A=B.acts[name];
