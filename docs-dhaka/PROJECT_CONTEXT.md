@@ -21,3 +21,8 @@ Old data inside is cleared there. Do not place anything inside these.
 - Do not claim anything works unless tested. Say what was NOT tested (Android, phone fps, live site).
 - New in-game text in Bengali. Credit every model in README (author, link, licence).
 - Keep the old generator as a fallback switch until the new look is tested.
+
+## Mosques (added 2026-12-07, branch feature/mosques)
+- `mosques.js` places mosques at runtime. Each plot is reserved in `OCC` (no procedural buildings) and colliders go in `XBB`.
+- Hatirjheel park (centre 300,-3200, radius ~205 m) is reserved in `BPEXC` and `OCC`. Do not build there.
+- Positions and rules: `MOSQUE_PLACEMENT_REPORT.md`. Console: `BPMOS.list()`.

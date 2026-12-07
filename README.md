@@ -90,3 +90,12 @@ Scores are checked for range (0 – 100,000,000) and limited to one submit per 2
 - Bike model "Honda CB 750 F Super Sport 1970💛" by ᗩᒪE᙭. Kᗩ.🚗 (Sketchfab), licence CC-BY-4.0 — https://sketchfab.com/3d-models/honda-cb-750-f-super-sport-1970-f121301624174b179ca4d50158797b03 (modified: resized, simplified, smaller textures, wheels separated)
 - Bike model "Motorcycle - Custom Bike "JAWA" (LOW-POLY)" by kreems (Sketchfab), licence CC-BY-4.0 — https://sketchfab.com/3d-models/motorcycle-custom-bike-jawa-low-poly-13771fe558604aedae09b5157029e790 (modified: resized, simplified, smaller textures, wheels separated)
 - Clothing for the men (models/outfits/*, built by tools/clothing/): 3D shirts, T-shirts, polos, hoodies, trousers and shoes supplied by Shahriar Kamal (the game owner, who states he is the author). Modified: cleaned, merged layers, re-meshed to a few thousand triangles, textures re-baked into one atlas, fitted to each character at runtime (outfit.js). Some garments show real brand logos (Tommy Hilfiger on tee_tommy; Adidas on shoe_adidas_mid and shoe_adidas_white). Set BPOUT.cfg.brands=false in outfit.js to leave those out.
+- Mosque models (supplied by Shahriar Kamal; optimised copies: fewer triangles, smaller textures, extra LOD file; design unchanged; files models/mosque-*-v1.glb):
+  - "Mosque (Masjid) 3D cartoon model" by barachotabhaivlogs, CC BY 4.0 — https://sketchfab.com/3d-models/mosque-masjid-3d-cartoon-model-b095c915d8a64ff8822069688a22e167
+  - "Mosque Model" by nirufu2000, CC BY 4.0 — https://sketchfab.com/3d-models/mosque-model-0d3e78c0a6054b08bf5f53bec137efc0
+  - "Small Mosque" by Mokokow, CC BY 4.0 — https://sketchfab.com/3d-models/small-mosque-e80b5d4440254608bcc33cefb43c38c0
+  - "Masjid (Mosque)" by AyunFat, CC BY 4.0 (ground frame removed) — https://sketchfab.com/3d-models/masjid-mosque-d499d9113e7440c38aa7922880cbaeff
+  - "Bismillah Masjid" by syahrastania, CC BY 4.0 — https://sketchfab.com/3d-models/bismillah-masjid-cc02e446b88044468ca7ee17e71d9312
+  - "Mosque Cami" by askardes, CC BY 4.0 (rotated to face +Z, one plate removed) — https://sketchfab.com/3d-models/mosque-cami-91a3f0479b0e414485f65ce246af3574
+  - "Balikpapan Islamic Center Mosque (BIC) - Tower" by dekahobby, CC BY 4.0 — https://sketchfab.com/3d-models/balikpapan-islamic-center-mosque-bic-tower-1ed929122c3c4f9a821753b456628817
+  - "Mosque" by assetfactory, Sketchfab Standard licence (UNDER REVIEW, may be removed) — https://sketchfab.com/3d-models/mosque-1f0b8f2eec0944fba13b1af00caafbe2
