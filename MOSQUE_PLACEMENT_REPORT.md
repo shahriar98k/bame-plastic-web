@@ -26,7 +26,7 @@ Y is ground level (flat map). Rotation is the Y rotation in degrees; the front g
 |---|---|---|---|---|---|---|---|---|---|---|
 | DHK-01 | Dhaka | Shahbag | mosque-golden-v1.glb | -1505 | 0.00 | -858 | 87 | 0.95 | ছোট |  |
 | DHK-02 | Dhaka | Dhaka University | mosque-lattice-v1.glb | -1414 | 0.00 | 134 | 132 | 1 | মাঝারি |  |
-| DHK-03 | Dhaka | Motijheel | mosque-green4-v1.glb | 1228 | 0.00 | 399 | 355 | 1.25 | ল্যান্ডমার্ক | Licence: Sketchfab Standard (needs decision) |
+| DHK-03 | Dhaka | Motijheel | mosque-green4-v1.glb | 1228 | 0.00 | 399 | 355 | 1.25 | ল্যান্ডমার্ক | Licence confirmed by owner |
 | DHK-04 | Dhaka | Kakrail | mosque-cartoon-v1.glb | 136 | 0.00 | -947 | 237 | 0.95 | ছোট |  |
 | DHK-05 | Dhaka | Karwan Bazar | mosque-orange-v1.glb | -1770 | 0.00 | -2079 | 290 | 1.2 | মাঝারি |  |
 | DHK-06 | Dhaka | Moghbazar-Mouchak | mosque-lattice-v1.glb | 188 | 0.00 | -1404 | 142 | 0.62 | ছোট |  |
@@ -38,7 +38,7 @@ Y is ground level (flat map). Rotation is the Y rotation in degrees; the front g
 | DHK-12 | Dhaka | Khilgaon | mosque-cartoon-v1.glb | 1580 | 0.00 | -1257 | 110 | 0.9 | ছোট |  |
 | DHK-13 | Dhaka | Banasree | mosque-orange-v1.glb | 4554 | 0.00 | -2029 | 350 | 0.8 | ছোট |  |
 | DHK-14 | Dhaka | Basabo | mosque-lattice-v1.glb | 2728 | 0.00 | -3680 | 27 | 0.6 | ছোট |  |
-| DHK-15 | Dhaka | Jatrabari | mosque-green4-v1.glb | 1897 | 0.00 | 2213 | 324 | 0.8 | মাঝারি | Licence: Sketchfab Standard (needs decision) |
+| DHK-15 | Dhaka | Jatrabari | mosque-green4-v1.glb | 1897 | 0.00 | 2213 | 324 | 0.8 | মাঝারি | Licence confirmed by owner |
 | DHK-16 | Dhaka | Doyagonj | mosque-bismillah-v1.glb | 1628 | 0.00 | 2423 | 27 | 0.42 | ছোট | Small scale only (original has floating minaret caps) |
 | DHK-17 | Dhaka | Bangshal (Old Dhaka) | mosque-golden-v1.glb | -327 | 0.00 | 1681 | 185 | 0.8 | ছোট |  |
 | DHK-18 | Dhaka | Armanitola (Old Dhaka) | mosque-lattice-v1.glb | -771 | 0.00 | 2137 | 265 | 0.95 | মাঝারি |  |
@@ -54,14 +54,14 @@ Y is ground level (flat map). Rotation is the Y rotation in degrees; the front g
 | DHK-28 | Dhaka | Pallabi | mosque-golden-v1.glb | -4684 | 0.00 | -10384 | 271 | 0.88 | ছোট |  |
 | DHK-29 | Dhaka | Kalshi | mosque-orange-v1.glb | -3421 | 0.00 | -10340 | 96 | 0.82 | ছোট |  |
 | DHK-30 | Dhaka | Uttara South | mosque-cartoon-v1.glb | -4869 | 0.00 | -12528 | 91 | 0.92 | ছোট |  |
-| DHK-31 | Dhaka | Uttara Central | mosque-green4-v1.glb | -4566 | 0.00 | -14040 | 262 | 1.2 | ল্যান্ডমার্ক | Licence: Sketchfab Standard (needs decision) |
+| DHK-31 | Dhaka | Uttara Central | mosque-green4-v1.glb | -4566 | 0.00 | -14040 | 262 | 1.2 | ল্যান্ডমার্ক | Licence confirmed by owner |
 | DHK-32 | Dhaka | Uttara North | mosque-cami-v1.glb | -4343 | 0.00 | -15101 | 261 | 0.68 | মাঝারি |  |
 | DHK-33 | Dhaka | Demra Road | mosque-golden-v1.glb | 4163 | 0.00 | 2159 | 20 | 0.82 | ছোট |  |
 | DHK-34 | Dhaka | Sher-e-Bangla Nagar side (Tejgaon Link) | mosque-lattice-v1.glb | -2083 | 0.00 | -3502 | 185 | 1 | মাঝারি |  |
 | DHK-35 | Dhaka | Paltan | mosque-cartoon-v1.glb | -58 | 0.00 | -288 | 267 | 0.8 | ছোট |  |
 | DHK-36 | Dhaka | Gendaria | mosque-bismillah-v1.glb | 414 | 0.00 | 1922 | 187 | 0.44 | ছোট | Small scale only (original has floating minaret caps) |
 | DHK-IC | Dhaka | Hatirjheel (Islamic Center park) | mosque-icenter-v1.glb | 300 | 0.06 | -3104 | 180 | 1 | ইসলামিক সেন্টার | Scenic park: lake, promenade, fountain, pavilion, ~110 trees, boats; Bengali board; lake has collision |
-| KAP-00 | Kaptai | Jetighat (জেটিঘাট বাইতুস সালাম জামে মসজিদ) | mosque-green4-v1.glb | -18 | 0.00 | 48 | 180 | 0.6 | মাঝারি | Replaces Jetighat mosque; no courtyard wall; Licence: Sketchfab Standard (needs decision) |
+| KAP-00 | Kaptai | Jetighat (জেটিঘাট বাইতুস সালাম জামে মসজিদ) | mosque-green4-v1.glb | -18 | 0.00 | 48 | 180 | 0.6 | মাঝারি | Replaces Jetighat mosque; no courtyard wall; Licence confirmed by owner |
 | KAP-01 | Kaptai | Bangla Colony (বাংলা কলোনী জামে মসজিদ) | mosque-orange-v1.glb | 1428 | 0.00 | 1469 | 99 | 0.85 | ছোট |  |
 | KAP-02 | Kaptai | Brick Field (ব্রিকফিল্ড মসজিদ) | mosque-cartoon-v1.glb | 2100 | 0.00 | 1636 | 87 | 0.95 | ছোট |  |
 | KAP-03 | Kaptai | Notun Bazar (নতুন বাজার জামে মসজিদ) | mosque-lattice-v1.glb | -899 | 0.00 | -416 | 334 | 0.72 | মাঝারি | Sign board "বসুন্ধরা আবাসিক এলাকা" stands close to the wall |
