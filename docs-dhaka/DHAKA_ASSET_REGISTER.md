@@ -22,3 +22,10 @@ Script: docs-dhaka/tools/optimise-building.mjs (gltf-transform + meshopt; drops 
 Heights are my choice (scale guesses), change if they look wrong in game.
 Far LOD plan: no second model file. Beyond ~250 m draw a plain box with the game's own window texture (same as existing buildings).
 Lesson: meshopt `simplifySloppy` destroyed these UVs (tested, looked broken). Do not use it on walls.
+
+## Added 7 Dec (late)
+| File | Tris | Size | Status |
+|------|------|------|--------|
+| road__avenue__street.glb | 620 | 1000 x 1500 plane, 3 textures | NOT used. A flat textured road sheet. |
+| american_road.glb | 51k | 3212 x 10070 x 370, 9 textures | NOT used. Large scene; US-style road. |
+Reason: real roads must be in the game's road data (D.x) so traffic, footpaths and collision work. A model laid on top would not do that. Inner streets are generated as data instead (dhaka-roads.js). These two files can still give road textures or props later; no decision yet.

@@ -5,3 +5,4 @@
 - 2026-12-08 mosques: Dhaka mosques moved onto main roads (12 m+) and increased to 176 (+ Hatirjheel Islamic Center). Only `mosques.js` data changed. See MOSQUE_PLACEMENT_REPORT.md.
 - 2026-12-07 account 1: optimised soviet, t-22, 9-floor models -> models/dhaka-*-v1.glb (not yet used by the game, so sw.js not bumped).
 - 2026-12-07 account 1: pilot zone P1 with model buildings (dhaka-bldg.js, buildChunk hook, sw bp-v96, README credit). Branch only.
+- 2026-12-07 account 1: inner streets (dhaka-roads.js, hook in game1.js line 9), central zones A-D, per-chunk budgets, metro pillar keep-out, far-chunk upgrade timer, HOWTO doc.

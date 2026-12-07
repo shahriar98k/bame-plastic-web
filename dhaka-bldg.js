@@ -4,13 +4,17 @@
 (function(){
 'use strict';
 if(/[?&]nobldg=1/.test(location.search)||!window.THREE||!THREE.GLTFLoader)return;
-var ZONES=[[-3350,-2900,-3620,-2830]]; /* pilot: west of the metro, between the two main roads (see docs-dhaka) */
-var SPEC=[{k:'p9',f:'models/dhaka-p9-v1.glb',w:6,max:7,rots:[1],rb:[.5,1.5]} /* windowed long side is local X: rot 1 turns it to face the road */,{k:'t22',f:'models/dhaka-t22-v1.glb',w:2,max:2},{k:'sv',f:'models/dhaka-soviet-v1.glb',w:1,max:1}];
+/* ZONES: [x0,x1,z0,z1] in game metres. Models are placed only inside these. A = west/north of metro, B = Sher-e-Bangla Nagar to Farmgate, C = metro middle, D = Farmgate to Motijheel. Gulshan/Banani (account 3) and the 4 protected landmark rects are outside / refused. Add a rectangle to add an area. */
+var ZONES=[[-4100,-2780,-4500,-2760],[-3900,-1900,-2760,-250],[-1900,-150,-1900,900],[-1900,1000,-300,1400]];
+var SPEC=[{k:'p9',f:'models/dhaka-p9-v1.glb',w:6,max:4,rots:[1],rb:[.5,1.5]} /* windowed long side is local X: rot 1 turns it to face the road */,{k:'t22',f:'models/dhaka-t22-v1.glb',w:2,max:2},{k:'sv',f:'models/dhaka-soviet-v1.glb',w:1,max:1,gate:.35}];
 var TINT=[[1,1,1],[1.05,.97,.9],[.92,.95,1.02],[1,.93,.85],[.96,1,.94]];
-var G=window.BPGLB={on:true,ready:false,zones:ZONES,models:[],stats:{placed:0,chunks:0,tris:0},dbg:[]};
+var G=window.BPGLB={on:true,ready:false,zones:ZONES,models:[],far:new Set(),stats:{placed:0,chunks:0,tris:0},dbg:[]};
 function inZ(x,z){for(var i=0;i<ZONES.length;i++){var r=ZONES[i];if(x>r[0]&&x<r[1]&&z>r[2]&&z<r[3])return true}return false}
 function inExc(x,z){var L=window.BPEXC;if(!L)return false;for(var i=0;i<L.length;i++){var r=L[i];if(x>r[0]&&x<r[1]&&z>r[2]&&z<r[3])return true}return false}
 function hash(x,z,s){var h=(Math.floor(x*7.13)*73856093^Math.floor(z*5.71)*19349663^(s||0)*83492791)>>>0;h=Math.imul(h^(h>>>15),2246822519)>>>0;h=Math.imul(h^(h>>>13),3266489917)>>>0;return((h^(h>>>16))>>>0)/4294967296}
+var PH=null;
+function nearPillar(x,z,r){if(typeof PIL==='undefined')return false;if(!PH){PH=new Map();for(var i=0;i<PIL.length;i++){var k=Math.floor(PIL[i][0]/40)+','+Math.floor(PIL[i][1]/40);var l=PH.get(k);if(!l)PH.set(k,l=[]);l.push(PIL[i])}}
+  var cx=Math.floor(x/40),cz=Math.floor(z/40),n=Math.ceil(r/40);for(var a=-n;a<=n;a++)for(var b=-n;b<=n;b++){var l=PH.get((cx+a)+','+(cz+b));if(l)for(var j=0;j<l.length;j++)if(Math.hypot(l[j][0]-x,l[j][1]-z)<r)return true}return false}
 var left=SPEC.length;
 SPEC.forEach(function(sp){new THREE.GLTFLoader().load(sp.f,function(g){
   var parts=[],mn=[1e9,1e9,1e9],mx=[-1e9,-1e9,-1e9];
@@ -27,12 +31,15 @@ G.begin=function(cx,cz){
   var x0=cx*300,x1=x0+300,z0=cz*300,z1=z0+300,hit=false;
   for(var i=0;i<ZONES.length;i++){var r=ZONES[i];if(x1>r[0]&&x0<r[1]&&z1>r[2]&&z0<r[3]){hit=true;break}}
   if(!hit)return null;
-  var acc={},used={},total=0,CAP=14;
+  var key=cx+','+cz;
+  try{var pcx=Math.floor(S.x/300),pcz=Math.floor(S.z/300);if(Math.max(Math.abs(cx-pcx),Math.abs(cz-pcz))>1){G.far.add(key);return null}}catch(e){}
+  G.far.delete(key);
+  var acc={},used={},total=0,CAP=9,trisN=0,svOK=hash(cx,cz,9)<.35;
   return{
     put:function(x,z,tx,tz,hw,hd,h,k){
-      if(total>=CAP||!inZ(x,z)||inExc(x,z))return false;
+      if(total>=CAP||trisN>28000||!inZ(x,z)||inExc(x,z)||nearPillar(x,z,Math.hypot(hw,hd)+18))return false;
       var lw=2*hw,ld=2*hd,cand=[],sum=0;
-      for(var mi=0;mi<G.models.length;mi++){var m=G.models[mi];if((used[m.k]||0)>=m.max)continue;
+      for(var mi=0;mi<G.models.length;mi++){var m=G.models[mi];if((used[m.k]||0)>=m.max||(m.gate&&!svOK))continue;
         for(var ri=0;ri<(m.rots||[0,1]).length;ri++){var rot=(m.rots||[0,1])[ri],a=rot?ld:lw,b=rot?lw:ld,ra=a/m.fx,rb=b/m.fz,rbr=m.rb||[.62,1.5];
           if(ra>=.62&&ra<=1.5&&rb>=rbr[0]&&rb<=rbr[1]){cand.push({m:m,rot:rot,ra:ra,rb:rb});sum+=m.w}}}
       if(!cand.length)return false;
@@ -47,11 +54,15 @@ G.begin=function(cx,cz){
           var e1x=W[3]-W[0],e1y=W[4]-W[1],e1z=W[5]-W[2],e2x=W[6]-W[0],e2y=W[7]-W[1],e2z=W[8]-W[2],nx=e1y*e2z-e1z*e2y,ny=e1z*e2x-e1x*e2z,nz=e1x*e2y-e1y*e2x,nl=Math.hypot(nx,ny,nz)||1;nx/=nl;ny/=nl;nz/=nl;
           for(var q2=0;q2<9;q2++)A.P.push(W[q2]);
           for(var q3=0;q3<3;q3++){A.N.push(nx,ny,nz);A.C.push(cr,cg,cb);A.U.push(U[(t/3+q3)*2],U[(t/3+q3)*2+1])}}}
-      if(G.dbg.length<80)G.dbg.push([Math.round(x),Math.round(z),m.k,c.rot]);used[m.k]=(used[m.k]||0)+1;total++;G.stats.placed++;return true},
+      if(G.dbg.length<80)G.dbg.push([Math.round(x),Math.round(z),m.k,c.rot]);used[m.k]=(used[m.k]||0)+1;total++;trisN+=m.tris;G.stats.placed++;return true},
     flush:function(){var out=[];
       for(var key in acc){var A=acc[key];if(!A.P.length)continue;var g=new THREE.BufferGeometry();
         g.setAttribute('position',new THREE.Float32BufferAttribute(A.P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(A.N,3));
         g.setAttribute('uv',new THREE.Float32BufferAttribute(A.U,2));g.setAttribute('color',new THREE.Float32BufferAttribute(A.C,3));
         var me=new THREE.Mesh(g,A.mat);me.castShadow=true;me.receiveShadow=true;out.push(me);G.stats.tris+=A.P.length/9}
       if(out.length)G.stats.chunks++;return out}}};
+setInterval(function(){try{if(!G.on||!G.ready||!G.far.size||typeof CHK==='undefined')return;
+  var pcx=Math.floor(S.x/300),pcz=Math.floor(S.z/300);
+  for(var k of G.far){if(!CHK.has(k)){G.far.delete(k);continue}var q=k.split(',').map(Number);
+    if(Math.max(Math.abs(q[0]-pcx),Math.abs(q[1]-pcz))<=1){unloadChunk(k);G.far.delete(k);lastCk='';G.stats.upgraded=(G.stats.upgraded||0)+1;break}}}catch(e){}},800);
 })();
