@@ -1,6 +1,6 @@
 # KAPTAI_ASSET_REGISTER
 
-Licence and author are NOT known for any of these four files. Shahriar must supply the Sketchfab link, author and licence before release. Do not publish until this is filled in.
+Author of all supplied assets: **Shahriar Kamal** (game owner), as he stated. Original Sketchfab-style file names are kept below. No separate licence limits are known: ask Shahriar before any public release.
 
 | Supplied file | Size | What it is | Game file(s) made | Use | Condition |
 |---|---|---|---|---|---|
@@ -10,3 +10,12 @@ Licence and author are NOT known for any of these four files. Shahriar must supp
 | Kaptai_low_poly_city_v2.glb | 4.1 MB | Flat 17 x 17 unit diorama (ground and blocks), 21.6k tris, one 2048x1024 texture | none | Not used. Not separate buildings or roads | Kept as reference only |
 
 Prep done: parts split, origin set at the base centre, textures re-saved as JPEG (max 1024px). Originals are untouched in the uploads.
+
+## Batch 2 (account 1 got 4 of 8 files; the other 4 go to accounts 2 and 3, 2 each)
+
+| Supplied file | Size | What it is | Game file(s) made | Use | Condition |
+|---|---|---|---|---|---|
+| Kaptai_soviet_villiage.glb | 6.3 MB | A whole village layout on a 128 x 81 m plate: about 100 small parts, two ring plazas. Most parts are flat wall panels | models/kc-village-v1.glb (0.5 MB): 6 complete houses b0-b5 (8-14 m wide), original UVs | Colourful house variety | Rest of the village (panels, plazas, ground) NOT used. No normals (computed on load). Roofs are thin planes (double sided) |
+| villa_bungalow_lowpoly_mobile.glb | 0.9 MB | Large manor with orange roofs, 51 x 10 x 42 m, 5.6k tris, one 1024x512 texture | models/kc-villa-v1.glb (0.3 MB) | Landmark in open ground, scaled 0.75. Good for Hotel Al Rayhan / Kamal Boarding when their place is known | Good. Includes a garden plate |
+| Brick_Field_rusty_roof_wooden_house_3d_model_free.glb | 12.9 MB | Two-storey wooden stilt house, rusty tin roof, 174k tris | models/kc-stilt-v1.glb (0.5 MB, 10k tris, new UV and 1024 texture) | Rural / lakeside homes | Thin rails lost in shrinking. Dark texture |
+| Brick_Field_indian_house_old.glb | 5.2 MB | Old single-storey house, tile roof, blue pillars, fence, 35k tris | models/kc-oldhouse-v1.glb (2.7 MB, original geometry) | Old village homes. Max 3 copies (heavy) | A shrunk version baked badly, so original geometry kept |

@@ -1,28 +1,41 @@
 /* kcity.js — কাপ্তাই শহর রূপান্তর (পাইলট: ব্রিকফিল্ড)। kcity_cfg.js যে জায়গাগুলো "দাবি" করেছে সেখানে GLB ভবন বসায়।
    সংঘর্ষ-বাক্স game1.js আগেই বসিয়েছে (দাবি করা জায়গার মাপে)। এই ফাইল শুধু ছবি/মডেল বসায়; কিছু মোছে না।
-   মডেল: Sketchfab থেকে ডাউনলোড করা (লেখক/লাইসেন্স README ও KAPTAI_ASSET_REGISTER.md-এ)। */
+   মডেল: লেখক Shahriar Kamal (গেমের মালিক) — README দেখুন। */
 (function(){
 if(!window.KMODE||!window.KCITY||window.__KCITY||typeof THREE==='undefined'||!THREE.GLTFLoader||typeof sc==='undefined')return;
 window.__KCITY=1;
-const K=window.KCITY,A={ /* w,h,d = মডেলের মাপ (মিটার); fy = সামনের দিক ঠিক করার ঘূর্ণন; cap = সর্বোচ্চ স্কেল */
- house:{u:'models/kc-house-v1.glb',w:5,h:5,d:5.16,fy:0,cap:1.35,min:.85},
- office:{u:'models/kc-office-v1.glb',w:1.24,h:2,d:2,fy:0,cap:9.5,min:1},
- school:{u:'models/kc-school-v1.glb',w:13.3,h:5.54,d:8.11,fy:0,cap:1.4,min:.7},
- gas:{u:'models/kc-gas-v1.glb',w:11.19,h:3.74,d:5.3,fy:0,cap:1.3,min:.7},
- garage:{u:'models/kc-garage-v1.glb',w:12.38,h:4.82,d:6.24,fy:0,cap:1.3,min:.7}};
-const TINT=[0xffffff,0xf2dcc4,0xdfe9f2,0xe8f0d8,0xf6e2e2,0xe6dff0];     /* ঘরের রঙের বৈচিত্র্য */
+const K=window.KCITY,D=K.DIM;
+const FILE={house:'kc-house-v1',oldhouse:'kc-oldhouse-v1',stilt:'kc-stilt-v1',office:'kc-office-v1',school:'kc-school-v1',gas:'kc-gas-v1',garage:'kc-garage-v1',villa:'kc-villa-v1'};
+for(let i=0;i<6;i++)FILE['v'+i]='kc-village-v1';
+const FY={}; /* সামনের দিক ঠিক করার ঘূর্ণন (ডিগ্রি) — ছবি দেখে মেলানো */
+const TINT=[0xffffff,0xf2dcc4,0xdfe9f2,0xe8f0d8,0xf6e2e2,0xe6dff0];
 const cache={},ld=new THREE.GLTFLoader();
-function load(k,cb){const c=cache[k];if(c&&c.done)return cb(c.g);if(c){c.q.push(cb);return}cache[k]={q:[cb],done:0};
- ld.load(A[k].u,g=>{const e=cache[k];g.scene.traverse(m=>{if(m.isMesh&&m.geometry&&!m.geometry.attributes.normal)m.geometry.computeVertexNormals()});e.g=g.scene;e.done=1;e.q.forEach(f=>f(e.g))},undefined,err=>console.warn('kcity: লোড হয়নি',k,err))}
-/* রাস্তার সবচেয়ে কাছের বিন্দু (nrt-এর মতোই) — ভবনের সামনের দিক রাস্তার দিকে */
-function roadPt(x,z){let b=1e9,px=x,pz=z;try{const cx=Math.floor(x/60),cz=Math.floor(z/60);for(let a=-2;a<=2;a++)for(let c=-2;c<=2;c++){const l=ASG.get((cx+a)+','+(cz+c));if(!l)continue;for(const e of l){const r=RD[e[0]],p=r[1],i=e[1],ax=p[i],az=p[i+1],bx=p[i+2],bz=p[i+3],dx=bx-ax,dz=bz-az,L=dx*dx+dz*dz||1,u=Math.max(0,Math.min(1,((x-ax)*dx+(z-az)*dz)/L)),qx=ax+u*dx,qz=az+u*dz,d=Math.hypot(x-qx,z-qz);if(d<b){b=d;px=qx;pz=qz}}}}catch(e){}return[px,pz]}
-function prep(src,tint){const o=src.clone(true);o.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=false;const s=m.material,n=new THREE.MeshLambertMaterial({map:s.map||null,color:tint===1?(s.color?s.color.clone():new THREE.Color(1,1,1)):new THREE.Color(tint),side:THREE.DoubleSide,transparent:!!s.transparent,opacity:s.opacity});if(n.map)n.map.encoding=THREE.LinearEncoding;m.material=n}});return o}
-function place(c){const a=A[c.kind];load(c.kind,src=>{
- const tint=c.kind==='house'?TINT[c.i%TINT.length]:1,o=prep(src,tint),rp=roadPt(c.x,c.z),dx=rp[0]-c.x,dz=rp[1]-c.z;
- let s=Math.min(2*c.hw/a.w,2*c.hd/a.d);s=Math.max(a.min,Math.min(a.cap,s));let sy=1;if(c.kind==='house'){s*=.92+((c.i*37)%9)/50;sy=.94+((c.i*53)%7)/30}
- const g=new THREE.Group();g.add(o);o.scale.set((c.kind==='house'&&c.i%2?-1:1)*s,s*sy,s);g.position.set(c.x,0,c.z);g.rotation.y=Math.atan2(dx,dz)+a.fy*Math.PI/180;
- sc.add(g);c.obj=g;c.s=s;c.size=[a.w*s,a.h*s*sy,a.d*s]})}
-K.place=place;K.A=A;
+function load(f,cb){const c=cache[f];if(c&&c.done)return cb(c.g);if(c){c.q.push(cb);return}cache[f]={q:[cb],done:0};
+ ld.load('models/'+f+'.glb',g=>{const e=cache[f];g.scene.traverse(m=>{if(m.isMesh&&m.geometry&&!m.geometry.attributes.normal)m.geometry.computeVertexNormals()});e.g=g.scene;e.done=1;e.q.forEach(x=>x(e.g))},undefined,err=>console.warn('kcity: লোড হয়নি',f,err))}
+function roadInfo(x,z){let b=1e9,px=x,pz=z;try{const cx=Math.floor(x/60),cz=Math.floor(z/60);for(let a=-2;a<=2;a++)for(let c=-2;c<=2;c++){const l=ASG.get((cx+a)+','+(cz+c));if(!l)continue;for(const e of l){const r=RD[e[0]],p=r[1],i=e[1],ax=p[i],az=p[i+1],bx=p[i+2],bz=p[i+3],dx=bx-ax,dz=bz-az,L=dx*dx+dz*dz||1,u=Math.max(0,Math.min(1,((x-ax)*dx+(z-az)*dz)/L)),qx=ax+u*dx,qz=az+u*dz,d=Math.hypot(x-qx,z-qz);if(d<b){b=d;px=qx;pz=qz}}}}catch(e){}return{x:px,z:pz,d:b}}
+function pick(src,kind){if(/^v\d$/.test(kind)){const n=src.getObjectByName('b'+kind[1]);return n||src}return src}
+function prep(src,kind,tint){const o=pick(src,kind).clone(true);o.position.set(0,0,0);o.rotation.set(0,0,0);o.scale.set(1,1,1);o.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=false;const s=m.material,n=new THREE.MeshLambertMaterial({map:s.map||null,color:new THREE.Color(tint),side:THREE.DoubleSide});if(n.map)n.map.encoding=THREE.LinearEncoding;m.material=n}});return o}
+function place(c){const d=D[c.kind];load(FILE[c.kind],src=>{
+ const tint=c.kind==='house'?TINT[c.i%TINT.length]:0xffffff,o=prep(src,c.kind,tint),rp=roadInfo(c.x,c.z),dx=rp.x-c.x,dz=rp.z-c.z;
+ let s=Math.min(2*c.hw/d[0],2*c.hd/d[2]);s=Math.max(d[3],Math.min(d[4],s));let sy=1;
+ if(c.kind==='house'){s*=.92+((c.i*37)%9)/50;sy=.94+((c.i*53)%7)/30}
+ const mir=(c.kind==='house'||c.kind==='oldhouse'||c.kind==='stilt'||/^v\d$/.test(c.kind))&&c.i%2?-1:1;
+ const g=new THREE.Group();g.add(o);o.scale.set(mir*s,s*sy,s);g.position.set(c.x,0,c.z);g.rotation.y=Math.atan2(dx,dz)+(FY[c.kind]||0)*Math.PI/180;
+ sc.add(g);c.obj=g;c.s=s;c.size=[d[0]*s,d[1]*s*sy,d[2]*s]})}
+K.place=place;K.FY=FY;
 for(const c of K.Q)place(c);
-K.report=()=>K.Q.map(c=>({kind:c.kind,x:+c.x.toFixed(1),z:+c.z.toFixed(1),yaw:c.obj?+(c.obj.rotation.y*180/Math.PI).toFixed(0):null,scale:c.s&&+c.s.toFixed(2),size:c.size&&c.size.map(v=>+v.toFixed(1))}));
-console.log('kcity: পাইলট শুরু — ভবন:',K.Q.length)})();
+/* খোলা জমিতে বড় ভবন: জায়গা খুঁজে, সংঘর্ষ-বাক্সসহ বসানো */
+K.free=[];
+function siteOK(x,z,clear,roadMin){if(roadInfo(x,z).d<roadMin)return 0;for(const b of XBB){if(b.x1<x-clear||b.x0>x+clear||b.z1<z-clear||b.z0>z+clear)continue;return 0}
+ for(const p of K.protect)if(Math.hypot(x-p[0],z-p[1])<p[2]+clear)return 0;return 1}
+for(const f of K.FREE){let best=null;
+ for(let r=f.r0;r<=f.r1&&!best;r+=8)for(let a=0;a<360&&!best;a+=10){const x=f.cx+Math.cos(a*Math.PI/180)*r,z=f.cz+Math.sin(a*Math.PI/180)*r;if(siteOK(x,z,f.clear,f.roadMin))best=[x,z]}
+ if(!best){console.warn('kcity: খোলা জায়গা মেলেনি',f.k);continue}
+ const d=D[f.k],rp=roadInfo(best[0],best[1]),dx=rp.x-best[0],dz=rp.z-best[1],yaw=Math.atan2(dx,dz)+(FY[f.k]||0)*Math.PI/180,s=f.scale,hw=d[0]*s*.45,hd=d[2]*s*.4;
+ const tx=Math.cos(yaw),tz=-Math.sin(yaw),nx=Math.sin(yaw),nz=Math.cos(yaw);
+ const cc=[[-hw,-hd],[hw,-hd],[hw,hd],[-hw,hd]].map(q=>[best[0]+tx*q[0]+nx*q[1],best[1]+tz*q[0]+nz*q[1]]);
+ const nb={p:cc.flat(),x0:Math.min(...cc.map(m=>m[0])),x1:Math.max(...cc.map(m=>m[0])),z0:Math.min(...cc.map(m=>m[1])),z1:Math.max(...cc.map(m=>m[1]))};XBB.push(nb);BB.push(nb);
+ const rec={kind:f.k,x:best[0],z:best[1],yaw,scale:s};K.free.push(rec);
+ load(FILE[f.k],src=>{const o=prep(src,f.k,0xffffff);o.scale.setScalar(s);const g=new THREE.Group();g.add(o);g.position.set(best[0],0,best[1]);g.rotation.y=yaw;sc.add(g);rec.obj=g})}
+K.report=()=>K.Q.map(c=>({kind:c.kind,x:+c.x.toFixed(1),z:+c.z.toFixed(1),yaw:c.obj?+(c.obj.rotation.y*180/Math.PI).toFixed(0):null,scale:c.s&&+c.s.toFixed(2),size:c.size&&c.size.map(v=>+v.toFixed(1))})).concat(K.free.map(r=>({kind:r.kind,x:+r.x.toFixed(1),z:+r.z.toFixed(1),yaw:r.obj?+(r.yaw*180/Math.PI).toFixed(0):null,scale:r.scale,size:D[r.kind].slice(0,3).map(v=>+(v*r.scale).toFixed(1)),free:1})));
+console.log('kcity: পাইলট শুরু — ভবন:',K.Q.length,'খোলা:',K.free.length)})();

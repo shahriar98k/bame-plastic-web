@@ -8,11 +8,13 @@ Before you edit a file, add a line here. Status: proposed, assigned, ongoing, do
 | Prepare 4 supplied assets (split, shrink) | 1 | models/kc-*.glb | done |
 | Pilot: Brick Field (29 slots) | 1 | kcity_cfg.js, kcity.js, game1.js (1 hook), index.html, sw.js | done, local only |
 | Master plan documents | 1 | KAPTAI_*.md | done (first draft) |
-| Find which building is "বড় মসজিদ" | Shahriar | - | blocked: not in code or map data |
-| Asset licences and links | Shahriar | README.md, asset register | blocked |
+| Boro Mosjid = কেন্দ্রীয় মসজিদ, কাপ্তাই প্রজেক্ট (927,1296) | Shahriar said | kcity_cfg.js PROTECT | done: 90 m protected zone |
+| Credits | Shahriar said: all by Shahriar Kamal | README.md, asset register | done for batch 1 and 2 |
 | Road and street assets | - | - | blocked: not supplied |
 | Apartment / market building assets | - | - | blocked: not supplied |
 | Kamal Boarding and Hotel Al Rayhan redesign | - | - | proposed (needs assets, and where they are in code) |
 | Other areas (Bangla Colony, Fulbagan, Notun Bazar, Shilpo Elaka) | - | kcity_cfg.js ZONES | proposed, after pilot approval |
 | Android and traffic/pedestrian test of pilot | - | - | proposed |
-| Account 2 and 3 | - | - | no branches found on remote yet |
+| Batch 2 assets (soviet village, villa, stilt house, old Indian house) into Brick Field | 1 | models/kc-*.glb, kcity_cfg.js, kcity.js | done, local only |
+| 4 more asset files (2 each) | 2 and 3 | models/, own branch | assigned by Shahriar; no remote branches seen yet |
+| Village panels / plazas / ground: could be used for a colony layout | - | - | proposed |
