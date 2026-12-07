@@ -86,6 +86,6 @@ Each plot also has a merged courtyard mesh (paving, boundary wall, gate gap, tre
 ## Open decisions for Shahriar
 
 1. `mosque.glb` (assetfactory) is Sketchfab Standard licence. Used as KAP-00 and 3 Dhaka landmarks. Public repo redistribution may break its terms. Keep or replace?
-2. Tok Takia model is CC BY-NC-ND (no changes allowed). Not used.
+2. Tok Takia (Maritime Asia Heritage Survey) is CC BY-NC-ND. Used at DHK-04 and DHK-12 with the owner's permission.
 3. Masjid Jami model has broken geometry. Not used. `masjid_mosque` was supplied twice (identical). The casa and predio files are not mosques. Not used.
-4. Only 7 mosque designs + 1 Islamic Center exist, so designs repeat. Scale and category vary them.
+4. Only 8 mosque designs + 1 Islamic Center exist, so designs repeat. Scale and category vary them.

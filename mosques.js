@@ -8,13 +8,13 @@ if(window.__MOS||typeof sc==='undefined'||typeof THREE==='undefined'||typeof XBB
 window.__MOS=1;
 const KM=!!window.KMODE;
 /* model key -> footprint (W x D metres at scale 1, after baking) */
-const MD={cartoon:{W:13.34,D:14},golden:{W:13.55,D:16},orange:{W:16.9,D:18},lattice:{W:26,D:26},bismillah:{W:38.55,D:40},green4:{W:34,D:34},cami:{W:37.57,D:44},icenter:{W:54,D:40.06}};
+const MD={cartoon:{W:13.34,D:14},golden:{W:13.55,D:16},orange:{W:16.9,D:18},lattice:{W:26,D:26},bismillah:{W:38.55,D:40},green4:{W:34,D:34},cami:{W:37.57,D:44},icenter:{W:54,D:40.06},takia:{W:22,D:14.78}};
 /* id, map, area, area_bn, label, model, category, x, z, rotY, scale, plotHalfW, plotHalfD */
 const SITES=[
 ["DHK-01", "d", "Shahbag", "শাহবাগ", "", "golden", "small", -1505, -858, 1.5246, 0.95, 9.9, 11.1],
 ["DHK-02", "d", "Dhaka University", "ঢাকা বিশ্ববিদ্যালয়", "", "lattice", "medium", -1414, 134, 2.3028, 1, 17.5, 17.5],
 ["DHK-03", "d", "Motijheel", "মতিঝিল", "", "green4", "landmark", 1228, 399, -0.088, 1.25, 27.3, 27.3],
-["DHK-04", "d", "Kakrail", "কাকরাইল", "", "cartoon", "small", 136, -947, -2.1493, 0.95, 9.8, 10.1],
+["DHK-04", "d", "Kakrail", "কাকরাইল", "", "takia", "small", 136, -947, -2.1493, 0.6, 9.8, 10.1],
 ["DHK-05", "d", "Karwan Bazar", "কারওয়ান বাজার", "", "orange", "medium", -1770, -2079, -1.2281, 1.2, 14.6, 15.3],
 ["DHK-06", "d", "Moghbazar-Mouchak", "মগবাজার", "", "lattice", "small", 188, -1404, 2.4738, 0.62, 11.6, 11.6],
 ["DHK-07", "d", "Farmgate", "ফার্মগেট", "", "orange", "small", -2395, -2899, -2.3007, 0.85, 10.7, 11.1],
@@ -22,7 +22,7 @@ const SITES=[
 ["DHK-09", "d", "Agargaon", "আগারগাঁও", "", "cami", "medium", -3139, -5058, 1.8426, 0.7, 17.6, 19.9],
 ["DHK-10", "d", "Satmasjid Road (Mohammadpur)", "সাতমসজিদ রোড", "", "cami", "landmark", -4227, -1813, 2.1274, 1, 24.8, 28],
 ["DHK-11", "d", "Outer Circular Road (Malibagh)", "মালিবাগ", "", "golden", "small", 883, -733, 1.0847, 0.85, 9.3, 10.3],
-["DHK-12", "d", "Khilgaon", "খিলগাঁও", "", "cartoon", "small", 1580, -1257, 1.9133, 0.9, 9.5, 9.8],
+["DHK-12", "d", "Khilgaon", "খিলগাঁও", "", "takia", "small", 1580, -1257, 1.9133, 0.6, 9.5, 9.8],
 ["DHK-13", "d", "Banasree", "বনশ্রী", "", "orange", "small", 4554, -2029, -0.1788, 0.8, 10.3, 10.7],
 ["DHK-14", "d", "Basabo", "বাসাবো", "", "lattice", "small", 2728, -3680, 0.4636, 0.6, 11.3, 11.3],
 ["DHK-15", "d", "Jatrabari", "যাত্রাবাড়ী", "", "green4", "medium", 1897, 2213, -0.6236, 0.8, 18.1, 18.1],
@@ -123,7 +123,7 @@ const GL=new THREE.GLTFLoader(),LD={};
 function lam(m){if(m.userData.__l)return m.userData.__l;const o=new THREE.MeshLambertMaterial({map:m.map||null,color:m.color?m.color.clone():0xffffff,side:m.side,transparent:m.transparent,opacity:m.opacity,alphaTest:m.alphaTest||0,vertexColors:!!m.vertexColors});
  if(m.emissive&&(m.emissive.r+m.emissive.g+m.emissive.b)>0){o.emissive=m.emissive.clone();o.emissiveMap=m.emissiveMap||null}m.userData.__l=o;return o}
 function prep(root){root.traverse(o=>{if(o.isMesh){o.material=Array.isArray(o.material)?o.material.map(lam):lam(o.material);o.castShadow=false;o.receiveShadow=false}})}
-function load1(key,lod,cb){GL.load(`models/mosque-${key}-v1${lod?'-lod':''}.glb`,g=>{prep(g.scene);cb(g.scene)},undefined,e=>{dbg.log.push('load fail '+key+(lod?' lod':''));cb(null)})}
+function load1(key,lod,cb){GL.load(`models/mosque-${key}-v1${lod?'-lod':''}.glb`,g=>{prep(g.scene);if(key==='takia')g.scene.traverse(o=>{if(o.isMesh){const m=o.material;m.emissive.set(0xdddddd);m.emissiveMap=m.map;m.color.set(0x222222);m.needsUpdate=true}});cb(g.scene)},undefined,e=>{dbg.log.push('load fail '+key+(lod?' lod':''));cb(null)})}
 function ensure(key){const e=LD[key]||(LD[key]={st:0});if(e.st)return;e.st=1;let n=0;const fin=()=>{if(++n<2)return;e.st=(e.l0&&e.l1)?2:3;if(e.st===2)INST.forEach(i=>{if(i.s.model===key)attach(i,e)})};
  load1(key,false,o=>{e.l0=o;fin()});load1(key,true,o=>{e.l1=o;fin()})}
 function attach(i,e){if(i.m0)return;i.m0=e.l0.clone(true);i.m1=e.l1.clone(true);for(const m of [i.m0,i.m1]){m.scale.setScalar(i.s.s);m.position.y=i.s.dy||0;i.g.add(m)}

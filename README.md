@@ -99,3 +99,4 @@ Scores are checked for range (0 – 100,000,000) and limited to one submit per 2
   - "Mosque Cami" by askardes, CC BY 4.0 (rotated to face +Z, one plate removed) — https://sketchfab.com/3d-models/mosque-cami-91a3f0479b0e414485f65ce246af3574
   - "Balikpapan Islamic Center Mosque (BIC) - Tower" by dekahobby, CC BY 4.0 — https://sketchfab.com/3d-models/balikpapan-islamic-center-mosque-bic-tower-1ed929122c3c4f9a821753b456628817
   - "Mosque" by assetfactory, used with the owner's permission (owner supplied the file and confirmed its licence) — https://sketchfab.com/3d-models/mosque-1f0b8f2eec0944fba13b1af00caafbe2
+  - "Masjid Tok Takia, Ayutthaya, Thailand" by Maritime Asia Heritage Survey, CC BY-NC-ND 4.0, used with the owner's permission (optimised copy, shown unlit) — https://sketchfab.com/MaritimeAsiaHeritageSurvey (file: models/mosque-takia-v1.glb)
