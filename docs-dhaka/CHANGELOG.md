@@ -4,3 +4,4 @@
 - 2026-12-07 mosques (branch feature/mosques, NOT pushed): new `mosques.js` (+ script tag in index.html, sw.js bp-v95), 16 GLB files in models/. 36 Dhaka mosques + Hatirjheel Islamic Center park + 5 Kaptai mosques + Kaptai Jetighat mosque replaced. `game1.js` not changed. See MOSQUE_PLACEMENT_REPORT.md.
 - 2026-12-08 mosques: Dhaka mosques moved onto main roads (12 m+) and increased to 176 (+ Hatirjheel Islamic Center). Only `mosques.js` data changed. See MOSQUE_PLACEMENT_REPORT.md.
 - 2026-12-07 account 1: optimised soviet, t-22, 9-floor models -> models/dhaka-*-v1.glb (not yet used by the game, so sw.js not bumped).
+- 2026-12-07 account 1: pilot zone P1 with model buildings (dhaka-bldg.js, buildChunk hook, sw bp-v96, README credit). Branch only.
