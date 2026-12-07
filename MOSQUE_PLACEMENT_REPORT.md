@@ -27,7 +27,7 @@ Y is ground level (flat map). Rotation is the Y rotation in degrees; the front g
 | DHK-01 | Dhaka | Shahbag | mosque-golden-v1.glb | -1505 | 0.00 | -858 | 87 | 0.95 | ছোট |  |
 | DHK-02 | Dhaka | Dhaka University | mosque-lattice-v1.glb | -1414 | 0.00 | 134 | 132 | 1 | মাঝারি |  |
 | DHK-03 | Dhaka | Motijheel | mosque-green4-v1.glb | 1228 | 0.00 | 399 | 355 | 1.25 | ল্যান্ডমার্ক | Licence confirmed by owner |
-| DHK-04 | Dhaka | Kakrail | mosque-cartoon-v1.glb | 136 | 0.00 | -947 | 237 | 0.95 | ছোট |  |
+| DHK-04 | Dhaka | Kakrail | mosque-takia-v1.glb | 136 | 0.00 | -947 | 237 | 0.6 | ছোট | Tok Takia scan, self-lit (unlit original) |
 | DHK-05 | Dhaka | Karwan Bazar | mosque-orange-v1.glb | -1770 | 0.00 | -2079 | 290 | 1.2 | মাঝারি |  |
 | DHK-06 | Dhaka | Moghbazar-Mouchak | mosque-lattice-v1.glb | 188 | 0.00 | -1404 | 142 | 0.62 | ছোট |  |
 | DHK-07 | Dhaka | Farmgate | mosque-orange-v1.glb | -2395 | 0.00 | -2899 | 228 | 0.85 | ছোট |  |
@@ -35,7 +35,7 @@ Y is ground level (flat map). Rotation is the Y rotation in degrees; the front g
 | DHK-09 | Dhaka | Agargaon | mosque-cami-v1.glb | -3139 | 0.00 | -5058 | 106 | 0.7 | মাঝারি |  |
 | DHK-10 | Dhaka | Satmasjid Road (Mohammadpur) | mosque-cami-v1.glb | -4227 | 0.00 | -1813 | 122 | 1 | ল্যান্ডমার্ক |  |
 | DHK-11 | Dhaka | Outer Circular Road (Malibagh) | mosque-golden-v1.glb | 883 | 0.00 | -733 | 62 | 0.85 | ছোট |  |
-| DHK-12 | Dhaka | Khilgaon | mosque-cartoon-v1.glb | 1580 | 0.00 | -1257 | 110 | 0.9 | ছোট |  |
+| DHK-12 | Dhaka | Khilgaon | mosque-takia-v1.glb | 1580 | 0.00 | -1257 | 110 | 0.6 | ছোট | Tok Takia scan, self-lit (unlit original) |
 | DHK-13 | Dhaka | Banasree | mosque-orange-v1.glb | 4554 | 0.00 | -2029 | 350 | 0.8 | ছোট |  |
 | DHK-14 | Dhaka | Basabo | mosque-lattice-v1.glb | 2728 | 0.00 | -3680 | 27 | 0.6 | ছোট |  |
 | DHK-15 | Dhaka | Jatrabari | mosque-green4-v1.glb | 1897 | 0.00 | 2213 | 324 | 0.8 | মাঝারি | Licence confirmed by owner |
