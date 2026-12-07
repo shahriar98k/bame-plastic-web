@@ -8,10 +8,12 @@ Docs live in `docs-dhaka/`. Read all of them before you start. Update them in th
 - Roads: OpenStreetMap data (`D.r` main, `D.x` extra) in local metres. Not models.
 - Buildings: footprints `D.b`, built into chunks around the player (~line 411+, 1610+). `CARVE` trims walls to the footpath. Infill fills empty plots (~1209, ~1647).
 - Metro: real route `D.m`, snapped by `snapMetro` (~454), pillars `PIL`, collision in `hit(x,z)` (~526). Roads under it are widened to >=22 m (~355).
-- Protected landmark sites: `window.BPEXC` rectangles (line 12), x0,x1,z0,z1:
-  - [-2745,-2230,-3590,-3095]  (Sangsad area, to confirm)
-  - [150,300,275,378], [180,440,372,580], [-4170,-3855,-8600,-8340] (to confirm which is which)
-  Old data inside is cleared there. Do not place anything inside these.
+- Protected landmark sites: `window.BPEXC` rectangles (line 12), x0,x1,z0,z1. Landmark models are drawn in `landmarks.js` (Sangsad anchor (-2420,-3340); Baitul Mukarram anchor (225,332)):
+  - [-2745,-2230,-3590,-3095] = Sangsad (confirmed by anchor)
+  - [150,300,275,378] = Baitul Mukarram (confirmed by anchor)
+  - [180,440,372,580] = Bangabandhu National Stadium (by position and comment, anchor not read)
+  - [-4170,-3855,-8600,-8340] = Sher-e-Bangla Stadium (by position and comment, anchor not read)
+Old data inside is cleared there. Do not place anything inside these.
 - Manik Mia Avenue piece under the metro: from about (-2792,-3748) to (-2383,-2935).
 
 ## Rules
