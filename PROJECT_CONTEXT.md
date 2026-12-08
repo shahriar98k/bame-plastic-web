@@ -9,3 +9,6 @@
 - Test tip: headless Chromium is slow. Page load can take 60+ s. Set BPS.set('bp_map','k') then reload. Wait for models to load before screenshots.
 - Asset author for all supplied models: Shahriar Kamal (he said so). 8 new files in batch 2: account 1 has 4, accounts 2 and 3 have 2 each.
 - Free-ground big buildings: KCITY.FREE in kcity_cfg.js (site is searched at load; collision box added to XBB/BB).
+- Kamal Boarding (3 floors) and Hotel Al Rayhan (4 floors) stand in front of Kaptai Dhaba on the Dhaba road (game1.js lines ~210-247, box buildings with painted signs). They are inside the 120 m protected zone, so the pilot never touches them.
+- Shahriar: rural Kaptai houses are almost all the same design, so reuse designs with colour changes. Areas he named: Kaptai Project area (C-Block, Bangla Colony, Fulbagan, Brickfield). He does not want other accounts on the Kaptai work.
+- Heavy models: keep counts low (oldhouse 2, stilt 8). Check Android before adding more.

@@ -13,12 +13,15 @@ Batch 1 gave 5 usable buildings. Batch 2 (4 files) added 9 more designs (6 villa
 | Brick Field | Small rural street, low homes | Pilot done: 13 designs (houses, village houses, old house, stilt, school, garage, gas, villa, office) | Move the 17 m office to Shilpo Elaka or Project area |
 | Shilpo Elaka | Industrial, bigger blocks | Office tower, garage | Factory / warehouse models |
 | Notun Bazar | Market, shops in a row | none | Shop-row and 2-3 storey market models |
-| Bangla Colony | Dense homes, mid height | House (tinted) | 3 or more extra house designs |
-| Fulbagan | Homes and lake edge, low | House | Extra houses |
+| Bangla Colony | Dense homes, mid height | DONE (148): same house, many colours, village houses | flats for blocks |
+| Fulbagan | Homes and lake edge, low | DONE (227): houses, stilt houses near the lake | - |
 | Kaptai Dhaba surroundings | Protected, keep as is | none | none |
 | কেন্দ্রীয় মসজিদ (Boro Mosjid) (927,1296) | Protected, keep as is | none | none |
 | Hillside, lakeside | Low only. No tall blocks | none | Small cottages |
 | Roads | Keep the real road shape. Redesign only with road assets | none | Road and street models (not supplied) |
+
+## Done so far (local)
+Brick Field 30, Bangla Colony 148, Fulbagan 227, Project area 136 = 541 buildings. Notun Bazar, Shilpo Elaka, Log Gate next.
 
 ## Rules for every area
 Keep the road-side slots and collision. Face buildings to the road. Mix 3 or more designs. Keep tall buildings in industrial and project areas only. Pilot first, then test, then expand. Keep rollback.

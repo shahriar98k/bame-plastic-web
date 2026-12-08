@@ -237,11 +237,11 @@ const NF=[],NFin=(x,z)=>NF.some(f=>{const dx=x-f[0],dz=z-f[1],c=Math.cos(f[4]),s
  /* then 3 more shops, a gap (an existing house stands there) and 3 shops close to the Dhaba, never touching it */
  const NX=KSHOP.slice(18,24);let ni=0;for(const dd of[nz0+4*PITCH,nz0+5*PITCH,nz0+6*PITCH,51,59.6,68.2]){unit(dd,4+ni,NX[ni%NX.length]);ni++}
  /* right of Kamal Boarding: Hotel Al Rayhan = 3 shops wide, 3 floors */
- {const HW=3*PITCH-.6,HD=9,HH=10.8,P=O(-55.5-.6-HW/2,FL+HD/2),g=new THREE.Group();g.position.set(P[0],0,P[1]);g.rotation.y=thb;sc.add(g);
-  const hf=tx(1024,440,(c,W,H)=>{c.fillStyle='#f1e6c8';c.fillRect(0,0,W,H);const fl=H/3;for(let r=0;r<2;r++){for(let i=0;i<9;i++){const x=30+i*108;c.fillStyle='#2f6a8a';c.fillRect(x,24+r*fl,66,86);c.fillStyle='#e8f4fa';c.fillRect(x+31,24+r*fl,4,86);c.fillStyle='#8a5a2b';c.fillRect(x-8,114+r*fl,82,9)}c.fillStyle='#d9cfae';c.fillRect(0,fl*(r+1)-16,W,16)}
-   const gy=2*fl+2,cols=['#9b2c2c','#1f5f8b','#2e7d32'];for(let u=0;u<3;u++){const x0=u*W/3;c.fillStyle='#fff';c.fillRect(x0+14,gy+14,W/3-28,H-gy-14);c.fillStyle=cols[u];c.fillRect(x0+22,gy+22,W/3-44,26);c.fillStyle='#bfe4f2';c.fillRect(x0+30,gy+58,W/3-110,H-gy-62);c.fillStyle='#4a3320';c.fillRect(x0+W/3-72,gy+58,38,H-gy-62)}});
+ {const HW=3*PITCH-.6,HD=9,HH=14.4,P=O(-55.5-.6-HW/2,FL+HD/2),g=new THREE.Group();g.position.set(P[0],0,P[1]);g.rotation.y=thb;sc.add(g);
+  const hf=tx(1024,580,(c,W,H)=>{c.fillStyle='#f1e6c8';c.fillRect(0,0,W,H);const fl=H/4;for(let r=0;r<3;r++){for(let i=0;i<9;i++){const x=30+i*108;c.fillStyle='#2f6a8a';c.fillRect(x,24+r*fl,66,86);c.fillStyle='#e8f4fa';c.fillRect(x+31,24+r*fl,4,86);c.fillStyle='#8a5a2b';c.fillRect(x-8,114+r*fl,82,9)}c.fillStyle='#d9cfae';c.fillRect(0,fl*(r+1)-16,W,16)}
+   const gy=3*fl+2,cols=['#9b2c2c','#1f5f8b','#2e7d32'];for(let u=0;u<3;u++){const x0=u*W/3;c.fillStyle='#fff';c.fillRect(x0+14,gy+14,W/3-28,H-gy-14);c.fillStyle=cols[u];c.fillRect(x0+22,gy+22,W/3-44,26);c.fillStyle='#bfe4f2';c.fillRect(x0+30,gy+58,W/3-110,H-gy-62);c.fillStyle='#4a3320';c.fillRect(x0+W/3-72,gy+58,38,H-gy-62)}});
   const side=MC(0xe9dcbc),roof=MC(0xb0b0a8);BXm(g,HW,HH,HD,0,HH/2,0,[side,side,roof,roof,new THREE.MeshLambertMaterial({map:hf}),side]);BXm(g,HW+.6,.5,HD+.6,0,HH+.1,0,MC(0xc9c3b0));
-  for(let u=0;u<3;u++)BXm(g,PITCH-.6,.2,1.6,(u-1)*PITCH,3.5,HD/2+.8,MC(awC[u]),0);for(let f=1;f<3;f++)BXm(g,HW,.14,1.1,0,f*3.6-.1,HD/2+.5,MC(0xd9cfae),0);
+  for(let u=0;u<3;u++)BXm(g,PITCH-.6,.2,1.6,(u-1)*PITCH,3.5,HD/2+.8,MC(awC[u]),0);for(let f=1;f<4;f++)BXm(g,HW,.14,1.1,0,f*3.6-.1,HD/2+.5,MC(0xd9cfae),0);
   const ph=Math.round(2048*2.6/(HW-1));BXm(g,HW-.6,2.9,.3,0,HH+1.7,HD/2-.25,MC(0x2b2b2b),0);const bd=new THREE.Mesh(new THREE.PlaneGeometry(HW-1,2.6),kSign(2048,ph,'#1b5e20',[['হোটেল আল রাইহান',Math.round(ph*.56)],['আবাসিক ও রেস্টুরেন্ট',Math.round(ph*.26)]]));bd.position.set(0,HH+1.7,HD/2-.07);g.add(bd);
   add(P,HW/2+.2,HD/2+.2)}
  /* mosque in front of the Dhaba, on the right-hand side of the road, facing the road */

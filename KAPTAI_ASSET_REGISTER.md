@@ -19,3 +19,14 @@ Prep done: parts split, origin set at the base centre, textures re-saved as JPEG
 | villa_bungalow_lowpoly_mobile.glb | 0.9 MB | Large manor with orange roofs, 51 x 10 x 42 m, 5.6k tris, one 1024x512 texture | models/kc-villa-v1.glb (0.3 MB) | Landmark in open ground, scaled 0.75. Good for Hotel Al Rayhan / Kamal Boarding when their place is known | Good. Includes a garden plate |
 | Brick_Field_rusty_roof_wooden_house_3d_model_free.glb | 12.9 MB | Two-storey wooden stilt house, rusty tin roof, 174k tris | models/kc-stilt-v1.glb (0.5 MB, 10k tris, new UV and 1024 texture) | Rural / lakeside homes | Thin rails lost in shrinking. Dark texture |
 | Brick_Field_indian_house_old.glb | 5.2 MB | Old single-storey house, tile roof, blue pillars, fence, 35k tris | models/kc-oldhouse-v1.glb (2.7 MB, original geometry) | Old village homes. Max 3 copies (heavy) | A shrunk version baked badly, so original geometry kept |
+
+## Batch 3 (4 files, all by Shahriar Kamal; he said accounts 2 and 3 are not needed)
+
+| Supplied file | Size | What it is | Game file | Status |
+|---|---|---|---|---|
+| abandoned_construction.glb | 3.1 MB | L-shaped 3-storey concrete shell with a round corner tower, 37.6 x 9.4 x 36.7 m, 6.8k tris, 2048px texture | models/kc-flats-v1.glb (0.5 MB, origin at base) | Prepared. Too big for a road slot. Waiting for a place (colony flats? C-Block?) |
+| construction_site_building.glb | 1.4 MB | Unfinished concrete frame with brick infill, about 5 levels, 30.5 x 17.8 x 21 m, 1.6k tris | models/kc-frame-v1.glb (0.3 MB) | Prepared. A real Bangladesh town sight. Waiting for a place |
+| Kaptai_project_home.glb | 3.7 MB | Hip-roof bungalow, 16.4 x 5.4 x 11.7 m, 82k tris in 4,500 parts | none | NOT used. Shrinking gave a garbled texture. Needs a lighter version (under 15k tris, few parts) |
+| Kaptai_rich_home.glb | 16.7 MB | 2-storey white house with balcony, 11.6 x 7.6 x 11.6 m, 241k tris in 2,200 parts | none | NOT used. Roof tiles, rails and ornaments are thousands of tiny parts; shrinking left it hollow. Needs a lighter version |
+
+Note: the village houses b0-b5 are thin shells. From some side angles you can see inside. Old Indian house is 35k tris (limited to 2). Stilt house 10k tris (limited to 8).

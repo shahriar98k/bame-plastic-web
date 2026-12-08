@@ -9,4 +9,9 @@
 - Batch 2: 4 new models (village houses b0-b5, villa, stilt house, old Indian house). House mix by slot size (kcity_cfg.js MIX). Villa placed on open ground with its own collision box. Old house limited to 3 copies.
 - Protected: কেন্দ্রীয় মসজিদ, কাপ্তাই প্রজেক্ট (927,1296), 90 m.
 - sw.js cache bp-v94.
+- Expansion: zones Bangla Colony, Fulbagan, Project area added (config ZONES with mixes). Rural homes use the same designs with different colours (12 tints, size and height changes).
+- kcity.js now draws all copies of a design together (InstancedMesh): 24 draw calls for 541 buildings.
+- game1.js: Hotel Al Rayhan now 4 floors (HH 14.4, 4 rows of windows). Kamal Boarding unchanged (3 floors).
+- Models added: kc-flats, kc-frame (prepared, not placed). Project home and rich home not used.
+- sw.js cache bp-v95.
 - Rollback: delete the two script tags in index.html. Or set ZONES to [] in kcity_cfg.js. Old boxes come back.

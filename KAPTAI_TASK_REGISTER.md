@@ -18,3 +18,11 @@ Before you edit a file, add a line here. Status: proposed, assigned, ongoing, do
 | Batch 2 assets (soviet village, villa, stilt house, old Indian house) into Brick Field | 1 | models/kc-*.glb, kcity_cfg.js, kcity.js | done, local only |
 | 4 more asset files (2 each) | 2 and 3 | models/, own branch | assigned by Shahriar; no remote branches seen yet |
 | Village panels / plazas / ground: could be used for a colony layout | - | - | proposed |
+| Expand to Bangla Colony, Fulbagan, Project area (C-Block?) with colour variants, instancing | 1 | kcity_cfg.js, kcity.js | done, local only |
+| Hotel Al Rayhan to 4 floors (Kamal Boarding stays 3) | 1 | game1.js (5 small edits) | done |
+| Redesign both hotels with real models | 1 | - | blocked: need a 3-storey and a 4-storey model |
+| C-Block: where is it? | Shahriar | - | blocked: not in map data |
+| Place flats (abandoned_construction) and frame (construction_site) | 1 | kcity_cfg.js FREE | blocked: need places |
+| Lighter project home and rich home | Shahriar / 1 | - | blocked |
+| Notun Bazar, Shilpo Elaka, Log Gate | 1 | kcity_cfg.js ZONES | proposed |
+| Phone / Android test, traffic and pedestrian test | - | - | proposed (not done) |
