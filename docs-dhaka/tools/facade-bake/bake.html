@@ -1,0 +1,9 @@
+<canvas id=c></canvas><script src="three.min.js"></script><script src="GLTFLoader.js"></script><script>
+window.BAKE=async function(url,faces){
+ const g=await new Promise((ok,no)=>new THREE.GLTFLoader().load(url,ok,null,no));
+ g.scene.traverse(o=>{if(o.isMesh){const m=o.material;o.material=new THREE.MeshBasicMaterial({map:m.map,color:m.color,side:THREE.DoubleSide,vertexColors:false})}});
+ const S=new THREE.Scene();S.add(g.scene);const out={};
+ for(const f of faces){const R=new THREE.WebGLRenderer({canvas:document.createElement('canvas'),antialias:true,preserveDrawingBuffer:true});R.outputEncoding=THREE.sRGBEncoding;R.setSize(f.w,f.h,false);R.setClearColor(0x4a4c52);
+  const cam=new THREE.OrthographicCamera(-f.hw,f.hw,f.hh,-f.hh,0.1,200);cam.position.set(...f.pos);cam.up.set(...f.up);cam.lookAt(...f.at);R.render(S,cam);out[f.name]=R.domElement.toDataURL('image/png');R.dispose()}
+ return out}
+</script>

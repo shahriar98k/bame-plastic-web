@@ -29,3 +29,25 @@ Lesson: meshopt `simplifySloppy` destroyed these UVs (tested, looked broken). Do
 | road__avenue__street.glb | 620 | 1000 x 1500 plane, 3 textures | NOT used. A flat textured road sheet. |
 | american_road.glb | 51k | 3212 x 10070 x 370, 9 textures | NOT used. Large scene; US-style road. |
 Reason: real roads must be in the game's road data (D.x) so traffic, footpaths and collision work. A model laid on top would not do that. Inner streets are generated as data instead (dhaka-roads.js). These two files can still give road textures or props later; no decision yet.
+
+## Account 2 audit (7 Dec 2026): 6 new models, header audit only, NOT yet rendered or optimised
+World extent = after node transforms, in model units (real metres not checked). Credit/licence from the file's own metadata.
+| File | MB | Tris | Extent (x,y,z) | Tex | Licence | Notes |
+|------|----|------|----------------|-----|---------|-------|
+| hi_rise_apartment_building | 1.3 | 3.6k | 5580 x 16135 x 5580 | 1 | CC-BY-4.0, aitortilla01 | already light; tall tower (Y-up). Scale down a lot |
+| apartment_building_-_3d_model | 3.9 | 54k | 1128 x 1260 x 1050 | 0 (12 plain mats) | CC-BY-4.0, rohit-manglik | no textures, flat colours; 51 meshes to merge |
+| russian_residential_building_p-44k | 9.1 | 120k | 0.2 x 1.0 x 0.7 | 1 | CC-BY-4.0, AquaSixio | tiny units (scale up); heavy, needs decimation |
+| city_apartment_building | 19.7 | 40k | 0.1 x 0.1 x 0.1 | 19 | CC-BY-4.0, fredbear1211 | tiny units; uses SpecularGlossiness; 19 textures to shrink |
+| 6490b8a8abc0... (marchuk.by "25-64") | 41.0 | 564k | 2245 x 274 x 2697 | 37 | CC-BY-4.0, marchuk.by | 91 meshes; looks like a whole block/complex, not one building. Must be cut up |
+| building_buildify_nyc | 37.2 | 207k | 48 x 20 x 27 | 26 | **Sketchfab Standard (NOT redistributable)** | do not ship in the repo without Shahriar's decision |
+## Optimised by account 2 (7 Dec 2026). Rendered in headless Chromium (software GL, repo three r128 + GLTFLoader.js), one view each: loads, no errors, looks right. NOT tested in the game, on Android, or for fps. Not loaded by the game yet.
+Tools: tools/optimise-building.mjs (added SG=1 switch for spec-gloss models), tools/simplify-direct.mjs (meshopt, no Prune; needed because Prune removed walls of apt3d/nyc).
+| Game file | Tris | KB | Footprint (m) | Height (m) | Use / notes |
+|-----------|------|----|---------------|-----------|-------------|
+| models/dhaka-hirise-v1.glb | 3,627 | 186 | 20.8 x 20.8 | 60 | glass tower with pool podium. Cheap. Good for Mirpur-10/Dhanmondi main roads |
+| models/dhaka-apt3d-v1.glb | 24,216 | 358 | 26.8 x 25 | 30 | white 9-10 floor apartment with balconies, flat colours. Closest to Dhaka flats. Heavy: use max ~3 in view, far LOD = box |
+| models/dhaka-cityapt-v1.glb | 20,376 | 2,269 | 31.4 x 20.2 | 24 | dark brick, pizza shop at ground. NYC look: use sparingly |
+| models/dhaka-nyc-v1.glb | 74,817 | 2,745 | 73.8 x 42 | 30 | red-brick 5-floor block. Very heavy: 1 per area, or skip. Sketchfab Standard licence |
+| models/dhaka-block2564-v1.glb | 37,187 | 1,453 | ~214 x 279 | 28 | NOT an apartment block: a villa estate (house, garden, glasshouse). Idea: Gulshan/Banani villa plot (account 3) |
+| models/dhaka-p44k-v1.glb | 10 | 735 | 10.2 x 30.4 | 45 | P-44K 17-floor slab. The real model is ~39,000 tiny separate pieces (120k tris); even with hidden faces removed 79k remain, too heavy. So: baked facade box. 4 sides + roof rendered from the real model (orthographic, 4 cm/px) into one 2048 atlas, 10-triangle box. Looks like the original from street distance; flat (no balcony depth) when very close. Tools: tools/facade-bake/. Only for tall slabs; max 3 in view is not needed (cheap) |
+Credits (README when used): supplied by Shahriar Kamal; original authors kept as CC-BY-4.0 requires: aitortilla01 (hi-rise), rohit-manglik (apartment 3D), fredbear1211 (city apartment), marchuk.by (25-64), AquaSixio (P-44K). abhayexe (buildify NYC) is Sketchfab Standard: Shahriar chose to use it (7 Dec 2026).

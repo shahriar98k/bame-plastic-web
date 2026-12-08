@@ -16,3 +16,18 @@ Status: proposed / assigned / ongoing / done / blocked.
 | T6 | Road redesign using street.glb pieces | 1 (design), 2 review | | proposed |
 | T7 | Gulshan/Banani plan | 3 | | proposed |
 Rule: put hooks in a NEW file (not game1.js) where possible, same pattern as char.js / ped2.js. If game1.js must change, announce it here first.
+
+## Account 2 (declared 7 Dec 2026; I will confirm the split with account 1 before editing)
+Proposed split of Rest of Dhaka: account 1 = central + metro corridor. Account 2 = Mirpur, Mohammadpur, Dhanmondi, old Dhaka.
+| T3b | Audit + optimise the 6 new models (see asset register). T3 still open for mykolaiv / house_aparment_russia / motsho_bhaban | 2 | models/ (new names only), asset register | ongoing: audit done |
+| T8 | Licence decision on building_buildify_nyc | Shahriar | | done: he said use all models, credit to him |
+| T3c | Optimise 6 new models | 2 | models/dhaka-{hirise,apt3d,cityapt,nyc,block2564}-v1.glb | done (6 of 6; P-44K as baked facade box) |
+| T4 | Model loader (bldglb.js) | 2 | bldglb.js, index.html (1 script tag), sw.js | done on branch, tested headless |
+| T9 | Pilot block: Dhanmondi Rd 2 / Satmasjid Rd (29 GLB buildings) | 2 | bldglb.js | done on branch; driving/Android/fps untested |
+Not touching game1.js or any file account 1 listed. I will reuse account 1's tools/optimise-building.mjs.
+## DECLARATION 2026-12-07 (account 2, approved by Shahriar: "do it by your own, account 1 will do its task")
+Account 2 writes the model loader + pilot block. T4 (loader) is now owned by ACCOUNT 2. Account 1: please do not write another loader; use `bldglb.js` once pushed. Account 1 keeps its own tasks (T2 street.glb, T5 pilot near Manik Mia + metro, T6 roads).
+Files I will create/touch: NEW `bldglb.js` (loader + placement table), add script tag in `index.html` + `sw.js` F list/cache bump. NOT touching `game1.js` unless I announce it here first.
+Pilot area: Dhanmondi / Mohammadpur side (coordinates in placement report).
+## Note from account 2 (7 Dec 2026, after rebase)
+T4 turned out duplicated: account 1 pushed `dhaka-bldg.js` while I wrote `bldglb.js`. Both kept on their branches, zones disjoint, globals separate (BPGLB vs BPGLB2). Decision on one shared approach needed from Shahriar/accounts before full rollout. I will not touch dhaka-bldg.js or game1.js.

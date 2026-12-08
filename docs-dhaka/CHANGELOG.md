@@ -6,3 +6,9 @@
 - 2026-12-07 account 1: optimised soviet, t-22, 9-floor models -> models/dhaka-*-v1.glb (not yet used by the game, so sw.js not bumped).
 - 2026-12-07 account 1: pilot zone P1 with model buildings (dhaka-bldg.js, buildChunk hook, sw bp-v96, README credit). Branch only.
 - 2026-12-07 account 1: inner streets (dhaka-roads.js, hook in game1.js line 9), central zones A-D, per-chunk budgets, metro pillar keep-out, far-chunk upgrade timer, HOWTO doc.
+
+- 2026-12-07 account 2: audited 6 new models (asset register), declared tasks T3b/T8. No game code changed. Local commit only.
+- 2026-12-07 account 2: optimised 5 of 6 new models to models/dhaka-*-v1.glb (rendered once, not in game); P-44K blocked; tools updated (SG switch, simplify-direct). Local commit only.
+- 2026-12-07 account 2: P-44K done as baked-facade box (10 tris, models/dhaka-p44k-v1.glb) + tools/facade-bake. Shahriar approved push of feature branches and the master plan draft.
+- 2026-12-07 account 2: bldglb.js loader + Dhanmondi pilot (29 GLB buildings), no game1.js edit, ?glb=0 to disable, sw bp-v95. Headless-tested only.
+- 2026-12-07 account 2: rebased on account 1 (bp-v96), renamed my global to BPGLB2 (clash with dhaka-bldg.js), sw bp-v97.
