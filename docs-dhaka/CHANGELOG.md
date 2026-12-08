@@ -13,3 +13,4 @@
 - 2026-12-07 account 2: bldglb.js loader + Dhanmondi pilot (29 GLB buildings), no game1.js edit, ?glb=0 to disable, sw bp-v95. Headless-tested only.
 - 2026-12-07 account 2: rebased on account 1 (bp-v96), renamed my global to BPGLB2 (clash with dhaka-bldg.js), sw bp-v97.
 - 2026-12-08 account 2: dhaka-roads-a2.js (+109 street polylines), bldglb.js v2 (3 zones, 103 buildings, metro/station/landmark keep-out, spacing 7 m), sw bp-v101, README credits.
+- 2026-12-08 account 1: 4 new uploads handled. Bungalow (shilo_3d) added to dhaka-bldg.js as 'bg'. Shop and villa not used (reasons in asset register). Shalwar kameez garment stored in tools/clothing/raw with HANDOFF_shalwar_garment.md; not added to outfits (needs split + shared atlas rebuild).

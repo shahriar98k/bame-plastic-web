@@ -111,3 +111,4 @@ Building models used in the Dhaka map were supplied by Shahriar Kamal. Original 
 - Russian residential building P-44K, AquaSixio, CC BY 4.0 (Sketchfab). Facade baked to a simple box: `models/dhaka-p44k-v1.glb`.
 - Building (buildify NYC), Sketchfab Standard licence, used at Shahriar Kamal's decision. `models/dhaka-nyc-v1.glb`.
 - marchuk.by "25-64" villa estate, CC BY 4.0 (Sketchfab). `models/dhaka-block2564-v1.glb`, kept for Gulshan/Banani, not yet placed.
+- Building model "Shilo_3d" (small house; Sketchfab download supplied by Shahriar Kamal; credit: Shahriar Kamal; original author and licence to be confirmed by him) — models/dhaka-bungalow-v1.glb (optimised copy, ground and fence removed).

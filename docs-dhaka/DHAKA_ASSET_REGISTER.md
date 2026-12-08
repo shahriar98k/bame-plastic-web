@@ -51,3 +51,11 @@ Tools: tools/optimise-building.mjs (added SG=1 switch for spec-gloss models), to
 | models/dhaka-block2564-v1.glb | 37,187 | 1,453 | ~214 x 279 | 28 | NOT an apartment block: a villa estate (house, garden, glasshouse). Idea: Gulshan/Banani villa plot (account 3) |
 | models/dhaka-p44k-v1.glb | 10 | 735 | 10.2 x 30.4 | 45 | P-44K 17-floor slab. The real model is ~39,000 tiny separate pieces (120k tris); even with hidden faces removed 79k remain, too heavy. So: baked facade box. 4 sides + roof rendered from the real model (orthographic, 4 cm/px) into one 2048 atlas, 10-triangle box. Looks like the original from street distance; flat (no balcony depth) when very close. Tools: tools/facade-bake/. Only for tall slabs; max 3 in view is not needed (cheap) |
 Credits (README when used): supplied by Shahriar Kamal; original authors kept as CC-BY-4.0 requires: aitortilla01 (hi-rise), rohit-manglik (apartment 3D), fredbear1211 (city apartment), marchuk.by (25-64), AquaSixio (P-44K). abhayexe (buildify NYC) is Sketchfab Standard: Shahriar chose to use it (7 Dec 2026).
+## Added 8 Dec (account 1), 4 more files from Shahriar
+| Upload | What it is | Result |
+|--------|-----------|--------|
+| shilo_3d.glb | small bungalow on a lawn slab (units: metres after node scale) | USED: models/dhaka-bungalow-v1.glb, 4.4k tris, 13.8 x 9.1 x 4.9 m, lawn/fence/foundation removed, front = local +Z turned toward the road, brightness x1.6 (roofs were near black; the boost is NOT yet checked in game) |
+| dc13547553434efb91ebae286156d22c.glb | single-storey shop (Russian "Магазин") with lawn ground cover (about 160k of 210k tris) | NOT used. After removing the ground cover it still has about 19k tris that will not simplify, and it is a plain grey box. |
+| a14eaafe92e647f19971cc356ad65a31.glb | large villa with garden, driveway, car (45 x 42 m lot) | NOT used. Very dark walls in my render, leftover car/ground bits, too big for road-side lots. Could be a Dhanmondi/Gulshan style villa later with a proper clean-up. |
+| men_-_blackshalwarkameez1.glb | shalwar kameez garment only (11.6k tris, T-pose, no body, no texture, no rig) | see docs / next step: needs fitting to the player/NPC rig |
+Optimiser now handles spec-gloss materials, ground removal (env DROPY, DROPIDX, GROUND0, SCALE) - see tools/optimise-building.mjs.
