@@ -1,0 +1,8 @@
+# Black shalwar kameez garment (for whoever owns outfit.js / tools/clothing)
+File: `tools/clothing/raw/men_-_blackshalwarkameez1.glb` (from Shahriar, Sketchfab "Men - BlackShalwarKameez1"; credit Shahriar Kamal, original author/licence to confirm).
+What it is (measured, account 1, 8 Dec 2026): ONE mesh, 6,877 verts / 11.6k tris, one plain black material, NO texture, no skin/rig. T-pose (arms out to x +-0.7 m), height 0.04 to 1.62 m (ankle to shoulder), body width about 0.45 m. So it is kameez (long shirt) and shalwar (loose trousers) in one piece.
+Not added to outfits.json/atlas by account 1, on purpose:
+- `build_outfits.py export` rewrites the shared atlas from ALL cached garments (/tmp/outfit_cache). Only the chat that still has those raw files/cache can export without wiping the other outfits. Paths in build_outfits.py (OUT, DBG) also point to /home/claude/bame-plastic-web.
+- The pipeline has only `type` top | pants | shoe. This garment must be split by height into a `top` (kameez, shoulder to about knee) and `pants` (shalwar, knee to ankle) before running it; the pipeline's `only`/`drop` options select by material/mesh, not by height, so a small split step is needed (cut the mesh at the kameez hem, keep both parts).
+- Plain black, no texture: give each part `tint=[...]` so it can be white / cream / grey / black (real Dhaka colours) instead of black only.
+Suggested entries after splitting: `dict(id='kameez_black', file='<top part>', type='top', tags=['smart','casual'], tint=['#111111','#f2efe6','#8a8f98','#2f3b52'])`, `dict(id='shalwar_black', file='<pants part>', type='pants', tags=['any'], tint=[...])`.
