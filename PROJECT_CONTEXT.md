@@ -12,3 +12,5 @@
 - Kamal Boarding (3 floors) and Hotel Al Rayhan (4 floors) stand in front of Kaptai Dhaba on the Dhaba road (game1.js lines ~210-247, box buildings with painted signs). They are inside the 120 m protected zone, so the pilot never touches them.
 - Shahriar: rural Kaptai houses are almost all the same design, so reuse designs with colour changes. Areas he named: Kaptai Project area (C-Block, Bangla Colony, Fulbagan, Brickfield). He does not want other accounts on the Kaptai work.
 - Heavy models: keep counts low (oldhouse 2, stilt 8). Check Android before adding more.
+- C-Block = the Project area around the Central Mosque (Shahriar confirmed). Shahriar said push of the branch is allowed (not main; no merge, no deploy).
+- Chunks are shown only near the camera: K.R in kcity.js. A test that teleports the camera must call KCITY.cull() before drawing.

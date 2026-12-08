@@ -19,12 +19,12 @@ const LIST={};                                          /* ধরন -> বস�
 function queue(c,yaw,s,sy){const M=new THREE.Matrix4().compose(new THREE.Vector3(c.x,0,c.z),new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),yaw),new THREE.Vector3(s,s*sy,s));
  const col=new THREE.Color(NOTINT[c.kind]?0xffffff:PAL[(c.i*7+(c.zone?c.zone.length:0))%PAL.length]);(LIST[c.kind]=LIST[c.kind]||[]).push({M,col,c});c.yaw=yaw;c.s=s;c.size=[D[c.kind][0]*s,D[c.kind][1]*s*sy,D[c.kind][2]*s]}
 for(const c of K.Q){const d=D[c.kind],rp=roadInfo(c.x,c.z),dx=rp.x-c.x,dz=rp.z-c.z;
- let s=Math.min(2*c.hw/d[0],2*c.hd/d[2]);s=Math.max(d[3],Math.min(d[4],s));let sy=1;
+ let s=Math.min(2*c.hw/d[0],2*c.hd/d[2]);s=Math.max(d[3],Math.min(d[4]*(c.osm?1.6:1),s));let sy=1;
  if(!NOTINT[c.kind]){s*=.94+((c.i*37)%9)/70;sy=.95+((c.i*53)%7)/35}
  queue(c,Math.atan2(dx,dz)+(FY[c.kind]||0)*Math.PI/180,s,sy)}
 /* খোলা জমিতে বড় ভবন: জায়গা খুঁজে, সংঘর্ষ-বাক্সসহ */
 K.free=[];
-function siteOK(x,z,clear,roadMin){if(roadInfo(x,z).d<roadMin)return 0;for(const b of XBB){if(b.x1<x-clear||b.x0>x+clear||b.z1<z-clear||b.z0>z+clear)continue;return 0}
+function siteOK(x,z,clear,roadMin){if(roadInfo(x,z).d<roadMin)return 0;for(const o of K.free)if(Math.hypot(x-o.x,z-o.z)<clear+(o.clear||40)+8)return 0;for(const b of XBB){if(b.x1<x-clear||b.x0>x+clear||b.z1<z-clear||b.z0>z+clear)continue;return 0}
  for(const p of K.protect)if(Math.hypot(x-p[0],z-p[1])<p[2]+clear)return 0;return 1}
 for(const f of K.FREE){let best=null;
  for(let r=f.r0;r<=f.r1&&!best;r+=8)for(let a=0;a<360&&!best;a+=10){const x=f.cx+Math.cos(a*Math.PI/180)*r,z=f.cz+Math.sin(a*Math.PI/180)*r;if(siteOK(x,z,f.clear,f.roadMin))best=[x,z]}
@@ -33,17 +33,23 @@ for(const f of K.FREE){let best=null;
  const tx=Math.cos(yaw),tz=-Math.sin(yaw),nx=Math.sin(yaw),nz=Math.cos(yaw);
  const cc=[[-hw,-hd],[hw,-hd],[hw,hd],[-hw,hd]].map(q=>[best[0]+tx*q[0]+nx*q[1],best[1]+tz*q[0]+nz*q[1]]);
  const nb={p:cc.flat(),x0:Math.min(...cc.map(m=>m[0])),x1:Math.max(...cc.map(m=>m[0])),z0:Math.min(...cc.map(m=>m[1])),z1:Math.max(...cc.map(m=>m[1]))};XBB.push(nb);BB.push(nb);
- const c={kind:f.k,zone:'খোলা',x:best[0],z:best[1],i:K.Q.length+K.free.length,free:1};K.free.push(c);queue(c,yaw,s,1)}
+ const c={kind:f.k,zone:'খোলা',x:best[0],z:best[1],i:K.Q.length+K.free.length,free:1,clear:f.clear};K.free.push(c);queue(c,yaw,s,1)}
 /* মডেল লোড হলে ধরন ধরে একসাথে বসানো */
-K.draw=0;K.tris=0;
+K.draw=0;K.tris=0;K.chunks=[];K.R=380;
 function pickRoot(src,kind){if(/^v\d$/.test(kind)){const n=src.getObjectByName('b'+kind[1]);return n||src}return src}
 for(const kind in LIST){load(FILE[kind],src=>{const list=LIST[kind],root=pickRoot(src,kind);root.updateWorldMatrix(true,true);const inv=new THREE.Matrix4().copy(root.matrixWorld).invert();
  root.traverse(m=>{if(!m.isMesh)return;const rel=new THREE.Matrix4().multiplyMatrices(inv,m.matrixWorld),s=m.material,
-  mat=new THREE.MeshLambertMaterial({map:s.map||null,color:0xffffff,side:THREE.DoubleSide});if(mat.map)mat.map.encoding=THREE.LinearEncoding;
-  const im=new THREE.InstancedMesh(m.geometry,mat,list.length),T=new THREE.Matrix4();
-  list.forEach((it,i)=>{T.multiplyMatrices(it.M,rel);im.setMatrixAt(i,T);im.setColorAt(i,it.col)});
-  im.instanceMatrix.needsUpdate=true;if(im.instanceColor)im.instanceColor.needsUpdate=true;im.frustumCulled=false;im.castShadow=true;im.receiveShadow=false;sc.add(im);
-  K.draw++;K.tris+=(m.geometry.index?m.geometry.index.count/3:m.geometry.attributes.position.count/3)*list.length});
+  mat=new THREE.MeshLambertMaterial({map:s.map||null,vertexColors:!!s.vertexColors,color:0xffffff,side:THREE.DoubleSide});if(mat.map)mat.map.encoding=THREE.LinearEncoding;
+  const T=new THREE.Matrix4(),cells={};
+  list.forEach(it=>{const key=Math.floor(it.c.x/150)+','+Math.floor(it.c.z/150);(cells[key]=cells[key]||[]).push(it)});
+  for(const key in cells){const L=cells[key],im=new THREE.InstancedMesh(m.geometry,mat,L.length);let sx=0,sz=0;
+   L.forEach((it,i)=>{T.multiplyMatrices(it.M,rel);im.setMatrixAt(i,T);im.setColorAt(i,it.col);sx+=it.c.x;sz+=it.c.z});
+   im.instanceMatrix.needsUpdate=true;if(im.instanceColor)im.instanceColor.needsUpdate=true;im.frustumCulled=false;im.castShadow=true;im.receiveShadow=false;
+   im.userData.cx=sx/L.length;im.userData.cz=sz/L.length;sc.add(im);K.chunks.push(im);K.draw++;
+   K.tris+=(m.geometry.index?m.geometry.index.count/3:m.geometry.attributes.position.count/3)*L.length}});
  list.forEach(it=>it.c.placed=1)})}
+/* দূরের বাড়ি আঁকা বন্ধ (ফোনের গতির জন্য): প্রতি কয়েক ফ্রেমে ক্যামেরার দূরত্ব দেখে */
+let fr=0;function cull(){const p=cam.position;let n=0;for(const m of K.chunks){const v=Math.hypot(m.userData.cx-p.x,m.userData.cz-p.z)<K.R+120;if(m.visible!==v)m.visible=v;if(v)n++}K.vis=n}
+K.cull=cull;const prevHook=window.BPBUSTCAM;window.BPBUSTCAM=function(dt){if((fr++%6)===0)cull();return prevHook?prevHook.apply(this,arguments):undefined};
 K.report=()=>K.Q.concat(K.free).map(c=>({kind:c.kind,zone:c.zone,x:+c.x.toFixed(1),z:+c.z.toFixed(1),yaw:c.placed?+(c.yaw*180/Math.PI).toFixed(0):null,scale:c.s&&+c.s.toFixed(2),size:c.size&&c.size.map(v=>+v.toFixed(1)),free:c.free?1:0}));
 console.log('kcity: শুরু — ভবন:',K.Q.length,'খোলা:',K.free.length)})();

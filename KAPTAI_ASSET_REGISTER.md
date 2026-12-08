@@ -24,9 +24,11 @@ Prep done: parts split, origin set at the base centre, textures re-saved as JPEG
 
 | Supplied file | Size | What it is | Game file | Status |
 |---|---|---|---|---|
-| abandoned_construction.glb | 3.1 MB | L-shaped 3-storey concrete shell with a round corner tower, 37.6 x 9.4 x 36.7 m, 6.8k tris, 2048px texture | models/kc-flats-v1.glb (0.5 MB, origin at base) | Prepared. Too big for a road slot. Waiting for a place (colony flats? C-Block?) |
-| construction_site_building.glb | 1.4 MB | Unfinished concrete frame with brick infill, about 5 levels, 30.5 x 17.8 x 21 m, 1.6k tris | models/kc-frame-v1.glb (0.3 MB) | Prepared. A real Bangladesh town sight. Waiting for a place |
-| Kaptai_project_home.glb | 3.7 MB | Hip-roof bungalow, 16.4 x 5.4 x 11.7 m, 82k tris in 4,500 parts | none | NOT used. Shrinking gave a garbled texture. Needs a lighter version (under 15k tris, few parts) |
-| Kaptai_rich_home.glb | 16.7 MB | 2-storey white house with balcony, 11.6 x 7.6 x 11.6 m, 241k tris in 2,200 parts | none | NOT used. Roof tiles, rails and ornaments are thousands of tiny parts; shrinking left it hollow. Needs a lighter version |
+| abandoned_construction.glb | 3.1 MB | L-shaped 3-storey concrete shell with a round corner tower, 37.6 x 9.4 x 36.7 m, 6.8k tris, 2048px texture | models/kc-flats-v1.glb (0.5 MB, origin at base) | Placed: 1 in Notun Bazar (free ground) |
+| construction_site_building.glb | 1.4 MB | Unfinished concrete frame with brick infill, about 5 levels, 30.5 x 17.8 x 21 m, 1.6k tris | models/kc-frame-v1.glb (0.3 MB) | Placed: 1 in Notun Bazar, 1 in Brick Field (free ground) |
+| Kaptai_project_home.glb | 3.7 MB | Hip-roof bungalow, 16.4 x 5.4 x 11.7 m, 82k tris in 4,500 parts | models/kc-projhome-v1.glb (5.9k tris, solid shell, vertex colours) | Used, few copies. Rough: small details and railings lost; colours are per-vertex |
+| Kaptai_rich_home.glb | 16.7 MB | 2-storey white house with balcony, 11.6 x 7.6 x 11.6 m, 241k tris in 2,200 parts | models/kc-richhome-v1.glb (5.4k tris, solid shell, vertex colours) | Used, few copies. Rough: no railings or ornaments |
 
 Note: the village houses b0-b5 are thin shells. From some side angles you can see inside. Old Indian house is 35k tris (limited to 2). Stilt house 10k tris (limited to 8).
+
+How the two homes were shrunk: surface points were sampled, filled into a solid voxel shape, smoothed, cut to about 6k triangles, and each vertex took the colour of the outermost original surface. Texture baking gave a garbled collage, so vertex colours are used.

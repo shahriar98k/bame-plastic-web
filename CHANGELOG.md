@@ -14,4 +14,8 @@
 - game1.js: Hotel Al Rayhan now 4 floors (HH 14.4, 4 rows of windows). Kamal Boarding unchanged (3 floors).
 - Models added: kc-flats, kc-frame (prepared, not placed). Project home and rich home not used.
 - sw.js cache bp-v95.
+- Zones added: Notun Bazar, Shilpo Elaka, Log Gate. Free sites: frame x2, flats x1, villa. 915 buildings in total.
+- game1.js: second hook so map-data buildings inside zones are replaced (collision kept).
+- kcity.js: instances grouped in 150 m chunks, culled by distance. Project home and rich home rebuilt as 6k-tri vertex-coloured shells and used in small numbers.
+- sw.js bp-v96.
 - Rollback: delete the two script tags in index.html. Or set ZONES to [] in kcity_cfg.js. Old boxes come back.

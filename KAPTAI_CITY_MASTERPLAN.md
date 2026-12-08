@@ -21,7 +21,7 @@ Batch 1 gave 5 usable buildings. Batch 2 (4 files) added 9 more designs (6 villa
 | Roads | Keep the real road shape. Redesign only with road assets | none | Road and street models (not supplied) |
 
 ## Done so far (local)
-Brick Field 30, Bangla Colony 148, Fulbagan 227, Project area 136 = 541 buildings. Notun Bazar, Shilpo Elaka, Log Gate next.
+915 buildings: Brick Field 29, Bangla Colony 152, Fulbagan 227, Project area / C-Block 136, Notun Bazar 123, Shilpo Elaka 180, Log Gate 64, plus 4 free landmarks. Next: remaining hand-built boxes, roads (no road assets yet), Android test.
 
 ## Rules for every area
 Keep the road-side slots and collision. Face buildings to the road. Mix 3 or more designs. Keep tall buildings in industrial and project areas only. Pilot first, then test, then expand. Keep rollback.

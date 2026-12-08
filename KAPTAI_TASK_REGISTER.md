@@ -26,3 +26,11 @@ Before you edit a file, add a line here. Status: proposed, assigned, ongoing, do
 | Lighter project home and rich home | Shahriar / 1 | - | blocked |
 | Notun Bazar, Shilpo Elaka, Log Gate | 1 | kcity_cfg.js ZONES | proposed |
 | Phone / Android test, traffic and pedestrian test | - | - | proposed (not done) |
+| Notun Bazar, Shilpo Elaka, Log Gate zones (mix of houses, village blocks, frame, flats) | 1 | kcity_cfg.js | done |
+| Frame in Notun Bazar and Brick Field; flats in Notun Bazar | 1 | kcity_cfg.js FREE | done |
+| Replace map-data (OSM) buildings inside zones | 1 | game1.js (1 hook), kcity_cfg.js | done |
+| Draw-distance chunks (phone speed) | 1 | kcity.js | done |
+| C-Block = Project area around the Central Mosque | Shahriar said yes | - | done |
+| Hotels: Shahriar said build from the given files. No suitable model; kept hand-built, now correct floors | 1 | game1.js | open question: see report |
+| Android test | - | - | skipped (Shahriar: not needed now) |
+| Hand-built boxes still left (Log Gate boards etc.) | - | game1.js | proposed |
