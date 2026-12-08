@@ -6,18 +6,28 @@
 if(window.__BPGLB||typeof THREE==='undefined'||!THREE.GLTFLoader||typeof sc==='undefined'||typeof D==='undefined'||!window.CARVE)return;
 if(window.BPMAP==='k'||/[?&]glb=0/.test(location.search))return;
 window.__BPGLB=1;
-const ZONES=[ // each zone: rect [x0,x1,z0,z1] in game metres, max buildings, per-model cap and pick weight
- {n:'dhanmondi',r:[-3780,-3200,-1160,-560],max:30,cap:{hirise:7,p44k:12,apt3d:5,cityapt:2,nyc:1},wt:{hirise:15,p44k:27,apt3d:35,cityapt:15,nyc:8}},
- {n:'mohammadpur',r:[-5600,-4700,-3100,-2300],max:40,cap:{hirise:4,p44k:14,apt3d:8,cityapt:6},wt:{hirise:12,p44k:36,apt3d:32,cityapt:20}},
- {n:'mirpur',r:[-4800,-3700,-8900,-6300],max:50,cap:{hirise:8,p44k:22,apt3d:8,cityapt:6},wt:{hirise:18,p44k:40,apt3d:28,cityapt:14}}];
+const ZONES=[ // each zone: rect [x0,x1,z0,z1] in game metres, max buildings, per-model cap and pick weight (missing weight = 10)
+ {n:'dhanmondi',r:[-3780,-3200,-1160,-560],max:36,cap:{hirise:5,p44k:6,apt3d:4,cityapt:2,nyc:1,toweroff:2,toweroff2:3,cplx0:3,cplx1:2,cplx2:3,cplx3:2,cplx4:3,cplx5:1,towerres:2},wt:{p44k:14,apt3d:20,hirise:10,nyc:4,cityapt:8}},
+ {n:'mohammadpur',r:[-5600,-4700,-3100,-2300],max:46,cap:{hirise:3,p44k:9,apt3d:6,cityapt:4,toweroff2:3,cplx0:3,cplx1:1,cplx2:4,cplx3:3,cplx4:4,cplx5:1,towerres:2},wt:{p44k:24,apt3d:18,cityapt:12,hirise:6}},
+ {n:'mirpur',r:[-4800,-3700,-8900,-6300],max:58,cap:{hirise:6,p44k:14,apt3d:6,cityapt:4,toweroff:2,toweroff2:4,cplx0:4,cplx1:2,cplx2:4,cplx3:3,cplx4:4,cplx5:2,cplx6:1,towerres:3},wt:{p44k:26,apt3d:16,hirise:12,cityapt:10}}];
 const NEAR=220,FAR=570;                          // full model within NEAR m, plain box to FAR m, hidden beyond
-// along = which model axis is the long one; w,d = model size in metres before scaling
+// along = which model axis is the long one; w,d = model size in metres before scaling; h = height; sc = random scale range
 const M={
  hirise:{u:'models/dhaka-hirise-v1.glb',w:20.8,d:20.8,h:60,along:'x',sc:[.8,1],far:0x56616c},
  apt3d:{u:'models/dhaka-apt3d-v1.glb',w:26.8,d:25,h:30,along:'x',sc:[.85,1.1],far:0xcdcdc8},
  cityapt:{u:'models/dhaka-cityapt-v1.glb',w:31.4,d:20.2,h:24,along:'x',sc:[.9,1.05],far:0x5e3a30},
  nyc:{u:'models/dhaka-nyc-v1.glb',w:73.8,d:42,h:30,along:'x',sc:[.62,.7],far:0x8a3f2c},
- p44k:{u:'models/dhaka-p44k-v1.glb',w:10.2,d:30.4,h:45,along:'z',sc:[.55,.75],far:0x8b8f93}
+ p44k:{u:'models/dhaka-p44k-v1.glb',w:10.2,d:30.4,h:45,along:'z',sc:[.55,.75],far:0x8b8f93},
+ toweroff:{u:'models/dhaka-toweroff-v1.glb',w:47.6,d:47.6,h:27,along:'x',sc:[.65,.8],far:0x77746d},
+ toweroff2:{u:'models/dhaka-toweroff2-v1.glb',w:38.6,d:26.4,h:38,along:'x',sc:[.8,1],far:0x888886},
+ cplx0:{u:'models/dhaka-cplx0-v1.glb',w:12.8,d:15.8,h:29,along:'z',sc:[.9,1.15],far:0x35353a},
+ cplx1:{u:'models/dhaka-cplx1-v1.glb',w:62.4,d:36.4,h:40,along:'x',sc:[.6,.75],far:0xc4b88a},
+ cplx2:{u:'models/dhaka-cplx2-v1.glb',w:19.8,d:29.2,h:40,along:'z',sc:[.85,1.05],far:0x9a6a4c},
+ cplx3:{u:'models/dhaka-cplx3-v1.glb',w:35.6,d:36.4,h:40,along:'x',sc:[.7,.85],far:0x8f8f8d},
+ cplx4:{u:'models/dhaka-cplx4-v1.glb',w:30.6,d:35.8,h:31,along:'z',sc:[.75,.95],far:0x7d7f80},
+ cplx5:{u:'models/dhaka-cplx5-v1.glb',w:42.4,d:44,h:47,along:'z',sc:[.62,.75],far:0x8c8a86},
+ cplx6:{u:'models/dhaka-cplx6-v1.glb',w:41.6,d:36.6,h:51,along:'x',sc:[.65,.78],far:0xb4b4b0},
+ towerres:{u:'models/dhaka-towerres-v1.glb',w:29.6,d:33.4,h:28,along:'z',sc:[.85,1.05],far:0x2c2c30}
 };
 let sd=20261207;const rnd=()=>{sd|=0;sd=sd+0x6D2B79F5|0;let t=Math.imul(sd^sd>>>15,1|sd);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const P=[];                                      // placed: {k,cx,cz,tx,tz,a,b,h,near,far}
@@ -41,7 +51,7 @@ function place(models){
   for(let i=0;i+3<p.length;i+=2){const ax=p[i],az=p[i+1],bx=p[i+2],bz=p[i+3],L=Math.hypot(bx-ax,bz-az);if(L<6)continue;const tx=(bx-ax)/L,tz=(bz-az)/L;
    for(let s=6+rnd()*8;s<L-4;s+=22+rnd()*14){const x=ax+tx*s,z=az+tz*s;if(!inR(Z.r,x,z))continue;for(const side of[1,-1])slots.push({x,z,tx,tz,w,side})}}}
  for(let i=slots.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[slots[i],slots[j]]=[slots[j],slots[i]]}
- const pick=()=>{let tot=0;for(const k in left)if(left[k]>0)tot+=wt[k];if(!tot)return null;let r=rnd()*tot;for(const k in left)if(left[k]>0){r-=wt[k];if(r<=0)return k}return null};
+ const pick=()=>{let tot=0;for(const k in left)if(left[k]>0)tot+=(wt[k]||10);if(!tot)return null;let r=rnd()*tot;for(const k in left)if(left[k]>0){r-=(wt[k]||10);if(r<=0)return k}return null};
  for(const s of slots){if(cnt>=Z.max)break;
   for(let tries=0;tries<3;tries++){const k=pick();if(!k)break;const m=M[k],sc0=m.sc[0]+rnd()*(m.sc[1]-m.sc[0]);
    const along=(m.along==='x'?m.w:m.d)*sc0,across=(m.along==='x'?m.d:m.w)*sc0,a=along/2,b=across/2;
