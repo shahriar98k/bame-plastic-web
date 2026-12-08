@@ -1,0 +1,27 @@
+<!doctype html><body style="margin:0;background:#556"><canvas id=c width=1800 height=800></canvas>
+<script src="/three.min.js"></script><script src="/GLTFLoader.js"></script><script src="/outfit.js"></script>
+<script>
+const q=new URLSearchParams(location.search);window.__mode=q.get('mode');const R=new THREE.WebGLRenderer({canvas:c,antialias:true,preserveDrawingBuffer:true});R.setClearColor(0x667788);
+const sc=new THREE.Scene();sc.add(new THREE.HemisphereLight(0xffffff,0x555566,1.1));const dl=new THREE.DirectionalLight(0xffffff,.8);dl.position.set(2,4,5);sc.add(dl);
+const bodies=[['player-man-v1','player:man',1.75],['ped-punching-v1','ped:polo2',1],['ped-gangster-v1','ped:polo',1],['ped-overweight-v1','ped:shirt',1]];
+const outs=JSON.parse(q.get('o')||'[]');window.res=[];let n=0;const L=new THREE.GLTFLoader();
+function wait(){return new Promise(r=>{const t=setInterval(()=>{if(BPOUT._state()!=='loading'){clearInterval(t);r()}},100)})}
+(async()=>{await wait();if(window.__mode!==null)BPOUT.cfg.mode=parseInt(window.__mode);console.log('state',BPOUT._state());
+ const tot=bodies.length*outs.length;let col=0;
+ for(let oi=0;oi<outs.length;oi++)for(let bi=0;bi<bodies.length;bi++){const [f,key,sc0]=bodies[bi];
+  const g=await new Promise(r=>L.load('/models/'+f+'.glb',r));const root=new THREE.Group();const mod=g.scene;root.add(mod);sc.add(root);root.scale.setScalar(sc0);
+  if(key.startsWith('player'))mod.position.y=.5;root.position.x=(col-(tot-1)/2)*1.25;root.position.y=0;col++;
+  let body=null;mod.traverse(o=>{if(o.isSkinnedMesh&&!body)body=o});root.updateMatrixWorld(true);
+  if(q.get('pose')){mod.traverse(o=>{if(!o.isBone)return;const n=o.name;if(n==='LArm')o.rotation.z-=1.2;if(n==='RArm')o.rotation.z+=1.2;if(n==='RUp')o.rotation.x-=.7;if(n==='LFore')o.rotation.y+=.9;if(n==='UpperArm_L')o.rotation.z+=0;if(n==='UpperLeg_R')o.rotation.x-=.7;if(n==='UpperArm_R')o.rotation.x-=.9;if(n==='LowerArm_R')o.rotation.x-=1.0})}
+  const t0=performance.now();const gm=BPOUT._attach(body,key+'_'+oi,outs[oi],key.startsWith('ped'));const dt=performance.now()-t0;
+  const B=BPOUT._body()[key+'_'+oi];let bad=0,tot2=0;
+  if(gm){const p=gm.geometry.attributes.position.array,nn=gm.geometry.attributes.normal.array,o=[0,0,0,0,0,0];
+   for(let k=0;k<p.length/3;k+=2){tot2++;let bestd=1e9,bj=0;for(let j=0;j<B.n;j+=1){const dx=p[k*3]-B.pos[j*3],dy=p[k*3+1]-B.pos[j*3+1],dz=p[k*3+2]-B.pos[j*3+2],d=dx*dx+dy*dy+dz*dz;if(d<bestd){bestd=d;bj=j}}
+    const s=(p[k*3]-B.pos[bj*3])*B.nor[bj*3]+(p[k*3+1]-B.pos[bj*3+1])*B.nor[bj*3+1]+(p[k*3+2]-B.pos[bj*3+2])*B.nor[bj*3+2];if(s<0.0015*B.u)bad++}}
+  window.res.push({key,out:oi,ms:Math.round(dt),verts:gm?gm.geometry.attributes.position.count:0,hiddenFaces:gm?1:0,clip:tot2?(bad/tot2).toFixed(3):'n/a',u:B?B.u.toFixed(3):null});
+ }
+ const cam=new THREE.PerspectiveCamera(24,1800/800,.1,50);const side=q.get('v')==='side';cam.position.set(side?9:0,.95,side?0:9.8);cam.lookAt(0,.9,0);
+ const zoom=q.get('z');if(zoom){cam.fov=14;cam.position.y=1.15;cam.lookAt(0,1.1,0);cam.updateProjectionMatrix()}
+ const zx=q.get('zx');if(zx){const x=parseFloat(zx),zy=parseFloat(q.get('zy')||1.15),zf=parseFloat(q.get('zf')||5);cam.fov=zf;cam.position.set(x,zy,9.8);cam.lookAt(x,zy,0);cam.updateProjectionMatrix()}
+ sc.traverse(o=>{if(o.isSkinnedMesh)o.skeleton.update()});R.render(sc,cam);window.done=true;window.info=JSON.stringify(window.res)})();
+</script>

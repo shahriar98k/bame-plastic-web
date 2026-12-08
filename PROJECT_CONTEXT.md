@@ -14,3 +14,33 @@
 - Heavy models: keep counts low (oldhouse 2, stilt 8). Check Android before adding more.
 - C-Block = the Project area around the Central Mosque (Shahriar confirmed). Shahriar said push of the branch is allowed (not main; no merge, no deploy).
 - Chunks are shown only near the camera: K.R in kcity.js. A test that teleports the camera must call KCITY.cull() before drawing.
+# বামে প্লাস্টিক - PROJECT_CONTEXT
+Last updated 7 Dec 2026 (clothing session). Read CHANGELOG.md first for the newest changes. Verify against the code; do not trust this file blindly.
+
+## Stack
+Browser car game. Plain JS, Three.js r128 (three.min.js, GLTFLoader.js), Android WebView wrapper (repo shahriar98k/bame-plastic-android), Supabase leaderboard (config.js).
+Live site = `main` of shahriar98k/bame-plastic-web via GitHub Pages. Service worker `sw.js`: bump cache name `C`, list new files in `F`.
+Core: game1.js (player `bus`, state `S`, `step`, `render`, `setPlayer`). Extra scripts load after it and wrap functions.
+Per-frame hook: `window.BPBUSTCAM(dt)` (chain it, never replace).
+
+## Systems (file -> role)
+cars3..28.js, carsec.js (drivable cars; new car = next free carsN.js, never edit carsec.js) | bikes1..9.js, bikesec.js, bikest.js, streetbikes.js |
+tcars.js trucks.js cngglb.js (traffic) | rksec.js (rickshaws) | boatsec.js boats1.js (Kaptai) | ped2.js (pedestrians, shared rigs `PED.RIG`) |
+char.js (playable human, `window.BPCHAR`; 'man' and 'monk') | wanted.js damage.js kaptai.js mobile.js
+**outfit.js (new)**: clothes for men, see below.
+
+## Clothing system (outfit.js + models/outfits/ + tools/clothing/)
+- Who: player 'man', and ped2 rigs `polo`,`polo2`,`shirt` (list `ELIG`). NOT dressed: women, saree, panjabi, shalwar, monk, couple (their own clothes are right for them).
+- Data: models/outfits/outfits.json (manifest, reference skeleton, per-bone measures), outfits.bin (geometry), atlas.webp (2048) / atlas-lo.webp (1024, used when LOWMEM).
+- Garment = shell with the reference man's own mesh topology + stored cloth offset + skin weights. At runtime `fitShell` maps each shell vertex to the target body with per-bone frames (same recipe as tools/clothing/common.py), copies skin weights from the nearest body vertex, merges top+pants+2 shoes into one SkinnedMesh (one extra draw call), hides body faces under the clothes, paints the ped's old baked clothes skin-coloured (underlay).
+- Hooks (3 one-liners): ped2.js `attach()` -> `BPOUT.ready(T)` before cloneRig and `BPOUT.dress(w,T,c,m0)` after `w.body=`; char.js `loadChar()` -> `BPOUT.dressPlayer(g.scene,id)`; index.html loads outfit.js before ped2.js.
+- Outfits: random from the manifest (any garments added to the manifest are used automatically), tags decide combos (dress shoes only with 'smart' tops), history avoids repeats, pool per body (`poolMax`), player's outfit kept in localStorage `bpOutfit`.
+- Switches: `?outfit=0` or localStorage `bpNoOutfit=1` turns it off. `BPOUT.cfg.brands=false` hides garments with real brand logos (tee_tommy: Tommy Hilfiger; shoe_adidas_*: Adidas).
+- Debug: `BPOUT.stats`, `BPOUT.player`, `BPOUT.items()`, `BPOUT._state()`.
+
+## Known limits (clothing)
+- Garments are tight-fit shells: loose hems/flares/hoods are not kept (hoodies show no hood).
+- Hems, collars and sleeve ends are slightly ragged; trousers (esp. pants_green) have small gaps on the inner thigh; some skin pokes through at the player's chest.
+- Not tested: Android, phone frame rate, memory on low-end phones, bikes/cars/enter-exit with the clothes, traffic. Fit time per new outfit measured only on a software-GL desktop sandbox (about 200-400 ms).
+- Garments dropped or skipped: shirt_vest, red-check hanger shirt (poor result), 2_men_batik (duplicate), male_metahuman_outfit__1_ (duplicate), pb135_shoe_hi, mens_black_dress_shoes (broken mesh).
+- Sandbox facts: Playwright + Chromium software GL; page screenshots of the live game time out, use `R.domElement.toDataURL()` after stopping requestAnimationFrame.
