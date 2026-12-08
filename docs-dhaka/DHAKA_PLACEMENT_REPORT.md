@@ -40,3 +40,6 @@ Keep both loaders, with separate jobs, instead of picking one:
 1. `dhaka-bldg.js` (account 1) = the dense fabric: replaces the game's own plot boxes inside zones, merged per chunk, cheap. Best for many small and mid buildings.
 2. `bldglb.js` (account 2) = hero buildings along roads: heavier, per-building meshes with distance LOD, needs no game1.js edit. Best for towers and slabs.
 Rules so they never fight: different globals (`BPGLB` vs `BPGLB2`), disjoint zones (account 1 centre/west of metro, account 2 Dhanmondi/Mohammadpur/Mirpur, account 3 Gulshan/Banani), both respect `BPEXC`, `?nobldg=1` and `?glb=0` switch each off. Revisit after an Android frame-rate test.
+
+## Account 2, 8 Dec 2026 (later): 15 designs in the loader
+`bldglb.js` now has 15 designs (the 5 first ones + these 10). Caps per zone keep the heavy ones rare (cplx6 only 1, in Mirpur; nyc 1). Test run in the game: 137 buildings (Dhanmondi 36, Mohammadpur 46 incl. cplx and p44k mix, Mirpur 55) with 14 designs in use, no page errors, `hit()` true at all 137, none in the stadium site, nearest building 33 m from the metro line and 81 m from a station. NOT tested: frame rate on any device. The extra designs raise worst-case triangles; if a phone is slow, lower the zone caps in `ZONES` first.

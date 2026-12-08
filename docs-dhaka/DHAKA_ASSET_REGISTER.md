@@ -59,3 +59,20 @@ Credits (README when used): supplied by Shahriar Kamal; original authors kept as
 | a14eaafe92e647f19971cc356ad65a31.glb | large villa with garden, driveway, car (45 x 42 m lot) | NOT used. Very dark walls in my render, leftover car/ground bits, too big for road-side lots. Could be a Dhanmondi/Gulshan style villa later with a proper clean-up. |
 | men_-_blackshalwarkameez1.glb | shalwar kameez garment only (11.6k tris, T-pose, no body, no texture, no rig) | see docs / next step: needs fitting to the player/NPC rig |
 Optimiser now handles spec-gloss materials, ground removal (env DROPY, DROPIDX, GROUND0, SCALE) - see tools/optimise-building.mjs.
+
+## Account 2, 8 Dec 2026: 10 more designs (Shahriar uploaded; 9 more are left for the other account)
+Pipeline: optimise-building (SG=1 for spec-gloss) -> join-prims (merge by material, 355-1082 primitives down to 12-23, fewer draw calls) -> simplify-direct (gentle; small parts are never collapsed). Each checked in a headless Chromium render next to the original: shape, textures and window panes kept. Heights set from each model's original size.
+| Game file | Tris | KB | Footprint (m) | H (m) | Author / licence | Notes |
+|-----------|------|----|---------------|------|------------------|-------|
+| dhaka-toweroff-v1.glb | 9.3k | 644 | 47.6 x 47.6 | 27 | zigurat architecture studio, CC-BY-4.0 | low commercial block with terraces (loader scales .65-.8) |
+| dhaka-toweroff2-v1.glb | 11.8k | 751 | 38.6 x 26.4 | 38 | zigurat architecture studio, CC-BY-4.0 | grey 12-floor block |
+| dhaka-cplx0-v1.glb | 20.2k | 340 | 12.8 x 15.8 | 29 | saeedakbari, CC-BY-4.0 | slim black/white tower. Was 329k tris |
+| dhaka-cplx1-v1.glb | 18.4k | 1148 | 62.4 x 36.4 | 40 | saeedakbari, CC-BY-4.0 | wide beige 12-floor block (scaled .6-.75) |
+| dhaka-cplx2-v1.glb | 12.9k | 185 | 19.8 x 29.2 | 40 | saeedakbari, CC-BY-4.0 | brick and balcony tower |
+| dhaka-cplx3-v1.glb | 18.2k | 936 | 35.6 x 36.4 | 40 | saeedakbari, CC-BY-4.0 | grey/white block with terrace |
+| dhaka-cplx4-v1.glb | 6.6k | 124 | 30.6 x 35.8 | 31 | saeedakbari, CC-BY-4.0 | lightest; unchanged |
+| dhaka-cplx5-v1.glb | 15.0k | 226 | 42.4 x 44 | 47 | saeedakbari, **Sketchfab Standard** | not redistributable; Shahriar decided to use it |
+| dhaka-cplx6-v1.glb | 48.5k | 2230 | 41.6 x 36.6 | 51 | saeedakbari, CC-BY-4.0 | heaviest (cannot be reduced: tiny parts). Cap 1, Mirpur only |
+| dhaka-towerres-v1.glb | 25.6k | 2139 | 29.6 x 33.4 | 28 | saeedakbari, CC-BY-4.0 | black/white residential tower |
+Total new weight in the cache list: about 6 MB (all dhaka models together: about 15 MB). Not measured on a phone.
+Credits: supplied by Shahriar Kamal; original authors kept (see README).

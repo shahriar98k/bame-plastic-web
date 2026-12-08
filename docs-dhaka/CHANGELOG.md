@@ -14,3 +14,4 @@
 - 2026-12-07 account 2: rebased on account 1 (bp-v96), renamed my global to BPGLB2 (clash with dhaka-bldg.js), sw bp-v97.
 - 2026-12-08 account 2: dhaka-roads-a2.js (+109 street polylines), bldglb.js v2 (3 zones, 103 buildings, metro/station/landmark keep-out, spacing 7 m), sw bp-v101, README credits.
 - 2026-12-08 account 1: 4 new uploads handled. Bungalow (shilo_3d) added to dhaka-bldg.js as 'bg'. Shop and villa not used (reasons in asset register). Shalwar kameez garment stored in tools/clothing/raw with HANDOFF_shalwar_garment.md; not added to outfits (needs split + shared atlas rebuild).
+- 2026-12-08 account 2: +10 building designs (join-prims + gentle simplify tools), 15 designs in bldglb.js, sw bp-v103. Container crash lost local work once; rebuilt from sources, all work now pushed.\n

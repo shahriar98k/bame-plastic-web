@@ -112,3 +112,8 @@ Building models used in the Dhaka map were supplied by Shahriar Kamal. Original 
 - Building (buildify NYC), Sketchfab Standard licence, used at Shahriar Kamal's decision. `models/dhaka-nyc-v1.glb`.
 - marchuk.by "25-64" villa estate, CC BY 4.0 (Sketchfab). `models/dhaka-block2564-v1.glb`, kept for Gulshan/Banani, not yet placed.
 - Building model "Shilo_3d" (small house; Sketchfab download supplied by Shahriar Kamal; credit: Shahriar Kamal; original author and licence to be confirmed by him) — models/dhaka-bungalow-v1.glb (optimised copy, ground and fence removed).
+
+More Dhaka building models, supplied by Shahriar Kamal (original authors kept as the licences require):
+- Modern tower office apartment building and Residential tower office apartment building, zigurat architecture studio, CC BY 4.0 (Sketchfab). `models/dhaka-toweroff-v1.glb`, `models/dhaka-toweroff2-v1.glb`.
+- Residential complex modern apartment building (series 0, 1, 2, 3, 4, 6) and Tower residential modern apartment building, saeedakbari, CC BY 4.0 (Sketchfab). `models/dhaka-cplx0-v1.glb` to `dhaka-cplx4-v1.glb`, `dhaka-cplx6-v1.glb`, `dhaka-towerres-v1.glb`.
+- Residential complex modern apartment building (series 5), saeedakbari, Sketchfab Standard licence, used at Shahriar Kamal's decision. `models/dhaka-cplx5-v1.glb`.
