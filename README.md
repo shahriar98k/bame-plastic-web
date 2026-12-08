@@ -101,3 +101,13 @@ Scores are checked for range (0 – 100,000,000) and limited to one submit per 2
   - "Mosque" by assetfactory, used with the owner's permission (owner supplied the file and confirmed its licence) — https://sketchfab.com/3d-models/mosque-1f0b8f2eec0944fba13b1af00caafbe2
   - "Masjid Tok Takia, Ayutthaya, Thailand" by Maritime Asia Heritage Survey, CC BY-NC-ND 4.0, used with the owner's permission (optimised copy, shown unlit) — https://sketchfab.com/MaritimeAsiaHeritageSurvey (file: models/mosque-takia-v1.glb)
 - Building models "9-floor panel building", "T-22 panel skyscraper", "Soviet residential building" (Sketchfab downloads supplied by Shahriar Kamal; credit: Shahriar Kamal; original authors and licences to be confirmed by him) — files: models/dhaka-p9-v1.glb, models/dhaka-t22-v1.glb, models/dhaka-soviet-v1.glb (optimised copies: fewer triangles, 512 px textures, re-scaled).
+
+
+## Dhaka buildings (supplied by Shahriar Kamal)
+Building models used in the Dhaka map were supplied by Shahriar Kamal. Original authors, as the licences require:
+- Hi-rise apartment building, aitortilla01, CC BY 4.0 (Sketchfab). Optimised as `models/dhaka-hirise-v1.glb`.
+- Apartment building 3D model, rohit-manglik, CC BY 4.0 (Sketchfab). `models/dhaka-apt3d-v1.glb`.
+- City apartment building, fredbear1211, CC BY 4.0 (Sketchfab). `models/dhaka-cityapt-v1.glb`.
+- Russian residential building P-44K, AquaSixio, CC BY 4.0 (Sketchfab). Facade baked to a simple box: `models/dhaka-p44k-v1.glb`.
+- Building (buildify NYC), Sketchfab Standard licence, used at Shahriar Kamal's decision. `models/dhaka-nyc-v1.glb`.
+- marchuk.by "25-64" villa estate, CC BY 4.0 (Sketchfab). `models/dhaka-block2564-v1.glb`, kept for Gulshan/Banani, not yet placed.

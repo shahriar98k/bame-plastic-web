@@ -1,46 +1,56 @@
 /* bldglb.js - Dhaka transformation (account 2). Pilot: GLB apartment buildings along
-   Dhanmondi Rd 2 and Satmasjid Rd. Does NOT edit game1.js. It uses what the game exposes:
+   Dhanmondi, Mohammadpur and Mirpur. Does NOT edit game1.js. It uses what the game exposes:
    sc (scene), D.x (roads), CARVE.near (road clearance), BPEXC (stops procedural infill),
    BPMED / BPMEDX (collision, chained). Switch off with ?glb=0. Dhaka map only. */
 (function(){
 if(window.__BPGLB||typeof THREE==='undefined'||!THREE.GLTFLoader||typeof sc==='undefined'||typeof D==='undefined'||!window.CARVE)return;
 if(window.BPMAP==='k'||/[?&]glb=0/.test(location.search))return;
 window.__BPGLB=1;
-const ZONE=[-3780,-3200,-1160,-560];            // x0,x1,z0,z1 (metres, game coordinates)
-const MAXN=34,NEAR=220,FAR=570;                  // total buildings, switch to box at NEAR m, hide beyond FAR m
+const ZONES=[ // each zone: rect [x0,x1,z0,z1] in game metres, max buildings, per-model cap and pick weight
+ {n:'dhanmondi',r:[-3780,-3200,-1160,-560],max:30,cap:{hirise:7,p44k:12,apt3d:5,cityapt:2,nyc:1},wt:{hirise:15,p44k:27,apt3d:35,cityapt:15,nyc:8}},
+ {n:'mohammadpur',r:[-5600,-4700,-3100,-2300],max:40,cap:{hirise:4,p44k:14,apt3d:8,cityapt:6},wt:{hirise:12,p44k:36,apt3d:32,cityapt:20}},
+ {n:'mirpur',r:[-4800,-3700,-8900,-6300],max:50,cap:{hirise:8,p44k:22,apt3d:8,cityapt:6},wt:{hirise:18,p44k:40,apt3d:28,cityapt:14}}];
+const NEAR=220,FAR=570;                          // full model within NEAR m, plain box to FAR m, hidden beyond
 // along = which model axis is the long one; w,d = model size in metres before scaling
 const M={
- hirise:{u:'models/dhaka-hirise-v1.glb',w:20.8,d:20.8,h:60,along:'x',sc:[.8,1],far:0x56616c,max:7,wt:15},
- apt3d:{u:'models/dhaka-apt3d-v1.glb',w:26.8,d:25,h:30,along:'x',sc:[.85,1.1],far:0xcdcdc8,max:5,wt:35},
- cityapt:{u:'models/dhaka-cityapt-v1.glb',w:31.4,d:20.2,h:24,along:'x',sc:[.9,1.05],far:0x5e3a30,max:2,wt:15},
- nyc:{u:'models/dhaka-nyc-v1.glb',w:73.8,d:42,h:30,along:'x',sc:[.62,.7],far:0x8a3f2c,max:1,wt:8},
- p44k:{u:'models/dhaka-p44k-v1.glb',w:10.2,d:30.4,h:45,along:'z',sc:[.55,.75],far:0x8b8f93,max:12,wt:27}
+ hirise:{u:'models/dhaka-hirise-v1.glb',w:20.8,d:20.8,h:60,along:'x',sc:[.8,1],far:0x56616c},
+ apt3d:{u:'models/dhaka-apt3d-v1.glb',w:26.8,d:25,h:30,along:'x',sc:[.85,1.1],far:0xcdcdc8},
+ cityapt:{u:'models/dhaka-cityapt-v1.glb',w:31.4,d:20.2,h:24,along:'x',sc:[.9,1.05],far:0x5e3a30},
+ nyc:{u:'models/dhaka-nyc-v1.glb',w:73.8,d:42,h:30,along:'x',sc:[.62,.7],far:0x8a3f2c},
+ p44k:{u:'models/dhaka-p44k-v1.glb',w:10.2,d:30.4,h:45,along:'z',sc:[.55,.75],far:0x8b8f93}
 };
 let sd=20261207;const rnd=()=>{sd|=0;sd=sd+0x6D2B79F5|0;let t=Math.imul(sd^sd>>>15,1|sd);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const P=[];                                      // placed: {k,cx,cz,tx,tz,a,b,h,near,far}
-const inZ=(x,z)=>x>ZONE[0]&&x<ZONE[1]&&z>ZONE[2]&&z<ZONE[3];
+const inR=(r,x,z)=>x>r[0]&&x<r[1]&&z>r[2]&&z<r[3];
+const inZ=(x,z)=>{for(const q of ZONES)if(inR(q.r,x,z))return true;return false};
 const clear=(x,z,m)=>{const q=CARVE.near(x,z);return!q||q.d>=m};
+let EXC0=[];                                       // landmark/site rectangles that already existed (copied once)
+function segd(x,z,p){let m=1e9;for(let i=0;i+3<p.length;i+=2){const ax=p[i],az=p[i+1],dx=p[i+2]-ax,dz=p[i+3]-az,L2=dx*dx+dz*dz||1e-9;let t=((x-ax)*dx+(z-az)*dz)/L2;t=t<0?0:t>1?1:t;const d=Math.hypot(x-ax-dx*t,z-az-dz*t);if(d<m)m=d}return m}
+function keepOut(x,z){                              // true = too close to the metro, a station or a protected site
+ for(const p of(D.m||[]))if(p&&p.length>3&&segd(x,z,p)<26)return true;
+ for(const st of(D.s||[]))if(Math.hypot(x-st[0],z-st[1])<60)return true;
+ for(const r of EXC0)if(x>r[0]-25&&x<r[1]+25&&z>r[2]-25&&z<r[3]+25)return true;return false}
 function corners(c){const nx=-c.tz,nz=c.tx,r=[];for(const[u,v]of[[1,1],[1,-1],[-1,-1],[-1,1],[1,0],[-1,0],[0,1],[0,-1]])r.push([c.cx+c.tx*c.a*u+nx*c.b*v,c.cz+c.tz*c.a*u+nz*c.b*v]);return r}
 function sat(A,B,m){for(const T of[[A.tx,A.tz],[-A.tz,A.tx],[B.tx,B.tz],[-B.tz,B.tx]]){const dx=B.cx-A.cx,dz=B.cz-A.cz,d=Math.abs(dx*T[0]+dz*T[1]);
  const pa=A.a*Math.abs(A.tx*T[0]+A.tz*T[1])+A.b*Math.abs(-A.tz*T[0]+A.tx*T[1]),pb=B.a*Math.abs(B.tx*T[0]+B.tz*T[1])+B.b*Math.abs(-B.tz*T[0]+B.tx*T[1]);if(d>pa+pb+m)return false}return true}
 function inside(c,x,z,m){const dx=x-c.cx,dz=z-c.cz;return Math.abs(dx*c.tx+dz*c.tz)<c.a+m&&Math.abs(-dx*c.tz+dz*c.tx)<c.b+m}
-function pick(left){let tot=0;for(const k in M)if(left[k]>0)tot+=M[k].wt;if(!tot)return null;let r=rnd()*tot;for(const k in M)if(left[k]>0){r-=M[k].wt;if(r<=0)return k}return null}
 function place(models){
- const left={};for(const k in M)left[k]=models[k]?M[k].max:0;
+ for(const Z of ZONES){const left={},wt=Z.wt,cap=Z.cap;for(const k in cap)left[k]=models[k]?cap[k]:0;let cnt=0;
  const slots=[];
  for(const r of(D.x||[])){const w=r[0];if(w<7||w>16)continue;const p=r[1];
   for(let i=0;i+3<p.length;i+=2){const ax=p[i],az=p[i+1],bx=p[i+2],bz=p[i+3],L=Math.hypot(bx-ax,bz-az);if(L<6)continue;const tx=(bx-ax)/L,tz=(bz-az)/L;
-   for(let s=6+rnd()*8;s<L-4;s+=22+rnd()*14){const x=ax+tx*s,z=az+tz*s;if(!inZ(x,z))continue;for(const side of[1,-1])slots.push({x,z,tx,tz,w,side})}}}
+   for(let s=6+rnd()*8;s<L-4;s+=22+rnd()*14){const x=ax+tx*s,z=az+tz*s;if(!inR(Z.r,x,z))continue;for(const side of[1,-1])slots.push({x,z,tx,tz,w,side})}}}
  for(let i=slots.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[slots[i],slots[j]]=[slots[j],slots[i]]}
- for(const s of slots){if(P.length>=MAXN)break;
-  for(let tries=0;tries<3;tries++){const k=pick(left);if(!k)break;const m=M[k],sc0=m.sc[0]+rnd()*(m.sc[1]-m.sc[0]);
+ const pick=()=>{let tot=0;for(const k in left)if(left[k]>0)tot+=wt[k];if(!tot)return null;let r=rnd()*tot;for(const k in left)if(left[k]>0){r-=wt[k];if(r<=0)return k}return null};
+ for(const s of slots){if(cnt>=Z.max)break;
+  for(let tries=0;tries<3;tries++){const k=pick();if(!k)break;const m=M[k],sc0=m.sc[0]+rnd()*(m.sc[1]-m.sc[0]);
    const along=(m.along==='x'?m.w:m.d)*sc0,across=(m.along==='x'?m.d:m.w)*sc0,a=along/2,b=across/2;
    const off=s.w/2+2.65+3+rnd()*3+b,nx=-s.tz*s.side,nz=s.tx*s.side;
-   const c={k,cx:s.x+nx*off,cz:s.z+nz*off,tx:s.tx,tz:s.tz,a,b,h:m.h*sc0,s:sc0};
-   if(!inZ(c.cx,c.cz))continue;
-   let ok=clear(c.cx,c.cz,b+1);if(ok)for(const q of corners(c))if(!clear(q[0],q[1],1.2)){ok=false;break}
-   if(ok)for(const o of P)if(sat(c,o,2.5)){ok=false;break}
-   if(!ok)continue;P.push(c);left[k]--;break}}
+   const c={k,zn:Z.n,cx:s.x+nx*off,cz:s.z+nz*off,tx:s.tx,tz:s.tz,a,b,h:m.h*sc0,s:sc0};
+   if(!inR(Z.r,c.cx,c.cz))continue;
+   let ok=clear(c.cx,c.cz,b+1)&&!keepOut(c.cx,c.cz);if(ok)for(const q of corners(c))if(!clear(q[0],q[1],1.2)||keepOut(q[0],q[1])){ok=false;break}
+   if(ok)for(const o of P)if(sat(c,o,7)){ok=false;break}
+   if(!ok)continue;P.push(c);left[k]--;cnt++;break}}}
 }
 function build(models){
  const bx=new THREE.BoxGeometry(1,1,1);bx.translate(0,.5,0);const fm={};
@@ -64,8 +74,8 @@ function chainHit(){
 function lod(){if(typeof S==='undefined')return;for(const c of P){const d=Math.hypot(S.x-c.cx,S.z-c.cz);const n=d<NEAR,f=!n&&d<FAR;if(c.near.visible!==n)c.near.visible=n;if(c.far.visible!==f)c.far.visible=f;if(c.g.visible!==(d<FAR))c.g.visible=d<FAR}}
 // load the models, then place, then wire up
 const models={};let pending=Object.keys(M).length;
-const done=()=>{if(--pending)return;place(models);build(models);chainHit();setInterval(lod,300);lod();
+const done=()=>{if(--pending)return;EXC0=(window.BPEXC||[]).slice();place(models);build(models);chainHit();setInterval(lod,300);lod();
  setTimeout(chainHit,2500);
- window.BPGLB2={lod:lod,zone:ZONE,placed:P.map(c=>({k:c.k,x:+c.cx.toFixed(1),z:+c.cz.toFixed(1),s:+c.s.toFixed(2)})),models:Object.keys(models)}};
+ window.BPGLB2={lod:lod,zones:ZONES.map(z=>z.n+' '+z.r.join(',')),placed:P.map(c=>({zn:c.zn,k:c.k,x:+c.cx.toFixed(1),z:+c.cz.toFixed(1),s:+c.s.toFixed(2)})),models:Object.keys(models)}};
 for(const k in M)new THREE.GLTFLoader().load(M[k].u,g=>{models[k]=g.scene;done()},undefined,()=>done());
 })();

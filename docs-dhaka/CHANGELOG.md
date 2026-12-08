@@ -12,3 +12,4 @@
 - 2026-12-07 account 2: P-44K done as baked-facade box (10 tris, models/dhaka-p44k-v1.glb) + tools/facade-bake. Shahriar approved push of feature branches and the master plan draft.
 - 2026-12-07 account 2: bldglb.js loader + Dhanmondi pilot (29 GLB buildings), no game1.js edit, ?glb=0 to disable, sw bp-v95. Headless-tested only.
 - 2026-12-07 account 2: rebased on account 1 (bp-v96), renamed my global to BPGLB2 (clash with dhaka-bldg.js), sw bp-v97.
+- 2026-12-08 account 2: dhaka-roads-a2.js (+109 street polylines), bldglb.js v2 (3 zones, 103 buildings, metro/station/landmark keep-out, spacing 7 m), sw bp-v101, README credits.

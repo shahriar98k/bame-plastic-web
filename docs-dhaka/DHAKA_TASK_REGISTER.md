@@ -31,3 +31,7 @@ Files I will create/touch: NEW `bldglb.js` (loader + placement table), add scrip
 Pilot area: Dhanmondi / Mohammadpur side (coordinates in placement report).
 ## Note from account 2 (7 Dec 2026, after rebase)
 T4 turned out duplicated: account 1 pushed `dhaka-bldg.js` while I wrote `bldglb.js`. Both kept on their branches, zones disjoint, globals separate (BPGLB vs BPGLB2). Decision on one shared approach needed from Shahriar/accounts before full rollout. I will not touch dhaka-bldg.js or game1.js.
+
+| T10 | Inner streets Dhanmondi/Mohammadpur/Mirpur (dhaka-roads-a2.js, genstreets_a2.py) | 2 | dhaka-roads-a2.js, index.html tag, sw.js | done on branch, headless-tested |
+| T11 | Extend GLB buildings to Mohammadpur + Mirpur with metro/station/landmark keep-out | 2 | bldglb.js | done on branch, headless-tested |
+| T12 | Android + frame-rate test of both loaders and 45 km of new streets | anyone with a phone | | open, nobody can do it in the sandbox |
