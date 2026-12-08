@@ -16,3 +16,4 @@ Status: proposed / assigned / ongoing / done / blocked.
 | T6 | Road redesign using street.glb pieces | 1 (design), 2 review | | proposed |
 | T7 | Gulshan/Banani plan | 3 | | proposed |
 Rule: put hooks in a NEW file (not game1.js) where possible, same pattern as char.js / ped2.js. If game1.js must change, announce it here first.
+| S1 | Schools: inspect 4 models, plan, place 44 in Dhaka | 1 session (Shahriar approved) | schools.js, models/school-* | done (headless test), Android not tested |
