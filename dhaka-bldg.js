@@ -6,7 +6,8 @@
 if(/[?&]nobldg=1/.test(location.search)||!window.THREE||!THREE.GLTFLoader)return;
 /* ZONES: [x0,x1,z0,z1] in game metres. Models are placed only inside these. A = west/north of metro, B = Sher-e-Bangla Nagar to Farmgate, C = metro middle, D = Farmgate to Motijheel. Gulshan/Banani (account 3) and the 4 protected landmark rects are outside / refused. Add a rectangle to add an area. */
 var ZONES=[[-4100,-2780,-4500,-2760],[-3900,-1900,-2760,-250],[-1900,-150,-1900,900],[-1900,1000,-300,1400]];
-var SPEC=[{k:'p9',f:'models/dhaka-p9-v1.glb',w:6,max:4,rots:[1],rb:[.5,1.5]} /* windowed long side is local X: rot 1 turns it to face the road */,{k:'t22',f:'models/dhaka-t22-v1.glb',w:2,max:2},{k:'sv',f:'models/dhaka-soviet-v1.glb',w:1,max:1,gate:.35}];
+var SPEC=[{k:'p9',f:'models/dhaka-p9-v1.glb',w:6,max:4,rots:[1],rb:[.5,1.5]} /* windowed long side is local X: rot 1 turns it to face the road */,{k:'t22',f:'models/dhaka-t22-v1.glb',w:2,max:2},{k:'sv',f:'models/dhaka-soviet-v1.glb',w:1,max:1,gate:.35},
+  {k:'bg',f:'models/dhaka-bungalow-v1.glb',w:3,max:3,rots:[0],ra:[.5,1.5],rb:[.5,1.5],front:'z',bright:1.6} /* small house, windowed front is local +Z, turned to face the road */];
 var TINT=[[1,1,1],[1.05,.97,.9],[.92,.95,1.02],[1,.93,.85],[.96,1,.94]];
 var G=window.BPGLB={on:true,ready:false,zones:ZONES,models:[],far:new Set(),stats:{placed:0,chunks:0,tris:0},dbg:[]};
 function inZ(x,z){for(var i=0;i<ZONES.length;i++){var r=ZONES[i];if(x>r[0]&&x<r[1]&&z>r[2]&&z<r[3])return true}return false}
@@ -36,17 +37,18 @@ G.begin=function(cx,cz){
   G.far.delete(key);
   var acc={},used={},total=0,CAP=9,trisN=0,svOK=hash(cx,cz,9)<.35;
   return{
-    put:function(x,z,tx,tz,hw,hd,h,k){
+    put:function(x,z,tx,tz,hw,hd,h,k,fx,fz){
       if(total>=CAP||trisN>28000||!inZ(x,z)||inExc(x,z)||nearPillar(x,z,Math.hypot(hw,hd)+18))return false;
       var lw=2*hw,ld=2*hd,cand=[],sum=0;
       for(var mi=0;mi<G.models.length;mi++){var m=G.models[mi];if((used[m.k]||0)>=m.max||(m.gate&&!svOK))continue;
-        for(var ri=0;ri<(m.rots||[0,1]).length;ri++){var rot=(m.rots||[0,1])[ri],a=rot?ld:lw,b=rot?lw:ld,ra=a/m.fx,rb=b/m.fz,rbr=m.rb||[.62,1.5];
-          if(ra>=.62&&ra<=1.5&&rb>=rbr[0]&&rb<=rbr[1]){cand.push({m:m,rot:rot,ra:ra,rb:rb});sum+=m.w}}}
+        for(var ri=0;ri<(m.rots||[0,1]).length;ri++){var rot=(m.rots||[0,1])[ri],a=rot?ld:lw,b=rot?lw:ld,ra=a/m.fx,rb=b/m.fz,rbr=m.rb||[.62,1.5],rar=m.ra||[.62,1.5];
+          if(ra>=rar[0]&&ra<=rar[1]&&rb>=rbr[0]&&rb<=rbr[1]){cand.push({m:m,rot:rot,ra:ra,rb:rb});sum+=m.w}}}
       if(!cand.length)return false;
       var u=hash(x,z,1)*sum,c=cand[0];for(var i=0;i<cand.length;i++){u-=cand[i].m.w;if(u<=0){c=cand[i];break}}
       var m=c.m,sx=c.ra,sz=c.rb,sy=Math.min(1.3,Math.max(.72,(sx+sz)/2*(.9+.25*hash(x,z,2))));
       var ax=c.rot?[-tz,tx]:[tx,tz],az=c.rot?[tz,-tx]:[-tz,tx]; /* proper rotation, no mirror */
-      var tn=TINT[Math.floor(hash(x,z,3)*TINT.length)],kk=Math.min(1.08,Math.max(.88,k)),cr=tn[0]*kk,cg=tn[1]*kk,cb=tn[2]*kk;
+      if(m.front==='z'&&fx!==undefined){var sg=(fx*(-tz)+fz*tx)>=0?1:-1;ax=[tx*sg,tz*sg];az=[-tz*sg,tx*sg]} /* front toward the road */
+      var tn=TINT[Math.floor(hash(x,z,3)*TINT.length)],kk=Math.min(1.08,Math.max(.88,k)),br=m.bright||1,cr=tn[0]*kk*br,cg=tn[1]*kk*br,cb=tn[2]*kk*br;
       for(var pi=0;pi<m.parts.length;pi++){var part=m.parts[pi],key=m.k+pi,A=acc[key];if(!A)A=acc[key]={mat:part.mat,P:[],N:[],U:[],C:[]};
         var P=part.P,U=part.U,W=new Array(9);
         for(var t=0;t<P.length;t+=9){

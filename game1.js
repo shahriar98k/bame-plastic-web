@@ -1629,7 +1629,7 @@ if(w>=9&&w<16){for(const sd of[-1,1]){let s=rn()*5;while(s<L-6){const lw=8+rn()*
 const hw=lw/2,hd=ld/2,cr=[[-hw,-hd],[hw,-hd],[hw,hd],[-hw,hd]].map(q=>[c0x+tx*q[0]+nx*q[1],c0z+tz*q[0]+nz*q[1]]);let ok=true;for(const q of cr)if(nrd(q[0],q[1],-1)<.9||inEB(q[0],q[1])){ok=false;break}if(!ok||perimBad(cr,-.05))break s0;
 const lk=[];for(let u=-hw;u<=hw;u+=3)for(let v=-hd;v<=hd;v+=3)lk.push(Math.floor((c0x+tx*u+nx*v)/3)+','+Math.floor((c0z+tz*u+nz*v)/3));if(lk.some(k=>OCC.has(k)))break s0;for(const k of lk){OCC.add(k);keys.push(k)}
 const h=+(hr[0]+rn()*(hr[1]-hr[0])).toFixed(1),col=new THREE.Color(PAL[Math.floor(rn()*PAL.length)]),k=.9+rn()*.2,c=[col.r,col.g,col.b];
-if(!(GL&&GL.put(c0x,c0z,tx,tz,hw,hd,h,k)))addBld(A,c0x,c0z,tx,tz,hw,hd,h,c,k);
+if(!(GL&&GL.put(c0x,c0z,tx,tz,hw,hd,h,k,-sd*nx,-sd*nz)))addBld(A,c0x,c0z,tx,tz,hw,hd,h,c,k);
 const xs=cr.map(q=>q[0]),zs=cr.map(q=>q[1]);BBs.push({p:cr.flat(),x0:Math.min(...xs),x1:Math.max(...xs),z0:Math.min(...zs),z1:Math.max(...zs)});
 if(rn()<.55){const fx2=c0x-nx*sd*hd,fz2=c0z-nz*sd*hd,th=Math.atan2(-tz,tx);for(let q=0;q<4;q++){const u=(q-1.5)*lw*.22;M.geo(gBox,fx2+tx*u-nx*sd*.85,2.9,fz2+tz*u-nz*sd*.85,lw*.22,.07,1.6,q%2?[.97,.95,.9]:AW[Math.floor(rn()*6)],th)}M.geo(gBox,fx2-nx*sd*.06,1.35,fz2-nz*sd*.06,lw*.72,2.5,.1,rn()<.5?[.22,.24,.3]:[.35,.5,.62],th);
 {const swd=Math.max(3.6,Math.min(lw*.88,6.4)),row=Math.floor(rn()*window.NR),cxs=fx2-nx*sd*.14,czs=fz2-nz*sd*.14,ex=tx*swd/2,ez=tz*swd/2,y0=3.2,y1=y0+swd/4,uq=SUV(row);SGp.push(cxs-ex,y0,czs-ez,cxs+ex,y0,czs+ez,cxs+ex,y1,czs+ez,cxs-ex,y0,czs-ez,cxs+ex,y1,czs+ez,cxs-ex,y1,czs-ez);SGu.push(uq[0],uq[2],uq[1],uq[2],uq[1],uq[3],uq[0],uq[2],uq[1],uq[3],uq[0],uq[3])}}}

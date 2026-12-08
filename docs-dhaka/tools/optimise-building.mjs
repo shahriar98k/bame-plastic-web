@@ -1,6 +1,6 @@
 import {NodeIO} from '@gltf-transform/core';
 import {ALL_EXTENSIONS} from '@gltf-transform/extensions';
-import {compactPrimitive,getBounds,flatten,weld,simplify,prune,dedup,textureCompress,transformMesh,join} from '@gltf-transform/functions';
+import {metalRough,compactPrimitive,getBounds,flatten,weld,simplify,prune,dedup,textureCompress,transformMesh,join} from '@gltf-transform/functions';
 import {MeshoptSimplifier} from 'meshoptimizer';
 import sharp from 'sharp';
 import fs from 'fs';
@@ -9,24 +9,29 @@ const io=new NodeIO().registerExtensions(ALL_EXTENSIONS);
 const [,, src, out, hStr, ratioStr, texStr]=process.argv;
 const H=+hStr, ratio=+ratioStr, TS=+texStr;
 const d=await io.read('/mnt/user-data/uploads/'+src);
+await d.transform(metalRough());
 // keep only base colour (+emissive) per material
 for(const m of d.getRoot().listMaterials()){
   m.setNormalTexture(null);m.setOcclusionTexture(null);m.setMetallicRoughnessTexture(null);
   m.setMetallicFactor(0);m.setRoughnessFactor(.85);m.setEmissiveFactor([0,0,0]);m.setEmissiveTexture(null);
   for(const e of m.listExtensions()) m.setExtension(e.extensionName,null);
+  if(m.getAlpha&&m.getAlphaMode()==='BLEND'&&!m.getBaseColorTexture())m.setAlphaMode('OPAQUE');
 }
+{let idx=0;const drop=(process.env.DROPIDX||'').split(',').filter(Boolean).map(Number);
+ for(const n of d.getRoot().listNodes()){if(!n.getMesh())continue;const b0=getBounds(n);
+  if(drop.includes(idx)||(process.env.DROPY&&b0.max[1]<+process.env.DROPY))n.setMesh(null);idx++}}
 await d.transform(flatten(),prune());
 // bake: normalise to base y=0, centre XZ, target height H
 const sc=d.getRoot().getDefaultScene();
 let b=getBounds(sc);
-const s=H/(b.max[1]-b.min[1]), cx=(b.max[0]+b.min[0])/2, cz=(b.max[2]+b.min[2])/2;
+const G0=process.env.GROUND0;const s=G0?(+process.env.SCALE||1):H/(b.max[1]-b.min[1]), cx=(b.max[0]+b.min[0])/2, cz=(b.max[2]+b.min[2])/2;
 for(const n of d.getRoot().listNodes()){
   if(n.getMesh()){
     const t=n.getWorldMatrix(); 
   }
 }
 // apply as root transform on all scene children via a parent node
-const root=d.createNode('norm').setScale([s,s,s]).setTranslation([-cx*s,-b.min[1]*s,-cz*s]);
+const root=d.createNode('norm').setScale([s,s,s]).setTranslation([-cx*s,G0?0:-b.min[1]*s,-cz*s]);
 for(const c of sc.listChildren()){sc.removeChild(c);root.addChild(c)}
 sc.addChild(root);
 await d.transform(flatten());
