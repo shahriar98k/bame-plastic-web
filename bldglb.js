@@ -7,9 +7,9 @@ if(window.__BPGLB||typeof THREE==='undefined'||!THREE.GLTFLoader||typeof sc==='u
 if(window.BPMAP==='k'||/[?&]glb=0/.test(location.search))return;
 window.__BPGLB=1;
 const ZONES=[ // each zone: rect [x0,x1,z0,z1] in game metres, max buildings, per-model cap and pick weight (missing weight = 10)
- {n:'dhanmondi',r:[-3780,-3200,-1160,-560],max:36,cap:{hirise:5,p44k:6,apt3d:4,cityapt:2,nyc:1,toweroff:2,toweroff2:3,cplx0:3,cplx1:2,cplx2:3,cplx3:2,cplx4:3,cplx5:1,towerres:2},wt:{p44k:14,apt3d:20,hirise:10,nyc:4,cityapt:8}},
- {n:'mohammadpur',r:[-5600,-4700,-3100,-2300],max:46,cap:{hirise:3,p44k:9,apt3d:6,cityapt:4,toweroff2:3,cplx0:3,cplx1:1,cplx2:4,cplx3:3,cplx4:4,cplx5:1,towerres:2},wt:{p44k:24,apt3d:18,cityapt:12,hirise:6}},
- {n:'mirpur',r:[-4800,-3700,-8900,-6300],max:58,cap:{hirise:6,p44k:14,apt3d:6,cityapt:4,toweroff:2,toweroff2:4,cplx0:4,cplx1:2,cplx2:4,cplx3:3,cplx4:4,cplx5:2,cplx6:1,towerres:3},wt:{p44k:26,apt3d:16,hirise:12,cityapt:10}}];
+ {n:'dhanmondi',r:[-3780,-3200,-1160,-560],max:44,cap:{sanat:2,aptshop:2,constr:1,toffice:2,mtower:2,mapt:1,highrise:2,b124:2,hirise:5,p44k:6,apt3d:4,cityapt:2,nyc:1,toweroff:2,toweroff2:3,cplx0:3,cplx1:2,cplx2:3,cplx3:2,cplx4:3,cplx5:1,towerres:2},wt:{p44k:14,apt3d:20,hirise:10,nyc:4,cityapt:8,mapt:5}},
+ {n:'mohammadpur',r:[-5600,-4700,-3100,-2300],max:58,cap:{sanat:1,aptshop:4,abandon:2,constr:3,toffice:2,mtower:2,mapt:1,highrise:1,b124:3,hirise:3,p44k:9,apt3d:6,cityapt:4,toweroff2:3,cplx0:3,cplx1:1,cplx2:4,cplx3:3,cplx4:4,cplx5:1,towerres:2},wt:{p44k:24,apt3d:18,cityapt:12,hirise:6,abandon:5,mapt:5}},
+ {n:'mirpur',r:[-4800,-3700,-8900,-6300],max:76,cap:{sanat:2,aptshop:4,abandon:2,constr:3,toffice:3,mtower:3,mapt:1,highrise:3,b124:4,hirise:6,p44k:14,apt3d:6,cityapt:4,toweroff:2,toweroff2:4,cplx0:4,cplx1:2,cplx2:4,cplx3:3,cplx4:4,cplx5:2,cplx6:1,towerres:3},wt:{p44k:26,apt3d:16,hirise:12,cityapt:10,abandon:5,mapt:5}}];
 const NEAR=220,FAR=570;                          // full model within NEAR m, plain box to FAR m, hidden beyond
 // along = which model axis is the long one; w,d = model size in metres before scaling; h = height; sc = random scale range
 const M={
@@ -27,7 +27,16 @@ const M={
  cplx4:{u:'models/dhaka-cplx4-v1.glb',w:30.6,d:35.8,h:31,along:'z',sc:[.75,.95],far:0x7d7f80},
  cplx5:{u:'models/dhaka-cplx5-v1.glb',w:42.4,d:44,h:47,along:'z',sc:[.62,.75],far:0x8c8a86},
  cplx6:{u:'models/dhaka-cplx6-v1.glb',w:41.6,d:36.6,h:51,along:'x',sc:[.65,.78],far:0xb4b4b0},
- towerres:{u:'models/dhaka-towerres-v1.glb',w:29.6,d:33.4,h:28,along:'z',sc:[.85,1.05],far:0x2c2c30}
+ towerres:{u:'models/dhaka-towerres-v1.glb',w:29.6,d:33.4,h:28,along:'z',sc:[.85,1.05],far:0x2c2c30},
+ sanat:{u:'models/dhaka-sanat-v1.glb',w:23.6,d:36,h:14,along:'z',sc:[.9,1.1],far:0xb9a98a},
+ aptshop:{u:'models/dhaka-aptshop-v1.glb',w:51.2,d:22.8,h:14,along:'x',sc:[.9,1.1],far:0xb5654a},
+ abandon:{u:'models/dhaka-abandon-v1.glb',w:40,d:39,h:10,along:'x',sc:[.8,.95],far:0x9a9a98},
+ constr:{u:'models/dhaka-constr-v1.glb',w:30.8,d:21.2,h:18,along:'x',sc:[.85,1.05],far:0x6a6a68},
+ toffice:{u:'models/dhaka-toffice-v1.glb',w:38.4,d:32.6,h:36,along:'x',sc:[.85,1],far:0xb0b0ac},
+ mtower:{u:'models/dhaka-mtower-v1.glb',w:28.7,d:22.4,h:33,along:'x',sc:[.9,1.1],far:0xb8b8b4},
+ mapt:{u:'models/dhaka-mapt-v1.glb',w:13.9,d:16.5,h:19,along:'z',sc:[.95,1.15],far:0x6f6f70},
+ highrise:{u:'models/dhaka-highrise-v1.glb',w:22.4,d:23.6,h:70,along:'z',sc:[.8,1],far:0x5b2a20},
+ b124:{u:'models/dhaka-b124-v1.glb',w:30.5,d:27.3,h:62,along:'x',sc:[.8,1],far:0x9a4e3a}
 };
 let sd=20261207;const rnd=()=>{sd|=0;sd=sd+0x6D2B79F5|0;let t=Math.imul(sd^sd>>>15,1|sd);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const P=[];                                      // placed: {k,cx,cz,tx,tz,a,b,h,near,far}
