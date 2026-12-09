@@ -117,3 +117,11 @@ More Dhaka building models, supplied by Shahriar Kamal (original authors kept as
 - Modern tower office apartment building and Residential tower office apartment building, zigurat architecture studio, CC BY 4.0 (Sketchfab). `models/dhaka-toweroff-v1.glb`, `models/dhaka-toweroff2-v1.glb`.
 - Residential complex modern apartment building (series 0, 1, 2, 3, 4, 6) and Tower residential modern apartment building, saeedakbari, CC BY 4.0 (Sketchfab). `models/dhaka-cplx0-v1.glb` to `dhaka-cplx4-v1.glb`, `dhaka-cplx6-v1.glb`, `dhaka-towerres-v1.glb`.
 - Residential complex modern apartment building (series 5), saeedakbari, Sketchfab Standard licence, used at Shahriar Kamal's decision. `models/dhaka-cplx5-v1.glb`.
+
+Last batch of Dhaka building models, supplied by Shahriar Kamal. Original authors (all CC BY 4.0 on Sketchfab):
+- swjeta: Sanatorium building, Apartment building and shop. `models/dhaka-sanat-v1.glb`, `models/dhaka-aptshop-v1.glb`.
+- Randonavt: Abandoned construction, "124-87-117" building. `models/dhaka-abandon-v1.glb`, `models/dhaka-b124-v1.glb`.
+- 00amza: Construction site building. `models/dhaka-constr-v1.glb`.
+- saeedakbari: Modern tower office apartment house home, Tower office apartment house home building. `models/dhaka-mtower-v1.glb`, `models/dhaka-toffice-v1.glb`.
+- zigurat architecture studio: Modern apartment house building design. `models/dhaka-mapt-v1.glb`.
+- trystyrobot: Highrise apartment building. `models/dhaka-highrise-v1.glb`.

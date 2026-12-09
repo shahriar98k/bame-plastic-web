@@ -43,3 +43,6 @@ Rules so they never fight: different globals (`BPGLB` vs `BPGLB2`), disjoint zon
 
 ## Account 2, 8 Dec 2026 (later): 15 designs in the loader
 `bldglb.js` now has 15 designs (the 5 first ones + these 10). Caps per zone keep the heavy ones rare (cplx6 only 1, in Mirpur; nyc 1). Test run in the game: 137 buildings (Dhanmondi 36, Mohammadpur 43, Mirpur 58) with 14 of 15 designs in use (re-run after merging account 1 and rebuilding, same result), no page errors, `hit()` true at all 137, none in the stadium site, nearest building 33 m from the metro line and 81 m from a station. NOT tested: frame rate on any device. The extra designs raise worst-case triangles; if a phone is slow, lower the zone caps in `ZONES` first.
+
+## Account 2, 8 Dec 2026 (last batch): 24 designs in the loader
+`bldglb.js` now has 24 designs (15 + these 9). Zone limits raised (Dhanmondi 44, Mohammadpur 58, Mirpur 76). Heavy designs are capped (mapt 1 per zone, cplx6 1, nyc 1). See test results below for what was actually run.

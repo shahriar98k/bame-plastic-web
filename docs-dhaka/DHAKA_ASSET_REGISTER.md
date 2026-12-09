@@ -76,3 +76,18 @@ Pipeline: optimise-building (SG=1 for spec-gloss) -> join-prims (merge by materi
 | dhaka-towerres-v1.glb | 25.6k | 2139 | 29.6 x 33.4 | 28 | saeedakbari, CC-BY-4.0 | black/white residential tower |
 Total new weight in the cache list: about 6 MB (all dhaka models together: about 15 MB). Not measured on a phone.
 Credits: supplied by Shahriar Kamal; original authors kept (see README).
+
+## Account 2, 8 Dec 2026 (later): the last 9 designs from Shahriar
+Same pipeline (optimise, join-prims, gentle simplify). `mtower` and `mapt` came with a big ground slab that made the building look tiny; removed with account 1's `DROPY` option (mtower 0.5, mapt 0.3). Each checked in a headless Chromium contact-sheet render.
+| Game file | Tris | KB | Footprint (m) | H (m) | Notes |
+|-----------|------|----|---------------|------|-------|
+| dhaka-sanat-v1.glb | 14.3k | ~1000 | 23.6 x 36 | 14 | low 2-floor institutional block with pitched roof (hospital/school look) |
+| dhaka-aptshop-v1.glb | 14.3k | | 51.2 x 22.8 | 14 | brick 9-floor-look slab, shop podium (loader scales .9-1.1; model is a long strip) |
+| dhaka-abandon-v1.glb | 6.8k | | 40 x 39 | 10 | unfinished concrete shell: Dhaka has many; low weight |
+| dhaka-constr-v1.glb | 1.6k | | 30.8 x 21.2 | 18 | construction site with brick stacks. Very cheap |
+| dhaka-toffice-v1.glb | 21.9k | | 38.4 x 32.6 | 36 | grey/blue office-apartment block |
+| dhaka-mtower-v1.glb | 31.9k | | 28.7 x 22.4 | 33 | white/beige 10-floor block, slab removed |
+| dhaka-mapt-v1.glb | 61.2k | | 13.9 x 16.5 | 19 | small apartment house, very dense geometry (267k originally, cannot go lower). Cap 1 per zone |
+| dhaka-highrise-v1.glb | 32.2k | | 22.4 x 23.6 | 70 | dark-red tower |
+| dhaka-b124-v1.glb | 9.2k | | 30.5 x 27.3 | 62 | brick 20-floor tower |
+Authors (file metadata, all CC-BY-4.0): swjeta (sanat, aptshop), Randonavt (abandon, b124), 00amza (constr), saeedakbari (mtower, toffice), zigurat architecture studio (mapt), trystyrobot (highrise). Credit: supplied by Shahriar Kamal; original authors in README. Total new cache weight about 8.5 MB (all Dhaka models together about 24 MB: heavy for mobile data, not measured).
