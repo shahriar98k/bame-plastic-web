@@ -32,3 +32,13 @@ Prep done: parts split, origin set at the base centre, textures re-saved as JPEG
 Note: the village houses b0-b5 are thin shells. From some side angles you can see inside. Old Indian house is 35k tris (limited to 2). Stilt house 10k tris (limited to 8).
 
 How the two homes were shrunk: surface points were sampled, filled into a solid voxel shape, smoothed, cut to about 6k triangles, and each vertex took the colour of the outermost original surface. Texture baking gave a garbled collage, so vertex colours are used.
+
+## Batch 4 (3 files, author Shahriar Kamal)
+
+| Supplied file | Size | What it is | Game file | Status |
+|---|---|---|---|---|
+| Al_rayhan.glb | 1.3 MB | Tall hotel with arched windows and balconies, 22.5 x 27.4 x 31.9 m, 195 parts, 108k tris, flat material colours | models/kc-rayhan-v1.glb (21k tris, vertex colours, 0.5 MB) | USED: replaces the hand-built Hotel Al Rayhan on the Dhaba road. Scaled 0.66 (17.9 m tall) and depth squashed to 0.30 so it fits the old plot and collision. Shows about 6-7 floors, not 4 |
+| KB.glb | 36.6 MB | 3-floor Kamal Boarding with shopfronts, balconies, stairs, interiors, 22.6k tris | models/kc-kamal-v1.glb (2 MB, textures 512px JPEG) | USED: replaces the hand-built Kamal Boarding. Scaled 1.02 wide, height x1.33 (9.3 m) |
+| modern_residential_city_block__4_buildings.glb | 18 MB | Block of 4 modern apartment buildings with trees and cars, 66 x 21 x 47 m, 219k tris, 180 parts | models/kc-block-v1.glb (30k tris, vertex colours) | USED: 1 free landmark in the Project area (C-Block). A smooth-shell try looked melted, so it is rebuilt from the original parts |
+
+Both hotels keep their Bengali signboards (made in kcity.js with the game's own sign maker) and their old collision size. The old boxes are hidden, not deleted.

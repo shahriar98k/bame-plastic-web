@@ -213,7 +213,7 @@ const palms=[];
  {const d=-48,cx=q.x+tx_*d+lx*(W2+14),cz=q.z+tz_*d+lz*(W2+14),g=new THREE.Group();g.position.set(cx,0,cz);g.rotation.y=thb;sc.add(g);
   const fr=tx(512,384,(c,W,H)=>{c.fillStyle='#efe3c4';c.fillRect(0,0,W,H);for(let r=0;r<3;r++)for(let i=0;i<5;i++){c.fillStyle='#2f6a8a';c.fillRect(22+i*96,24+r*118,56,70);c.fillStyle='#e07b1f';c.fillRect(14+i*96,96+r*118,72,10)}c.fillStyle='#e07b1f';c.fillRect(0,H-20,W,20)});
   const side=MC(0xefe3c4),roof=MC(0xb0b0a8);BXm(g,15,10.8,11,0,5.4,0,[side,side,roof,roof,new THREE.MeshLambertMaterial({map:fr}),side]);BXm(g,15.6,.5,11.6,0,10.9,0,MC(0xc9c3b0));
-  const sg=new THREE.Mesh(new THREE.PlaneGeometry(9.6,1.7),kSign(1024,180,'#1b5e20',[['কামাল বোর্ডিং',110]]));sg.position.set(0,3.3,5.55);g.add(sg);obb(cx,cz,thb,7.6,5.8)}
+  const sg=new THREE.Mesh(new THREE.PlaneGeometry(9.6,1.7),kSign(1024,180,'#1b5e20',[['কামাল বোর্ডিং',110]]));sg.position.set(0,3.3,5.55);g.add(sg);const _kk=window.KCITY&&KCITY.hotel&&KCITY.hotel('kamal',g);obb(cx,cz,thb,_kk?_kk.hw:7.6,_kk?_kk.hd:5.8)}
  /* shop row on the other side of the road */
  const sh=KSHOP.slice(0,10),cl=[0xf3e5ab,0xd7e8d0,0xf2c9c0,0xcfe3f2,0xfbe0a8];sh.forEach((nm,i)=>{const d=-62+i*8.6,cx=q.x+tx_*d+rx*(W2+6.8),cz=q.z+tz_*d+rz*(W2+6.8),g=new THREE.Group();g.position.set(cx,0,cz);g.rotation.y=thb;sc.add(g);BXm(g,8,4.6,7.2,0,2.3,0,MC(cl[i%cl.length]));BXm(g,8.4,.3,8.6,0,4.7,-.7,MC(0x8a7f6a),0);BXm(g,8.1,.2,1.6,0,3.6,-4.2,MC(pick([0xc62828,0x1565c0,0x2e7d32,0xef6c00])),0);const sg=new THREE.Mesh(new THREE.PlaneGeometry(7.4,1.3),kSign(512,96,pick(['#b3202a','#1558a8','#0b6e4f','#7a2e8e','#c46a00','#006d77']),[[nm,50]]));sg.rotation.y=Math.PI;sg.position.set(0,3.95,-3.65);g.add(sg);obb(cx,cz,thb,4.1,3.7)});
 /* ===== Dhaba road: Nizam Telecom (4 shops) and more shops up to the Dhaba on the left of Kamal Boarding, Hotel Al Rayhan (3 shops, 3 floors) on its right, Jetighat Baitus Salam mosque ===== */
@@ -243,7 +243,7 @@ const NF=[],NFin=(x,z)=>NF.some(f=>{const dx=x-f[0],dz=z-f[1],c=Math.cos(f[4]),s
   const side=MC(0xe9dcbc),roof=MC(0xb0b0a8);BXm(g,HW,HH,HD,0,HH/2,0,[side,side,roof,roof,new THREE.MeshLambertMaterial({map:hf}),side]);BXm(g,HW+.6,.5,HD+.6,0,HH+.1,0,MC(0xc9c3b0));
   for(let u=0;u<3;u++)BXm(g,PITCH-.6,.2,1.6,(u-1)*PITCH,3.5,HD/2+.8,MC(awC[u]),0);for(let f=1;f<4;f++)BXm(g,HW,.14,1.1,0,f*3.6-.1,HD/2+.5,MC(0xd9cfae),0);
   const ph=Math.round(2048*2.6/(HW-1));BXm(g,HW-.6,2.9,.3,0,HH+1.7,HD/2-.25,MC(0x2b2b2b),0);const bd=new THREE.Mesh(new THREE.PlaneGeometry(HW-1,2.6),kSign(2048,ph,'#1b5e20',[['হোটেল আল রাইহান',Math.round(ph*.56)],['আবাসিক ও রেস্টুরেন্ট',Math.round(ph*.26)]]));bd.position.set(0,HH+1.7,HD/2-.07);g.add(bd);
-  add(P,HW/2+.2,HD/2+.2)}
+  const _kh=window.KCITY&&KCITY.hotel&&KCITY.hotel('rayhan',g);add(P,_kh?_kh.hw:HW/2+.2,_kh?_kh.hd:HD/2+.2)}
  /* mosque in front of the Dhaba, on the right-hand side of the road, facing the road */
  {const mx=-18,mz=48,g=new THREE.Group();g.position.set(mx,0,mz);g.rotation.y=Math.PI;sc.add(g);const cream=MC(0xf3efe2),green=MC(0x1f7a4d),gold=MC(0xd4b45a);
   const mf=tx(512,256,(c,W,H)=>{c.fillStyle='#f3efe2';c.fillRect(0,0,W,H);for(let i=0;i<5;i++){const x=40+i*92;c.fillStyle='#35694f';c.beginPath();c.moveTo(x,206);c.lineTo(x,96);c.arc(x+22,96,22,Math.PI,0);c.lineTo(x+44,206);c.fill();c.fillStyle='rgba(255,255,255,.4)';for(let k=0;k<4;k++)c.fillRect(x+4+k*9,76,3,126)}c.fillStyle='#35694f';c.fillRect(0,H-26,W,26);c.fillStyle='#d4b45a';c.fillRect(0,H-30,W,4)});

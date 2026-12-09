@@ -20,7 +20,7 @@ Before you edit a file, add a line here. Status: proposed, assigned, ongoing, do
 | Village panels / plazas / ground: could be used for a colony layout | - | - | proposed |
 | Expand to Bangla Colony, Fulbagan, Project area (C-Block?) with colour variants, instancing | 1 | kcity_cfg.js, kcity.js | done, local only |
 | Hotel Al Rayhan to 4 floors (Kamal Boarding stays 3) | 1 | game1.js (5 small edits) | done |
-| Redesign both hotels with real models | 1 | - | blocked: need a 3-storey and a 4-storey model |
+| Redesign both hotels with real models | 1 | kcity.js, kcity_cfg.js, game1.js (2 hooks) | done with Shahriar's Al_rayhan.glb and KB.glb
 | C-Block: where is it? | Shahriar | - | blocked: not in map data |
 | Place flats (abandoned_construction) and frame (construction_site) | 1 | kcity_cfg.js FREE | blocked: need places |
 | Lighter project home and rich home | Shahriar / 1 | - | blocked |
@@ -34,3 +34,5 @@ Before you edit a file, add a line here. Status: proposed, assigned, ongoing, do
 | Hotels: Shahriar said build from the given files. No suitable model; kept hand-built, now correct floors | 1 | game1.js | open question: see report |
 | Android test | - | - | skipped (Shahriar: not needed now) |
 | Hand-built boxes still left (Log Gate boards etc.) | - | game1.js | proposed |
+| Modern residential block in the Project area (C-Block) | 1 | kcity_cfg.js FREE | done |
+| Roads: improve | - | - | not done: no road model supplied; options listed in report |

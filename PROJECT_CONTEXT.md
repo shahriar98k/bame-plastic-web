@@ -44,3 +44,4 @@ char.js (playable human, `window.BPCHAR`; 'man' and 'monk') | wanted.js damage.j
 - Not tested: Android, phone frame rate, memory on low-end phones, bikes/cars/enter-exit with the clothes, traffic. Fit time per new outfit measured only on a software-GL desktop sandbox (about 200-400 ms).
 - Garments dropped or skipped: shirt_vest, red-check hanger shirt (poor result), 2_men_batik (duplicate), male_metahuman_outfit__1_ (duplicate), pb135_shoe_hi, mens_black_dress_shoes (broken mesh).
 - Sandbox facts: Playwright + Chromium software GL; page screenshots of the live game time out, use `R.domElement.toDataURL()` after stopping requestAnimationFrame.
+- Hotels: KCITY.hotel() in kcity_cfg.js is called from game1.js for 'kamal' and 'rayhan'. kcity.js hides the old box group children and adds the GLB plus a sign. Scale and collision per hotel are in HOTEL (kcity_cfg.js).

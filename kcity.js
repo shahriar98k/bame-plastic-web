@@ -6,10 +6,10 @@
 if(!window.KMODE||!window.KCITY||window.__KCITY||typeof THREE==='undefined'||!THREE.GLTFLoader||typeof sc==='undefined')return;
 window.__KCITY=1;
 const K=window.KCITY,D=K.DIM;
-const FILE={house:'kc-house-v1',oldhouse:'kc-oldhouse-v1',stilt:'kc-stilt-v1',projhome:'kc-projhome-v1',richhome:'kc-richhome-v1',office:'kc-office-v1',school:'kc-school-v1',gas:'kc-gas-v1',garage:'kc-garage-v1',villa:'kc-villa-v1',flats:'kc-flats-v1',frame:'kc-frame-v1'};
+const FILE={house:'kc-house-v1',oldhouse:'kc-oldhouse-v1',stilt:'kc-stilt-v1',projhome:'kc-projhome-v1',richhome:'kc-richhome-v1',office:'kc-office-v1',school:'kc-school-v1',gas:'kc-gas-v1',garage:'kc-garage-v1',villa:'kc-villa-v1',block:'kc-block-v1',flats:'kc-flats-v1',frame:'kc-frame-v1'};
 for(let i=0;i<6;i++)FILE['v'+i]='kc-village-v1';
 const FY={};                                            /* সামনের দিক ঠিক করার ঘূর্ণন (ডিগ্রি) */
-const NOTINT={office:1,school:1,gas:1,garage:1,villa:1,flats:1,frame:1};
+const NOTINT={block:1,office:1,school:1,gas:1,garage:1,villa:1,flats:1,frame:1};
 const PAL=[0xffffff,0xf4e6d0,0xe3ecf4,0xeaf2dc,0xf8e4e4,0xe9e2f2,0xfff1c9,0xd9eadf,0xf2d9c4,0xdce6ef,0xf7efe0,0xe4d9c8];
 const cache={},ld=new THREE.GLTFLoader();
 function load(f,cb){const c=cache[f];if(c&&c.done)return cb(c.g);if(c){c.q.push(cb);return}cache[f]={q:[cb],done:0};
@@ -34,6 +34,16 @@ for(const f of K.FREE){let best=null;
  const cc=[[-hw,-hd],[hw,-hd],[hw,hd],[-hw,hd]].map(q=>[best[0]+tx*q[0]+nx*q[1],best[1]+tz*q[0]+nz*q[1]]);
  const nb={p:cc.flat(),x0:Math.min(...cc.map(m=>m[0])),x1:Math.max(...cc.map(m=>m[0])),z0:Math.min(...cc.map(m=>m[1])),z1:Math.max(...cc.map(m=>m[1]))};XBB.push(nb);BB.push(nb);
  const c={kind:f.k,zone:'খোলা',x:best[0],z:best[1],i:K.Q.length+K.free.length,free:1,clear:f.clear};K.free.push(c);queue(c,yaw,s,1)}
+/* হোটেল দুটি: পুরোনো বাক্স লুকিয়ে নতুন মডেল (সামনে +z), বাংলা সাইনবোর্ডসহ */
+K.hotels=[];
+for(const q of K.HQ){const H=K.HOTEL[q.name];q.g.children.slice().forEach(ch=>{ch.visible=false});
+ load(H.file,src=>{const o=src.clone(true);o.traverse(m=>{if(m.isMesh){m.castShadow=true;const s=m.material;m.material=new THREE.MeshLambertMaterial({map:s.map||null,vertexColors:!!s.vertexColors,color:new THREE.Color(H.bright||1,H.bright||1,H.bright||1),emissive:new THREE.Color(H.emis||0),side:THREE.DoubleSide});if(m.material.map)m.material.map.encoding=THREE.LinearEncoding}});
+  o.scale.set(H.sx,H.sy,H.sz);q.g.add(o);const top=H.h*H.sy,fz=H.d*H.sz/2;
+  if(typeof kSign==='function'){const rows=[[H.sign,110]];
+   if(q.name==='kamal'){const sg=new THREE.Mesh(new THREE.PlaneGeometry(H.signW,H.signH),kSign(1024,180,H.color,[[H.sign,110]]));sg.position.set(0,H.signY,fz+.5);q.g.add(sg)}
+   else{const bk=new THREE.Mesh(new THREE.BoxGeometry(H.signW+.6,H.signH+.3,.3),new THREE.MeshLambertMaterial({color:0x2b2b2b}));bk.position.set(0,top+1.7,fz-.4);q.g.add(bk);
+    const ph=Math.round(2048*H.signH/H.signW);const bd=new THREE.Mesh(new THREE.PlaneGeometry(H.signW,H.signH),kSign(2048,ph,H.color,[[H.sign,Math.round(ph*.56)],[H.sign2,Math.round(ph*.26)]]));bd.position.set(0,top+1.7,fz-.2);q.g.add(bd)}}
+  K.hotels.push(q)})}
 /* মডেল লোড হলে ধরন ধরে একসাথে বসানো */
 K.draw=0;K.tris=0;K.chunks=[];K.R=380;
 function pickRoot(src,kind){if(/^v\d$/.test(kind)){const n=src.getObjectByName('b'+kind[1]);return n||src}return src}

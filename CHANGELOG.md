@@ -18,6 +18,9 @@
 - game1.js: second hook so map-data buildings inside zones are replaced (collision kept).
 - kcity.js: instances grouped in 150 m chunks, culled by distance. Project home and rich home rebuilt as 6k-tri vertex-coloured shells and used in small numbers.
 - sw.js bp-v96.
+- Hotels: Kamal Boarding (KB.glb) and Hotel Al Rayhan (Al_rayhan.glb) replace the hand-built boxes (boxes hidden, collision kept, signs re-made). game1.js: 2 hook lines.
+- Modern residential block placed in the Project area (C-Block) as a free landmark.
+- sw.js bp-v101.
 - Rollback: delete the two script tags in index.html. Or set ZONES to [] in kcity_cfg.js. Old boxes come back.
 # CHANGELOG (newest first)
 

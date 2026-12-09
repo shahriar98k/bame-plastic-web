@@ -16,6 +16,11 @@ Every building: own tint (12 colours), small size and height change.
 
 Drawn in 316 chunk-batches; only chunks within about 500 m are drawn (K.R=380 plus chunk radius). Measured at 500 m: +21% triangles and +8-10% draw calls on top of the base game (871k tris, 1,086 calls).
 
+## Hotels and block (batch 4)
+- Hotel Al Rayhan: Dhaba road, near (-169, 6), front +z, model scale 0.66 (depth 0.30).
+- Kamal Boarding: near (-148, -2), front +z, model scale 1.02 wide / 1.33 tall.
+- Residential block (C-Block): free site near (832, 1376), yaw 151 deg, scale 1.0 (54 x 20 x 33 m).
+
 ## Not replaced
 Hand-built buildings and landmarks (Dhaba, Kamal Boarding, Hotel Al Rayhan, Central Mosque, shops on the Dhaba road, boxes near the Log Gate boards) are untouched. Hotel Al Rayhan is now 4 floors.
 

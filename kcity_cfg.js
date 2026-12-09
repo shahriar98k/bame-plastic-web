@@ -30,12 +30,14 @@ const DIM={house:[5,5,5.16,.85,1.35],oldhouse:[7.31,4.26,7.32,.8,1.25],stilt:[7.
  projhome:[16.41,5.71,11.7,.62,.9],richhome:[10.26,7.6,10.28,.7,1],
  v0:[9,5.2,8.2,.75,1],v1:[7.8,5.2,8.8,.75,1],v2:[11.7,8.3,13.9,.7,.95],v3:[14,5.8,7.7,.7,1],v4:[7.7,5.8,14,.7,1],v5:[14,5.8,7.7,.7,1],
  office:[1.24,2,2,1,9.5],school:[13.3,5.54,8.11,.7,1.4],gas:[11.19,3.74,5.3,.7,1.3],garage:[12.38,4.82,6.24,.7,1.3],
- villa:[51.2,10.2,42.2,.5,1],flats:[37.58,9.4,36.69,1,1],frame:[30.51,17.83,21,1,1]};
+ villa:[51.2,10.2,42.2,.5,1],block:[54,20.2,32.9,1,1],flats:[37.58,9.4,36.69,1,1],frame:[30.51,17.83,21,1,1]};
 /* খোলা জমিতে বড় ভবন: কাঠামো (অসমাপ্ত ভবন) ও ফ্ল্যাট ব্লক — নতুন বাজারে মিশ্রণ, ব্রিকফিল্ডেও একটি */
 const FREE=[{k:'villa',cx:2205,cz:1680,r0:55,r1:170,clear:44,roadMin:48,scale:.75},
  {k:'frame',cx:-863,cz:-358,r0:50,r1:300,clear:22,roadMin:24,scale:1},
  {k:'flats',cx:-863,cz:-358,r0:80,r1:330,clear:26,roadMin:28,scale:1},
- {k:'frame',cx:2205,cz:1680,r0:120,r1:300,clear:22,roadMin:24,scale:1}];
+ {k:'frame',cx:2205,cz:1680,r0:120,r1:300,clear:22,roadMin:24,scale:1},
+ /* সি-ব্লক (প্রজেক্ট এলাকা): আধুনিক আবাসিক ব্লক — ৪টি ভবন */
+ {k:'block',cx:927,cz:1296,r0:100,r1:300,clear:34,roadMin:36,scale:1}];
 const Q=[],used={},mp={},cnt={},gcnt={};
 function inZone(x,z){for(const q of ZONES)if(Math.hypot(x-q.x,z-q.z)<q.r)return q;return null}
 function claim(x,z,tx,tz,hw,hd,h,isBig){
@@ -63,5 +65,10 @@ function claimOsm(p,h){if(!window.KMODE)return false;let cx=0,cz=0;const n=p.len
  const hw=(u1-u0)/2,hd=(v1-v0)/2;if(hw<2.5||hd<2.5)return false;
  const mx=cx+tx*(u0+u1)/2-tz*(v0+v1)/2,mz=cz+tz*(u0+u1)/2+tx*(v0+v1)/2;
  const c=claim(mx,mz,tx,tz,hw,hd,h,true);if(c){c.osm=1;oi++}return c}
-window.KCITY={claimOsm,Q,claim,rect,zones:ZONES,protect:PROTECT,special:SPECIAL,used,DIM,FREE,MIXES};
+/* হোটেল: কামাল বোর্ডিং (৩ তলা) ও হোটেল আল রাইহান — game1.js-এর হাতে-বানানো বাক্স লুকিয়ে Shahriar-এর GLB মডেল বসে। সংঘর্ষ-বাক্স (hw,hd) এখানে ঠিক হয়। */
+const HQ=[];
+const HOTEL={kamal:{file:'kc-kamal-v1',sx:1.02,sy:1.33,sz:1,w:14.66,h:7,d:8.87,hw:7.6,hd:5.8,sign:'কামাল বোর্ডিং',signW:9.6,signH:1.7,signY:3.5,color:'#1b5e20',bright:1.6,emis:0x1a1410},
+ rayhan:{file:'kc-rayhan-v1',sx:.66,sy:.66,sz:.30,w:22.52,h:27.39,d:31.85,hw:7.6,hd:4.9,sign:'হোটেল আল রাইহান',sign2:'আবাসিক ও রেস্টুরেন্ট',signW:11,signH:2.6,color:'#1b5e20',bright:1.5,emis:0x2a2a2e}};
+function hotel(name,g){HQ.push({name,g});const h=HOTEL[name];return{hw:h.hw,hd:h.hd}}
+window.KCITY={HQ,HOTEL,hotel,claimOsm,Q,claim,rect,zones:ZONES,protect:PROTECT,special:SPECIAL,used,DIM,FREE,MIXES};
 })();
