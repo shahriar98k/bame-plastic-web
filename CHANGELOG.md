@@ -4,6 +4,16 @@
 **Added**: `schools.js` (+ script tag, sw.js bp-v100), `models/school-*` (4 designs, each with a low-detail file). 3 Kaptai schools (PDB High School, Kaptai High School, Shishu Niketon) + 44 Dhaka schools. Docs: SCHOOL_PLACEMENT_REPORT.md, docs-kaptai/*, docs-dhaka/*.
 **Not changed**: `game1.js`, roads, metro, mosques, protected landmarks.
 **Tested**: headless Chromium (software GL) only. Android and phone speed not tested.
+## 8 Dec 2026 - Outfits v2 (outfit.js, player fitted to his own mesh)
+**Changed**
+- Player: tops and trousers are built on HIS mesh (`tools/clothing/player.py`): each garment vertex = one of his 14,138 body vertices + cloth offset, his own skin weights, garment-owned smooth normals, loose Taubin-smoothed cloth. Files: `models/outfits/player.json` + `models/outfits/player/<id>.bin/.webp` (16 garments, ~2 MB, only the chosen top+trousers are fetched, prefetched at boot). Shoes still come from the shared atlas. Falls back to the old retarget path if a file fails.
+- Peds: contour-clipped shell edges, trousers covered by region (waist line to hem), capped push-out (~1 cm) so fuller bodies do not poke through, tops hang slightly outside trousers.
+- Tools: label-smoothing in the unwrapper, chunked ray queries (memory), `player.py`, `game_test2.py`, `?pose=1` in outfit_test.html.
+**Tests actually done** (desktop headless Chromium, software GL): 4 bodies x several outfits rendered and posed (arm bent, leg raised): clothes follow. Live game with the render loop frozen: player rig shows Body + OUTFIT top (player/<id>.webp) + OUTFIT trousers + OUTFIT shoes (atlas); no page errors.
+**Not tested**: Android/phone speed and memory, vehicles/enter-exit with clothes, traffic. The sandbox game runs ~1 fps, data files arrived 20-130 s after load there (real timing unknown).
+**Known issues**: hems/collars still slightly ragged, a few small chest patches on the player at the neckline, tight-fit shells (no hoods), blurry patterned textures up close, only 3 trousers. Player is about 21k triangles in clothes (body faces under clothes are hidden).
+**Next**: real-phone test, polish hems, more trousers/jackets, hood piece.
+
 ## 7 Dec 2026 - Clothes for the men (outfit.js)  [one session, pushed to main]
 **Added**
 - `outfit.js`: runtime fitter + random outfit picker (tops, trousers, shoes) for the player and the western-clothes peds (`polo`, `polo2`, `shirt`).
