@@ -13,9 +13,9 @@ BR=json.loads(rj[rj.index('=')+1:rj.rindex(');') if ');' in rj else rj.rindex(']
 m=re.search(r'window\.BPROADS=(\[.*\]);?\s*$',rj,re.S);BR=json.loads(m.group(1).replace("'",'"'))
 roads=[r[1] for r in EP['r']]+[r[1] for r in D['r']]+[r[1] for r in BR]
 EXC=[[-2745,-2230,-3590,-3095],[150,300,275,378],[180,440,372,580],[-4170,-3855,-8600,-8340]]
-# zones: [x0,x1,z0,z1], spacing x, spacing z, min distance to any road
-ZONES=[('dhanmondi',[-3780,-3200,-1160,-560],70,60,26),('mohammadpur',[-5600,-4700,-3100,-2300],120,105,50),('mirpur',[-4800,-3700,-8900,-6300],120,105,50)]
-STEP=10;X0,Z0,RES=-5800,-9100,10;NX,NZ=240,860
+# zones: [x0,x1,z0,z1], spacing x, spacing z, min distance to any road (banani/gulshan added 8 Dec 2026: southern fringe only, the game's road data ends near z=-4450)
+ZONES=[('dhanmondi',[-3780,-3200,-1160,-560],70,60,26),('mohammadpur',[-5600,-4700,-3100,-2300],120,105,50),('mirpur',[-4800,-3700,-8900,-6300],120,105,50),('banani',[-900,0,-4650,-3700],110,100,45),('gulshan',[0,1300,-4650,-3700],130,115,55)]
+STEP=10;X0,Z0,RES=-5800,-9100,10;NX,NZ=720,860
 # distance raster (metres to nearest road centre line)
 grid=np.ones((NZ,NX),bool)
 for p in roads:
