@@ -1,3 +1,19 @@
+# PROJECT_CONTEXT (Kaptai transformation)
+
+- Game: plain JS, Three.js r128, Android WebView. Kaptai mode = `window.KMODE`. Map data is OpenStreetMap in kaptai.js.
+- Ordinary buildings: 2,547 in Kaptai mode. 83 from map data. The rest are generated in game1.js (kRowCands, near line 1217) along roads. Each has a collision box (XBB / BB) and a D.b entry (minimap, shops).
+- Pilot idea: a slot is "claimed" by KCITY.claim() (kcity_cfg.js). game1 keeps the collision box and skips the box mesh. kcity.js puts the GLB there, facing the nearest road.
+- To use another area: add it to ZONES in kcity_cfg.js.
+- Protected: Kaptai Dhaba (and jetty area, 120 m around (3,18) excluded in code). Boro Mosjid = কেন্দ্রীয় মসজিদ, কাপ্তাই প্রজেক্ট at (927,1296): excluded, 90 m. (Shahriar confirmed.)
+- Rules: never push, merge or deploy without Shahriar. Never work on main. Test before saying it works.
+- Test tip: headless Chromium is slow. Page load can take 60+ s. Set BPS.set('bp_map','k') then reload. Wait for models to load before screenshots.
+- Asset author for all supplied models: Shahriar Kamal (he said so). 8 new files in batch 2: account 1 has 4, accounts 2 and 3 have 2 each.
+- Free-ground big buildings: KCITY.FREE in kcity_cfg.js (site is searched at load; collision box added to XBB/BB).
+- Kamal Boarding (3 floors) and Hotel Al Rayhan (4 floors) stand in front of Kaptai Dhaba on the Dhaba road (game1.js lines ~210-247, box buildings with painted signs). They are inside the 120 m protected zone, so the pilot never touches them.
+- Shahriar: rural Kaptai houses are almost all the same design, so reuse designs with colour changes. Areas he named: Kaptai Project area (C-Block, Bangla Colony, Fulbagan, Brickfield). He does not want other accounts on the Kaptai work.
+- Heavy models: keep counts low (oldhouse 2, stilt 8). Check Android before adding more.
+- C-Block = the Project area around the Central Mosque (Shahriar confirmed). Shahriar said push of the branch is allowed (not main; no merge, no deploy).
+- Chunks are shown only near the camera: K.R in kcity.js. A test that teleports the camera must call KCITY.cull() before drawing.
 # বামে প্লাস্টিক - PROJECT_CONTEXT
 Last updated 7 Dec 2026 (clothing session). Read CHANGELOG.md first for the newest changes. Verify against the code; do not trust this file blindly.
 
@@ -28,6 +44,7 @@ char.js (playable human, `window.BPCHAR`; 'man' and 'monk') | wanted.js damage.j
 - Not tested: Android, phone frame rate, memory on low-end phones, bikes/cars/enter-exit with the clothes, traffic. Fit time per new outfit measured only on a software-GL desktop sandbox (about 200-400 ms).
 - Garments dropped or skipped: shirt_vest, red-check hanger shirt (poor result), 2_men_batik (duplicate), male_metahuman_outfit__1_ (duplicate), pb135_shoe_hi, mens_black_dress_shoes (broken mesh).
 - Sandbox facts: Playwright + Chromium software GL; page screenshots of the live game time out, use `R.domElement.toDataURL()` after stopping requestAnimationFrame.
+- Hotels: KCITY.hotel() in kcity_cfg.js is called from game1.js for 'kamal' and 'rayhan'. kcity.js hides the old box group children and adds the GLB plus a sign. Scale and collision per hotel are in HOTEL (kcity_cfg.js).
 
 
 ## Schools (added 2026-12-08)
