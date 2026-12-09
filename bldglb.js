@@ -9,7 +9,9 @@ window.__BPGLB=1;
 const ZONES=[ // each zone: rect [x0,x1,z0,z1] in game metres, max buildings, per-model cap and pick weight (missing weight = 10)
  {n:'dhanmondi',r:[-3780,-3200,-1160,-560],max:44,cap:{sanat:2,aptshop:2,constr:1,toffice:2,mtower:2,mapt:1,highrise:2,b124:2,hirise:5,p44k:6,apt3d:4,cityapt:2,nyc:1,toweroff:2,toweroff2:3,cplx0:3,cplx1:2,cplx2:3,cplx3:2,cplx4:3,cplx5:1,towerres:2},wt:{p44k:14,apt3d:20,hirise:10,nyc:4,cityapt:8,mapt:5}},
  {n:'mohammadpur',r:[-5600,-4700,-3100,-2300],max:58,cap:{sanat:1,aptshop:4,abandon:2,constr:3,toffice:2,mtower:2,mapt:1,highrise:1,b124:3,hirise:3,p44k:9,apt3d:6,cityapt:4,toweroff2:3,cplx0:3,cplx1:1,cplx2:4,cplx3:3,cplx4:4,cplx5:1,towerres:2},wt:{p44k:24,apt3d:18,cityapt:12,hirise:6,abandon:5,mapt:5}},
- {n:'mirpur',r:[-4800,-3700,-8900,-6300],max:76,cap:{sanat:2,aptshop:4,abandon:2,constr:3,toffice:3,mtower:3,mapt:1,highrise:3,b124:4,hirise:6,p44k:14,apt3d:6,cityapt:4,toweroff:2,toweroff2:4,cplx0:4,cplx1:2,cplx2:4,cplx3:3,cplx4:4,cplx5:2,cplx6:1,towerres:3},wt:{p44k:26,apt3d:16,hirise:12,cityapt:10,abandon:5,mapt:5}}];
+ {n:'mirpur',r:[-4800,-3700,-8900,-6300],max:76,cap:{sanat:2,aptshop:4,abandon:2,constr:3,toffice:3,mtower:3,mapt:1,highrise:3,b124:4,hirise:6,p44k:14,apt3d:6,cityapt:4,toweroff:2,toweroff2:4,cplx0:4,cplx1:2,cplx2:4,cplx3:3,cplx4:4,cplx5:2,cplx6:1,towerres:3},wt:{p44k:26,apt3d:16,hirise:12,cityapt:10,abandon:5,mapt:5}},
+ {n:'banani',r:[-900,0,-4650,-3700],max:34,cap:{block2564:1,hirise:3,highrise:3,b124:2,towerres:2,cplx0:2,cplx2:3,cplx4:2,toweroff2:2,mtower:2,toffice:2,cplx3:2,apt3d:3,cityapt:2,sanat:2},wt:{block2564:10,apt3d:14,cityapt:8,sanat:6}},
+ {n:'gulshan',r:[0,1300,-4650,-3700],max:44,cap:{block2564:3,hirise:4,highrise:4,b124:3,towerres:3,cplx0:3,cplx2:3,cplx4:3,toweroff2:3,mtower:3,toffice:3,cplx3:2,cplx1:1,apt3d:3,mapt:1},wt:{block2564:18,apt3d:10,mapt:4}}];
 const NEAR=220,FAR=570;                          // full model within NEAR m, plain box to FAR m, hidden beyond
 // along = which model axis is the long one; w,d = model size in metres before scaling; h = height; sc = random scale range
 const M={
@@ -36,6 +38,7 @@ const M={
  mtower:{u:'models/dhaka-mtower-v1.glb',w:28.7,d:22.4,h:33,along:'x',sc:[.9,1.1],far:0xb8b8b4},
  mapt:{u:'models/dhaka-mapt-v1.glb',w:13.9,d:16.5,h:19,along:'z',sc:[.95,1.15],far:0x6f6f70},
  highrise:{u:'models/dhaka-highrise-v1.glb',w:22.4,d:23.6,h:70,along:'z',sc:[.8,1],far:0x5b2a20},
+ block2564:{u:'models/dhaka-block2564-v1.glb',w:214.2,d:278.5,h:28.5,along:'z',sc:[.3,.38],far:0x5f7a4a,yo:.1,ox:-5.7,oz:8.35},
  b124:{u:'models/dhaka-b124-v1.glb',w:30.5,d:27.3,h:62,along:'x',sc:[.8,1],far:0x9a4e3a}
 };
 let sd=20261207;const rnd=()=>{sd|=0;sd=sd+0x6D2B79F5|0;let t=Math.imul(sd^sd>>>15,1|sd);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
@@ -73,9 +76,9 @@ function place(models){
 }
 function build(models){
  const bx=new THREE.BoxGeometry(1,1,1);bx.translate(0,.5,0);const fm={};
- for(const c of P){const m=M[c.k],g=new THREE.Group();g.position.set(c.cx,0,c.cz);
+ for(const c of P){const m=M[c.k],g=new THREE.Group();g.position.set(c.cx,m.yo||0,c.cz);
   g.rotation.y=m.along==='x'?Math.atan2(-c.tz,c.tx):Math.atan2(c.tx,c.tz);
-  const near=models[c.k].clone(true);near.scale.setScalar(c.s);near.traverse(o=>{if(o.isMesh){o.castShadow=false;o.receiveShadow=false}});g.add(near);
+  const near=models[c.k].clone(true);near.scale.setScalar(c.s);near.position.set(-(m.ox||0)*c.s,0,-(m.oz||0)*c.s);near.traverse(o=>{if(o.isMesh){o.castShadow=false;o.receiveShadow=false}});g.add(near);
   const fmat=fm[c.k]||(fm[c.k]=new THREE.MeshLambertMaterial({color:m.far}));const far=new THREE.Mesh(bx,fmat);
   far.scale.set(m.along==='x'?c.a*2:c.b*2,c.h,m.along==='x'?c.b*2:c.a*2);g.add(far);far.visible=false;
   c.near=near;c.far=far;c.g=g;sc.add(g)}
