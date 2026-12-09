@@ -193,6 +193,16 @@ def box_unwrap(V, F, size, eff=0.5, pad=4, ndir=14):
     D = _dirs14()[:ndir]
     fn = np.cross(V[F[:,1]]-V[F[:,0]], V[F[:,2]]-V[F[:,0]]); l = np.linalg.norm(fn, axis=1, keepdims=True); l[l==0] = 1; fn /= l
     lab = np.argmax(fn @ D.T, axis=1)
+    # smooth the labels: a face joins the majority label of its edge neighbours (removes hundreds of tiny charts on fine meshes)
+    Ef = np.r_[F[:,[0,1]], F[:,[1,2]], F[:,[2,0]]]; ff = np.r_[np.arange(len(F)), np.arange(len(F)), np.arange(len(F))]
+    kk = np.sort(Ef, 1); kk = kk[:,0]*len(V) + kk[:,1]; oo = np.argsort(kk); kk = kk[oo]; ff = ff[oo]; sm = kk[1:] == kk[:-1]
+    fa, fb = ff[:-1][sm], ff[1:][sm]; dots = fn @ D.T
+    for _ in range(4):
+        votes = np.zeros((len(F), len(D)))
+        votes[np.arange(len(F)), lab] += 1.0
+        np.add.at(votes, (fa, lab[fb]), 1.0); np.add.at(votes, (fb, lab[fa]), 1.0)
+        votes[dots < 0.45] = -1                                  # never force a face onto a direction it hardly faces
+        lab = np.argmax(votes, axis=1)
     # connected components of same-label faces over shared edges
     nF = len(F); parent = np.arange(nF)
     def find(x):
