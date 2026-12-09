@@ -37,3 +37,4 @@ T4 turned out duplicated: account 1 pushed `dhaka-bldg.js` while I wrote `bldglb
 | T12 | Android + frame-rate test of both loaders and 45 km of new streets | anyone with a phone | | open, nobody can do it in the sandbox |
 | T13 | 10 new designs optimised and added to bldglb.js (toweroff, toweroff2, cplx0-6, towerres) | 2 | models/, bldglb.js, sw.js | done on branch; 9 more designs from Shahriar are for the other account |
 | T14 | The last 9 designs optimised and added to bldglb.js | 2 | models/, bldglb.js, sw.js | done on branch |
+| S1 | Schools: inspect 4 models, plan, place 44 in Dhaka | 1 session (Shahriar approved) | schools.js, models/school-* | done (headless test), Android not tested |

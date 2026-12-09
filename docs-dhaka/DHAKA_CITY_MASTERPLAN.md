@@ -4,3 +4,5 @@
 3. Height variety: use scale 0.8-1.2, 90 degree rotations, 3+ texture tints per model. Max repeat of one model in a view: 3.
 4. Budget: each model gets 2 LODs (under ~3k and ~600 tris), textures at 512-1024 px.
 5. Pilot first (see placement report), then expand.
+
+6. Schools: 44 placed by `schools.js` (one per major area, two in the biggest). 4 designs, varied by scale. Details in SCHOOL_PLACEMENT_REPORT.md.

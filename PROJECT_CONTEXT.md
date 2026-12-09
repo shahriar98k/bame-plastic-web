@@ -28,3 +28,9 @@ char.js (playable human, `window.BPCHAR`; 'man' and 'monk') | wanted.js damage.j
 - Not tested: Android, phone frame rate, memory on low-end phones, bikes/cars/enter-exit with the clothes, traffic. Fit time per new outfit measured only on a software-GL desktop sandbox (about 200-400 ms).
 - Garments dropped or skipped: shirt_vest, red-check hanger shirt (poor result), 2_men_batik (duplicate), male_metahuman_outfit__1_ (duplicate), pb135_shoe_hi, mens_black_dress_shoes (broken mesh).
 - Sandbox facts: Playwright + Chromium software GL; page screenshots of the live game time out, use `R.domElement.toDataURL()` after stopping requestAnimationFrame.
+
+
+## Schools (added 2026-12-08)
+- `schools.js` places 3 Kaptai + 44 Dhaka schools at runtime (same pattern as `mosques.js`): lazy-loaded models `models/school-*-v1.glb` with LOD, courtyard mesh, colliders in `XBB`, plot reserved in `OCC`.
+- Positions and names: `SCHOOL_PLACEMENT_REPORT.md`. Console: `BPSCH.list()`. Models: 4 designs (pdb, art, campus, amer).
+- Dhaka school names are generic (area + school), not real names.

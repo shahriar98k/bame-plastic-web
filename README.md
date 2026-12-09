@@ -125,3 +125,9 @@ Last batch of Dhaka building models, supplied by Shahriar Kamal. Original author
 - saeedakbari: Modern tower office apartment house home, Tower office apartment house home building. `models/dhaka-mtower-v1.glb`, `models/dhaka-toffice-v1.glb`.
 - zigurat architecture studio: Modern apartment house building design. `models/dhaka-mapt-v1.glb`.
 - trystyrobot: Highrise apartment building. `models/dhaka-highrise-v1.glb`.
+- School models (supplied by Shahriar Kamal; optimised copies: fewer triangles, smaller textures, low-detail file; files models/school-*-v1.glb):
+  - "PDB high school" by SINNIK, CC BY 4.0 — https://sketchfab.com/sinnik
+  - "Art School" by vladikzhel, CC BY 4.0 — https://sketchfab.com/vladikzhel
+  - "School building" by swjeta, CC BY 4.0 — https://sketchfab.com/swjeta
+  - "American High School" by novusod, CC BY 4.0 — https://sketchfab.com/novusod
+- Pedestrian models "Pakistani salwar kameez man 1", "Pakistani salwar kameez man with beard", "Man in Shalwar Kameez Sitting Idle" (Sketchfab downloads supplied by Shahriar Kamal; credit: Shahriar Kamal; original authors and licences to be confirmed by him) — models/ped-pk1-v1.glb, ped-pk2-v1.glb, ped-pksit-v1.glb (rigged and optimised copies; the sitting-idle man is used as a walking pedestrian).

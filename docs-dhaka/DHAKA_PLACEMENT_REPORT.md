@@ -46,3 +46,9 @@ Rules so they never fight: different globals (`BPGLB` vs `BPGLB2`), disjoint zon
 
 ## Account 2, 8 Dec 2026 (last batch): 24 designs in the loader
 `bldglb.js` now has 24 designs (15 + these 9). Zone limits raised (Dhanmondi 44, Mohammadpur 58, Mirpur 76). Heavy designs are capped (mapt 1 per zone, cplx6 1, nyc 1). See test results below for what was actually run.
+
+## Schools (2026-12-08)
+- 44 schools from `schools.js`. Full table: `../SCHOOL_PLACEMENT_REPORT.md`. Console: `BPSCH.list()`.
+- 34 areas got one school; 8 big areas (Mirpur 10, Uttara south and central, Jatrabari, Dhanmondi side, Demra, Khilgaon, Banasree) got a second one. Motijheel and Paltan only fit a small school (scale 0.42).
+- Each plot is reserved in `OCC`, keeps clear of mosques, the metro and protected rectangles, and was checked for buildings around it.
+- Names are generic (area + school). They are not real school names.
