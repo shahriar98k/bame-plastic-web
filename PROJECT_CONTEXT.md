@@ -45,3 +45,9 @@ char.js (playable human, `window.BPCHAR`; 'man' and 'monk') | wanted.js damage.j
 - Garments dropped or skipped: shirt_vest, red-check hanger shirt (poor result), 2_men_batik (duplicate), male_metahuman_outfit__1_ (duplicate), pb135_shoe_hi, mens_black_dress_shoes (broken mesh).
 - Sandbox facts: Playwright + Chromium software GL; page screenshots of the live game time out, use `R.domElement.toDataURL()` after stopping requestAnimationFrame.
 - Hotels: KCITY.hotel() in kcity_cfg.js is called from game1.js for 'kamal' and 'rayhan'. kcity.js hides the old box group children and adds the GLB plus a sign. Scale and collision per hotel are in HOTEL (kcity_cfg.js).
+
+
+## Schools (added 2026-12-08)
+- `schools.js` places 3 Kaptai + 44 Dhaka schools at runtime (same pattern as `mosques.js`): lazy-loaded models `models/school-*-v1.glb` with LOD, courtyard mesh, colliders in `XBB`, plot reserved in `OCC`.
+- Positions and names: `SCHOOL_PLACEMENT_REPORT.md`. Console: `BPSCH.list()`. Models: 4 designs (pdb, art, campus, amer).
+- Dhaka school names are generic (area + school), not real names.

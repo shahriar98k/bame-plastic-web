@@ -103,3 +103,10 @@ Scores are checked for range (0 – 100,000,000) and limited to one submit per 2
   - "Mosque" by assetfactory, used with the owner's permission (owner supplied the file and confirmed its licence) — https://sketchfab.com/3d-models/mosque-1f0b8f2eec0944fba13b1af00caafbe2
   - "Masjid Tok Takia, Ayutthaya, Thailand" by Maritime Asia Heritage Survey, CC BY-NC-ND 4.0, used with the owner's permission (optimised copy, shown unlit) — https://sketchfab.com/MaritimeAsiaHeritageSurvey (file: models/mosque-takia-v1.glb)
 - Building models "9-floor panel building", "T-22 panel skyscraper", "Soviet residential building" (Sketchfab downloads supplied by Shahriar Kamal; credit: Shahriar Kamal; original authors and licences to be confirmed by him) — files: models/dhaka-p9-v1.glb, models/dhaka-t22-v1.glb, models/dhaka-soviet-v1.glb (optimised copies: fewer triangles, 512 px textures, re-scaled).
+- Building model "Shilo_3d" (small house; Sketchfab download supplied by Shahriar Kamal; credit: Shahriar Kamal; original author and licence to be confirmed by him) — models/dhaka-bungalow-v1.glb (optimised copy, ground and fence removed).
+- School models (supplied by Shahriar Kamal; optimised copies: fewer triangles, smaller textures, low-detail file; files models/school-*-v1.glb):
+  - "PDB high school" by SINNIK, CC BY 4.0 — https://sketchfab.com/sinnik
+  - "Art School" by vladikzhel, CC BY 4.0 — https://sketchfab.com/vladikzhel
+  - "School building" by swjeta, CC BY 4.0 — https://sketchfab.com/swjeta
+  - "American High School" by novusod, CC BY 4.0 — https://sketchfab.com/novusod
+- Pedestrian models "Pakistani salwar kameez man 1", "Pakistani salwar kameez man with beard", "Man in Shalwar Kameez Sitting Idle" (Sketchfab downloads supplied by Shahriar Kamal; credit: Shahriar Kamal; original authors and licences to be confirmed by him) — models/ped-pk1-v1.glb, ped-pk2-v1.glb, ped-pksit-v1.glb (rigged and optimised copies; the sitting-idle man is used as a walking pedestrian).

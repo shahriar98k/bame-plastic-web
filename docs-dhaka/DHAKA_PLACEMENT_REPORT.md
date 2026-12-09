@@ -15,3 +15,10 @@ Inner streets: 425 polylines, about 194 km, 9 m and 12 m wide (every 3rd line), 
 Per chunk: max 9 models (4 nine-floor, 2 T-22, 1 soviet in ~35% of chunks), max ~28k model triangles; models only in chunks within 1 chunk of the player, farther chunks keep boxes and are rebuilt when the player gets near.
 Headless test at the pilot block: 55 models in 9 chunks, 219k model triangles, metro pillar distance min 115 m, no page errors. Aerial view: 551 draw calls, 651k triangles (software GL counts). That is heavier than before; phone speed unknown. If slow: lower CAP/max in dhaka-bldg.js or widen street spacing in genstreets.py.
 Not tested: Android/phone fps, real driving on the new streets, traffic jams at junctions, pedestrians on new streets, collision against model buildings while driving.
+
+
+## Schools (2026-12-08)
+- 44 schools from `schools.js`. Full table: `../SCHOOL_PLACEMENT_REPORT.md`. Console: `BPSCH.list()`.
+- 34 areas got one school; 8 big areas (Mirpur 10, Uttara south and central, Jatrabari, Dhanmondi side, Demra, Khilgaon, Banasree) got a second one. Motijheel and Paltan only fit a small school (scale 0.42).
+- Each plot is reserved in `OCC`, keeps clear of mosques, the metro and protected rectangles, and was checked for buildings around it.
+- Names are generic (area + school). They are not real school names.

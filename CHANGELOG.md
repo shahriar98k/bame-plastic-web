@@ -24,6 +24,10 @@
 - Rollback: delete the two script tags in index.html. Or set ZONES to [] in kcity_cfg.js. Old boxes come back.
 # CHANGELOG (newest first)
 
+## 8 Dec 2026 - Schools (schools.js)  [one session]
+**Added**: `schools.js` (+ script tag, sw.js bp-v100), `models/school-*` (4 designs, each with a low-detail file). 3 Kaptai schools (PDB High School, Kaptai High School, Shishu Niketon) + 44 Dhaka schools. Docs: SCHOOL_PLACEMENT_REPORT.md, docs-kaptai/*, docs-dhaka/*.
+**Not changed**: `game1.js`, roads, metro, mosques, protected landmarks.
+**Tested**: headless Chromium (software GL) only. Android and phone speed not tested.
 ## 7 Dec 2026 - Clothes for the men (outfit.js)  [one session, pushed to main]
 **Added**
 - `outfit.js`: runtime fitter + random outfit picker (tops, trousers, shoes) for the player and the western-clothes peds (`polo`, `polo2`, `shirt`).

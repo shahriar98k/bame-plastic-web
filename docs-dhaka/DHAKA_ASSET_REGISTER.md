@@ -29,3 +29,12 @@ Lesson: meshopt `simplifySloppy` destroyed these UVs (tested, looked broken). Do
 | road__avenue__street.glb | 620 | 1000 x 1500 plane, 3 textures | NOT used. A flat textured road sheet. |
 | american_road.glb | 51k | 3212 x 10070 x 370, 9 textures | NOT used. Large scene; US-style road. |
 Reason: real roads must be in the game's road data (D.x) so traffic, footpaths and collision work. A model laid on top would not do that. Inner streets are generated as data instead (dhaka-roads.js). These two files can still give road textures or props later; no decision yet.
+
+## Added 8 Dec (account 1), 4 more files from Shahriar
+| Upload | What it is | Result |
+|--------|-----------|--------|
+| shilo_3d.glb | small bungalow on a lawn slab (units: metres after node scale) | USED: models/dhaka-bungalow-v1.glb, 4.4k tris, 13.8 x 9.1 x 4.9 m, lawn/fence/foundation removed, front = local +Z turned toward the road, brightness x1.6 (roofs were near black; the boost is NOT yet checked in game) |
+| dc13547553434efb91ebae286156d22c.glb | single-storey shop (Russian "Магазин") with lawn ground cover (about 160k of 210k tris) | NOT used. After removing the ground cover it still has about 19k tris that will not simplify, and it is a plain grey box. |
+| a14eaafe92e647f19971cc356ad65a31.glb | large villa with garden, driveway, car (45 x 42 m lot) | NOT used. Very dark walls in my render, leftover car/ground bits, too big for road-side lots. Could be a Dhanmondi/Gulshan style villa later with a proper clean-up. |
+| men_-_blackshalwarkameez1.glb | shalwar kameez garment only (11.6k tris, T-pose, no body, no texture, no rig) | see docs / next step: needs fitting to the player/NPC rig |
+Optimiser now handles spec-gloss materials, ground removal (env DROPY, DROPIDX, GROUND0, SCALE) - see tools/optimise-building.mjs.
