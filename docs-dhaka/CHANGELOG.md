@@ -8,3 +8,4 @@
 - 2026-12-07 account 1: inner streets (dhaka-roads.js, hook in game1.js line 9), central zones A-D, per-chunk budgets, metro pillar keep-out, far-chunk upgrade timer, HOWTO doc.
 - 2026-12-08 account 1: 4 new uploads handled. Bungalow (shilo_3d) added to dhaka-bldg.js as 'bg'. Shop and villa not used (reasons in asset register). Shalwar kameez garment stored in tools/clothing/raw with HANDOFF_shalwar_garment.md; not added to outfits (needs split + shared atlas rebuild).
 - 2026-12-08 account 1: shalwar kameez tried through the outfit pipeline (append_outfits.py), not shipped (looks like a polo); outfit data unchanged. Findings in HANDOFF_shalwar_garment.md.
+- 2026-12-08 account 1: 3 shalwar-kameez pedestrians (ped-pk1/pk2/pksit, rigged on the game's 20-bone layout) added to ped2.js DEFS, both maps; sw bp-v102+. Tested headless: spawn in Dhaka and Kaptai, man 1 posed OK. Not tested: walk animation in real play, phone speed, men 2 and 3 posed.

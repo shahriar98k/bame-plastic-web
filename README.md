@@ -107,3 +107,4 @@ Scores are checked for range (0 – 100,000,000) and limited to one submit per 2
   - "Art School" by vladikzhel, CC BY 4.0 — https://sketchfab.com/vladikzhel
   - "School building" by swjeta, CC BY 4.0 — https://sketchfab.com/swjeta
   - "American High School" by novusod, CC BY 4.0 — https://sketchfab.com/novusod
+- Pedestrian models "Pakistani salwar kameez man 1", "Pakistani salwar kameez man with beard", "Man in Shalwar Kameez Sitting Idle" (Sketchfab downloads supplied by Shahriar Kamal; credit: Shahriar Kamal; original authors and licences to be confirmed by him) — models/ped-pk1-v1.glb, ped-pk2-v1.glb, ped-pksit-v1.glb (rigged and optimised copies; the sitting-idle man is used as a walking pedestrian).
