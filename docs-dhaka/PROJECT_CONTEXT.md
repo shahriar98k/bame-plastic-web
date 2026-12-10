@@ -26,3 +26,13 @@ Old data inside is cleared there. Do not place anything inside these.
 - `mosques.js` places mosques at runtime. Each plot is reserved in `OCC` (no procedural buildings) and colliders go in `XBB`.
 - Hatirjheel park (centre 300,-3200, radius ~205 m) is reserved in `BPEXC` and `OCC`. Do not build there.
 - Positions and rules: `MOSQUE_PLACEMENT_REPORT.md`. Console: `BPMOS.list()`.
+
+## Account 2 handover (9 Dec 2026)
+**What exists on `feature/dhaka-account-2`** (all pushed, not merged to main, game1.js untouched by account 2):
+- `bldglb.js`: loader + placement. Reads the game's roads (`D.x`), places 25 GLB designs along them in 5 zones (Dhanmondi, Mohammadpur, Mirpur, Banani, Gulshan). Zones, per-zone caps and weights are in the `ZONES` table at the top; designs (size, height, scale range, far-box colour) in `M`. Off: `?glb=0`. Global `BPGLB2`.
+- `dhaka-roads-a2.js`: 175 generated street polylines for those zones, appended to `BPROADS` before game1.js reads it. Off: `?noroads=1`. Regenerate with `tools/genstreets_a2.py` (edit `ZONES`).
+- `models/dhaka-*-v1.glb`: 24 designs + the villa estate (about 21 MB for mine, ~24 MB all Dhaka). Credits in README. Pipeline in `tools/`: optimise-building (SG=1 for spec-gloss, DROPY to remove ground slabs) -> join-prims -> simplify-direct; `tools/facade-bake/` for models that cannot be simplified (P-44K).
+**How to add a design:** run the pipeline, render it once, add a line to `M`, add its file to `sw.js`, add it to a zone's `cap`, credit it in README.
+**How to add a zone:** add a row to `ZONES` in both `bldglb.js` and `genstreets_a2.py`, re-run the generator, keep it away from account 1's zones (A-D, west of metro) and from the metro and landmark rectangles (the loader checks both).
+**Open / unknown:** (1) no frame-rate test on Android and no in-game run of the final build (sandbox browser crashed; checked offline instead). (2) Real Gulshan and Banani are north of the map's road data. (3) Two loaders exist (account 1's `dhaka-bldg.js` plots, account 2's `bldglb.js` hero buildings); the proposed split is in DHAKA_PLACEMENT_REPORT.md. (4) The generated streets are a grid, not real plans.
+**Gotchas learned:** pkill -f with a word that is in your own command kills your shell; the sandbox container can crash and lose uncommitted work, so commit and push early; models made of hundreds of tiny primitives must be joined by material before simplifying or the simplifier deletes small parts such as window panes.
