@@ -1,4 +1,4 @@
-<!doctype html><body style="margin:0;background:#556"><canvas id=c width=1800 height=800></canvas>
+<!doctype html><head><base href="/"></head><body style="margin:0;background:#556"><canvas id=c width=1800 height=800></canvas>
 <script src="/three.min.js"></script><script src="/GLTFLoader.js"></script><script src="/outfit.js"></script>
 <script>
 const q=new URLSearchParams(location.search);window.__mode=q.get('mode');const R=new THREE.WebGLRenderer({canvas:c,antialias:true,preserveDrawingBuffer:true});R.setClearColor(0x667788);
@@ -13,8 +13,8 @@ function wait(){return new Promise(r=>{const t=setInterval(()=>{if(BPOUT._state(
   if(key.startsWith('player'))mod.position.y=.5;root.position.x=(col-(tot-1)/2)*1.25;root.position.y=0;col++;
   let body=null;mod.traverse(o=>{if(o.isSkinnedMesh&&!body)body=o});root.updateMatrixWorld(true);
   if(q.get('pose')){mod.traverse(o=>{if(!o.isBone)return;const n=o.name;if(n==='LArm')o.rotation.z-=1.2;if(n==='RArm')o.rotation.z+=1.2;if(n==='RUp')o.rotation.x-=.7;if(n==='LFore')o.rotation.y+=.9;if(n==='UpperArm_L')o.rotation.z+=0;if(n==='UpperLeg_R')o.rotation.x-=.7;if(n==='UpperArm_R')o.rotation.x-=.9;if(n==='LowerArm_R')o.rotation.x-=1.0})}
-  const t0=performance.now();const gm=BPOUT._attach(body,key+'_'+oi,outs[oi],key.startsWith('ped'));const dt=performance.now()-t0;
-  const B=BPOUT._body()[key+'_'+oi];let bad=0,tot2=0;
+  const t0=performance.now();let gm=null;if(key.startsWith('player')){await new Promise(r=>BPOUT._exact(body,outs[oi],r))}else gm=BPOUT._attach(body,key+'_'+oi,outs[oi],true);const dt=performance.now()-t0;
+  const B=BPOUT._body()[key.startsWith('player')?'player:man':key+'_'+oi];let bad=0,tot2=0;
   if(gm){const p=gm.geometry.attributes.position.array,nn=gm.geometry.attributes.normal.array,o=[0,0,0,0,0,0];
    for(let k=0;k<p.length/3;k+=2){tot2++;let bestd=1e9,bj=0;for(let j=0;j<B.n;j+=1){const dx=p[k*3]-B.pos[j*3],dy=p[k*3+1]-B.pos[j*3+1],dz=p[k*3+2]-B.pos[j*3+2],d=dx*dx+dy*dy+dz*dz;if(d<bestd){bestd=d;bj=j}}
     const s=(p[k*3]-B.pos[bj*3])*B.nor[bj*3]+(p[k*3+1]-B.pos[bj*3+1])*B.nor[bj*3+1]+(p[k*3+2]-B.pos[bj*3+2])*B.nor[bj*3+2];if(s<0.0015*B.u)bad++}}

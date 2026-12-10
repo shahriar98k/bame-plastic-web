@@ -67,14 +67,14 @@ def process(cfg, R):
         if typ == 'top': CA, p = align_top_depth(R, C, cfg); info = dict(s=float(p[0]), ty=float(p[1]))
         else:
             _, pp = align_pants(R, C[::max(1, len(C)//20000)], cfg); CA = C.copy(); CA[:,0] *= pp[0]; CA[:,2] = CA[:,2]*pp[0] + pp[3]; CA[:,1] = CA[:,1]*pp[1] + pp[2]; info = dict(sx=float(pp[0]), sy=float(pp[1]))
-        off, cov, F = shell_from_ref(R, CA, TOP_BONES if typ == 'top' else PANTS_BONES, cfg, typ)
-        X = R.V + R.N*off[:, None]
-        used = np.unique(F); m = -np.ones(len(X), int); m[used] = np.arange(len(used)); Xs = X[used]; Fs = m[F]
+        S = shell_clip(R, CA, TOP_BONES if typ == 'top' else PANTS_BONES, cfg, typ)
+        X = S['V'] + S['N']*S['O'][:, None]
+        used = np.unique(S['F']); m = -np.ones(len(X), int); m[used] = np.arange(len(used)); Xs = X[used]; Fs = m[S['F']]
         vm, idx, uv, sc = box_unwrap(Xs, Fs, sz)
         tree = cKDTree(CA[::max(1, len(CA)//500000)]); img = bake(Xs[vm], idx, uv, sz, tree, cC[::max(1, len(CA)//500000)])
-        rv = used[vm]                                   # reference vertex id per output vertex
-        jw = top4(R.W[rv])
-        o = dict(cfg=cfg, kind='shell', rp=R.V[rv], rn=R.N[rv], off=off[rv], F=idx, uv=uv, img=img, jw=jw, info=info, rv=rv)
+        rv = used[vm]
+        jw = top4(S['W'][rv])
+        o = dict(cfg=cfg, kind='shell', rp=S['V'][rv], rn=S['N'][rv], off=S['O'][rv], F=idx, uv=uv, img=img, jw=jw, info=info, rv=rv)
     o['secs'] = time.time() - t0
     pickle.dump(o, open('%s/%s.pkl' % (CACHE, cfg['id']), 'wb')); return o
 

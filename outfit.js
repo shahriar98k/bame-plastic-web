@@ -22,7 +22,7 @@ function boot(){
   .then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()}).then(function(b){BIN=b;
     var low=(typeof LOWMEM!=='undefined'&&LOWMEM);
     ATL=new THREE.TextureLoader().load(BASE+(low?MAN.atlasLo:MAN.atlas),function(){STATE='ready'},undefined,function(){STATE='failed'});
-    ATL.flipY=false;ATL.encoding=THREE.LinearEncoding;
+    ATL.flipY=false;ATL.encoding=THREE.LinearEncoding;setTimeout(prefetchPlayer,0);
     MAT=new THREE.MeshLambertMaterial({map:ATL,skinning:true,side:THREE.DoubleSide,emissive:0x1c1c1c,vertexColors:true});
   }).catch(function(){STATE='failed'});
   setTimeout(function(){if(STATE==='loading')STATE='failed'},12000);
@@ -96,12 +96,12 @@ function fitShell(B,e){
     if(!nearest3(B.grid,B.pos,px,py,pz,o)){pos[k*3]=px;pos[k*3+1]=py;pos[k*3+2]=pz;nor[k*3+1]=1;continue}var i0=o[0],i1=o[1]>=0?o[1]:o[0],i2=o[2]>=0?o[2]:i1;
     var e0=1/(o[3]+1e-6*u),e1=1/(o[4]+1e-6*u),e2=1/(o[5]+1e-6*u);if(o[1]<0)e1=0;if(o[2]<0)e2=0;var es=e0+e1+e2;e0/=es;e1/=es;e2/=es;
     var nx=B.nor[i0*3]*e0+B.nor[i1*3]*e1+B.nor[i2*3]*e2,ny=B.nor[i0*3+1]*e0+B.nor[i1*3+1]*e1+B.nor[i2*3+1]*e2,nz=B.nor[i0*3+2]*e0+B.nor[i1*3+2]*e1+B.nor[i2*3+2]*e2,nl=Math.hypot(nx,ny,nz)||1;nx/=nl;ny/=nl;nz/=nl;
-    var d=off[k]/255*.1*u+.004*u;offs[k]=d;
+    var d=off[k]/255*.1*u+.004*u+(e.type==='top'?.008*u:0);offs[k]=d;
     var bx=B.pos[i0*3]*e0+B.pos[i1*3]*e1+B.pos[i2*3]*e2,by=B.pos[i0*3+1]*e0+B.pos[i1*3+1]*e1+B.pos[i2*3+1]*e2,bz=B.pos[i0*3+2]*e0+B.pos[i1*3+2]*e1+B.pos[i2*3+2]*e2;
     /* smooth retargeted point + clamped pull toward the snapped surface point (no tearing at creases) */
     var dx=bx+nx*d-px,dy=by+ny*d-py,dz=bz+nz*d-pz,dl=Math.hypot(dx,dy,dz),cap=.03*u;if(dl>cap){var sc=cap/dl;dx*=sc;dy*=sc;dz*=sc}
     var K=B.player?.5:0,fx=px+dx*K,fy=py+dy*K,fz=pz+dz*K,sd=(fx-bx)*nx+(fy-by)*ny+(fz-bz)*nz,mn=.008*u;
-    if(B.player&&sd<mn){var pu=Math.min(mn-sd,.016*u);fx+=nx*pu;fy+=ny*pu;fz+=nz*pu}
+    if(sd<mn){var near=Math.sqrt(o[3])<.03*u,pu=Math.min(mn-sd,B.player?(near?.03*u:.01*u):(near?.02*u:.006*u));fx+=nx*pu;fy+=ny*pu;fz+=nz*pu}
     pos[k*3]=fx;pos[k*3+1]=fy;pos[k*3+2]=fz;nor[k*3]=nx;nor[k*3+1]=ny;nor[k*3+2]=nz;
     for(q=0;q<4;q++){si[k*4+q]=B.sk[i0*4+q];sw[k*4+q]=B.sw[i0*4+q]}}
   var P={pos:pos,nor:nor,uv:uv,idx:ix,si:si,sw:sw,nv:nv,offs:offs,kind:'shell',e:e};PIECE[key]=P;API.stats.fits++;return P}
@@ -130,10 +130,7 @@ function warm(B){var P=POOL[B.key]||(POOL[B.key]=[]);if(P.length>=API.cfg.warm||
 function sig(o){return [o.top,o.tt,o.pants,o.pt,o.shoe].join(',')}
 function hex(h,out,o){var v=parseInt(h.slice(1),16);out[o]=(v>>16&255)/255;out[o+1]=(v>>8&255)/255;out[o+2]=(v&255)/255}
 /* ---------- build the merged garment geometry + dressed body index ---------- */
-function build(B,o){
-  var key=B.key+'#'+sig(o);for(var i=0;i<OCACHE.length;i++)if(OCACHE[i].key===key){var c=OCACHE.splice(i,1)[0];OCACHE.push(c);return c}
-  var top=item(o.top),pn=item(o.pants),sh=item(o.shoe);if(!top||!pn||!sh)return null;
-  var parts=[{p:fitShell(B,top),t:top,ti:o.tt},{p:fitShell(B,pn),t:pn,ti:o.pt},{p:fitShoe(B,sh,false),t:sh,ti:0},{p:fitShoe(B,sh,true),t:sh,ti:0}];
+function mergeParts(parts,B){
   var nv=0,ni=0;parts.forEach(function(q){nv+=q.p.nv;ni+=q.p.idx.length});
   var pos=new Float32Array(nv*3),nor=new Float32Array(nv*3),uv=new Float32Array(nv*2),si=new Uint16Array(nv*4),sw=new Float32Array(nv*4),col=new Float32Array(nv*3),ix=new Uint16Array(ni),vo=0,io=0;
   parts.forEach(function(q){var p=q.p;pos.set(p.pos,vo*3);nor.set(p.nor,vo*3);uv.set(p.uv,vo*2);si.set(p.si,vo*4);sw.set(p.sw,vo*4);
@@ -142,6 +139,12 @@ function build(B,o){
   var geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));geo.setAttribute('normal',new THREE.BufferAttribute(nor,3));geo.setAttribute('uv',new THREE.BufferAttribute(uv,2));
   geo.setAttribute('skinIndex',new THREE.BufferAttribute(si,4));geo.setAttribute('skinWeight',new THREE.BufferAttribute(sw,4));geo.setAttribute('color',new THREE.BufferAttribute(col,3));geo.setIndex(new THREE.BufferAttribute(ix,1));
   geo.boundingSphere=B.geo.boundingSphere?B.geo.boundingSphere.clone():(B.geo.computeBoundingSphere(),B.geo.boundingSphere.clone());
+  return geo}
+function build(B,o){
+  var key=B.key+'#'+sig(o);for(var i=0;i<OCACHE.length;i++)if(OCACHE[i].key===key){var c=OCACHE.splice(i,1)[0];OCACHE.push(c);return c}
+  var top=item(o.top),pn=item(o.pants),sh=item(o.shoe);if(!top||!pn||!sh)return null;
+  var parts=[{p:fitShell(B,top),t:top,ti:o.tt},{p:fitShell(B,pn),t:pn,ti:o.pt},{p:fitShoe(B,sh,false),t:sh,ti:0},{p:fitShoe(B,sh,true),t:sh,ti:0}];
+  var geo=mergeParts(parts,B);
   /* hide body faces that the clothes cover (torso/arms by the top, legs by the trousers, feet by the shoes) */
   var cover=new Uint8Array(B.n),u=B.u;
   [parts[0],parts[1]].forEach(function(q){var p=q.p,G=grid(p.pos,.03*u),oo=[0,0,0,0,0,0];
@@ -166,6 +169,48 @@ function paintedMaterial(B,mat){
       cx.beginPath();cx.moveTo(uv[a*2]*cv.width,uv[a*2+1]*cv.height);cx.lineTo(uv[b*2]*cv.width,uv[b*2+1]*cv.height);cx.lineTo(uv[c*2]*cv.width,uv[c*2+1]*cv.height);cx.closePath();cx.fill();cx.stroke()}
     var t=new THREE.CanvasTexture(cv);t.flipY=false;t.encoding=THREE.LinearEncoding;t.anisotropy=mat.map.anisotropy||1;r=mat.clone();r.map=t;r.needsUpdate=true}catch(e){return mat}
   PAINT[B.key]=r;return r}
+/* ---------- player: garments fitted to his OWN mesh (each garment vertex = one body vertex + offset, body's own skin weights) ---------- */
+var PLYM=null,PGAR={};
+function plyManifest(cb){if(PLYM!==null)return cb(PLYM);fetch(BASE+'player.json').then(function(r){return r.ok?r.json():false}).then(function(m){PLYM=m;cb(m)}).catch(function(){PLYM=false;cb(false)})}
+function plyGarment(id,cb){var c=PGAR[id];if(c){if(c.cbs)c.cbs.push(cb);else cb(c);return}
+  c=PGAR[id]={cbs:[cb]};var m=PLYM.items[id];function done(f){var l=c.cbs;c.cbs=null;if(f)c.fail=1;l.forEach(function(x){x(c)})}
+  if(!m){return done(1)}
+  fetch(BASE+'player/'+id+'.bin').then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()}).then(function(buf){var nv=m.nv,ni=m.ni,o=0;
+    c.vid=new Uint16Array(buf,o,nv);o+=nv*2;o=(o+3)&~3;c.off=new Uint8Array(buf,o,nv);o+=nv;o=(o+3)&~3;c.uv=new Float32Array(buf,o,nv*2);o+=nv*8;o=(o+3)&~3;c.idx=new Uint16Array(buf,o,ni*3);
+    var t=new THREE.TextureLoader().load(BASE+'player/'+id+'.webp',function(){done(0)},undefined,function(){done(1)});t.flipY=false;t.encoding=THREE.LinearEncoding;c.tex=t;
+    c.mat=new THREE.MeshLambertMaterial({map:t,skinning:true,side:THREE.DoubleSide,emissive:0x1c1c1c,vertexColors:true})}).catch(function(e){console.warn('outfit.js garment',id,e&&e.message||e);done(1)})}
+function plyMesh(B,pg,type,tint,body){
+  var nv=pg.vid.length,s=PLYM.s,pos=new Float32Array(nv*3),nor=new Float32Array(nv*3),si=new Uint16Array(nv*4),sw=new Float32Array(nv*4),col=new Float32Array(nv*3),bias=(type==='top'?.012:.0)/s,c=[1,1,1];
+  if(tint)hex(tint,c,0);
+  for(var k=0;k<nv;k++){var id=pg.vid[k],d=pg.off[k]/255*.1/s+bias;
+    for(var a=0;a<3;a++){pos[k*3+a]=B.pos[id*3+a]+B.nor[id*3+a]*d;nor[k*3+a]=B.nor[id*3+a];col[k*3+a]=c[a]}
+    for(var q=0;q<4;q++){si[k*4+q]=B.sk[id*4+q];sw[k*4+q]=B.sw[id*4+q]}}
+  /* the garment's own smooth normals (accumulated per body vertex id, so uv seams do not show) - not the body's muscle normals */
+  var acc=new Float32Array(B.n*3),ix=pg.idx;
+  for(var f=0;f<ix.length;f+=3){var a0=ix[f]*3,b0=ix[f+1]*3,c0=ix[f+2]*3,ux=pos[b0]-pos[a0],uy=pos[b0+1]-pos[a0+1],uz=pos[b0+2]-pos[a0+2],vx=pos[c0]-pos[a0],vy=pos[c0+1]-pos[a0+1],vz=pos[c0+2]-pos[a0+2],
+    nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx,tri=[pg.vid[ix[f]],pg.vid[ix[f+1]],pg.vid[ix[f+2]]];
+    for(var t=0;t<3;t++){acc[tri[t]*3]+=nx;acc[tri[t]*3+1]+=ny;acc[tri[t]*3+2]+=nz}}
+  for(k=0;k<nv;k++){var id2=pg.vid[k]*3,l=Math.hypot(acc[id2],acc[id2+1],acc[id2+2]);if(l>1e-12){nor[k*3]=acc[id2]/l;nor[k*3+1]=acc[id2+1]/l;nor[k*3+2]=acc[id2+2]/l}}
+  var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('normal',new THREE.BufferAttribute(nor,3));g.setAttribute('uv',new THREE.BufferAttribute(pg.uv,2));
+  g.setAttribute('skinIndex',new THREE.BufferAttribute(si,4));g.setAttribute('skinWeight',new THREE.BufferAttribute(sw,4));g.setAttribute('color',new THREE.BufferAttribute(col,3));g.setIndex(new THREE.BufferAttribute(pg.idx,1));
+  g.boundingSphere=B.geo.boundingSphere?B.geo.boundingSphere.clone():(B.geo.computeBoundingSphere(),B.geo.boundingSphere.clone());
+  var m=new THREE.SkinnedMesh(g,pg.mat);m.name='OUTFIT';m.frustumCulled=false;m.position.copy(body.position);m.quaternion.copy(body.quaternion);m.scale.copy(body.scale);body.parent.add(m);m.bind(body.skeleton,body.bindMatrix);return m}
+function dressPlayerExact(body,o,done){
+  var B=prepBody('player:man',body);if(!B)return done(false);var top=item(o.top),pn=item(o.pants),sh=item(o.shoe);if(!top||!pn||!sh)return done(false);
+  plyManifest(function(M){if(!M||!M.items[o.top]||!M.items[o.pants])return done(false);
+    plyGarment(o.top,function(gt){plyGarment(o.pants,function(gp){if(gt.fail||gp.fail)return done(false);
+      try{var cover=new Uint8Array(B.n);[gt,gp].forEach(function(g){for(var k=0;k<g.vid.length;k++)cover[g.vid[k]]=1});
+        plyMesh(B,gt,'top',top.tint&&o.tt>0?top.tint[o.tt]:null,body);plyMesh(B,gp,'pants',pn.tint&&o.pt>0?pn.tint[o.pt]:null,body);
+        var parts=[{p:fitShoe(B,sh,false),t:sh,ti:0},{p:fitShoe(B,sh,true),t:sh,ti:0}],sg=mergeParts(parts,B),sm=new THREE.SkinnedMesh(sg,MAT);sm.name='OUTFIT';sm.frustumCulled=false;sm.position.copy(body.position);sm.quaternion.copy(body.quaternion);sm.scale.copy(body.scale);body.parent.add(sm);sm.bind(body.skeleton,body.bindMatrix);
+        var fi=SI.ftL,fr=SI.ftR;for(var v=0;v<B.n;v++)if(B.W[v*SEM.length+fi]>.5||B.W[v*SEM.length+fr]>.5)cover[v]=1;
+        var keep=[],bi=B.idx;for(var f=0;f<bi.length;f+=3)if(!(cover[bi[f]]&&cover[bi[f+1]]&&cover[bi[f+2]]))keep.push(bi[f],bi[f+1],bi[f+2]);
+        var bg=new THREE.BufferGeometry();for(var an in B.geo.attributes)bg.setAttribute(an,B.geo.attributes[an]);bg.setIndex(new THREE.BufferAttribute(B.n>65535?new Uint32Array(keep):new Uint16Array(keep),1));bg.boundingSphere=B.geo.boundingSphere.clone();body.geometry=bg;
+        API.stats.dressed++;done(true)}catch(e){console.warn('outfit.js player exact',e);done(false)}})})})}
+function playerOutfit(){
+  if(API._po)return API._po;var o=null;try{o=JSON.parse(localStorage.getItem('bpOutfit')||'null')}catch(e){}
+  if(!o||!item(o.top)||!item(o.pants)||!item(o.shoe)||(!API.cfg.brands&&(item(o.top).brand||item(o.shoe).brand)))o=chooseOutfit(null);
+  try{localStorage.setItem('bpOutfit',JSON.stringify(o))}catch(e){}API._po=o;return o}
+function prefetchPlayer(){try{var o=playerOutfit();plyManifest(function(M){if(M){plyGarment(o.top,function(){});plyGarment(o.pants,function(){})}})}catch(e){}}
 /* ---------- public ---------- */
 function attachTo(mesh,key,o,paint){
   var B=prepBody(key,mesh);if(!B)return null;var b=build(B,o);if(!b)return null;
@@ -180,11 +225,10 @@ API.dressPlayer=function(mod,id){
   if(id&&id!=='man')return;var tries=0;
   (function go(){if(STATE==='loading'&&tries++<200)return setTimeout(go,100);if(STATE!=='ready')return;
     var body=null;mod.traverse(function(x){if(x.isSkinnedMesh&&!body&&x.name!=='OUTFIT')body=x});if(!body)return;
-    var o=null;try{o=JSON.parse(localStorage.getItem('bpOutfit')||'null')}catch(e){}
-    if(!o||!item(o.top)||!item(o.pants)||!item(o.shoe)||(!API.cfg.brands&&(item(o.top).brand||item(o.shoe).brand)))o=chooseOutfit();
-    try{localStorage.setItem('bpOutfit',JSON.stringify(o))}catch(e){}
-    try{var gm=attachTo(body,'player:man',o,false);if(gm)gm.frustumCulled=false;API.player=o}catch(e){console.warn('outfit.js player',e)}})()};
+    var o=playerOutfit();
+    dressPlayerExact(body,o,function(ok){if(ok){API.player=o;return}
+      try{var gm=attachTo(body,'player:man',o,false);if(gm)gm.frustumCulled=false;API.player=o}catch(e){console.warn('outfit.js player',e)}})})()};
 API.items=function(){return MAN?MAN.items.map(function(e){return {id:e.id,type:e.type,tags:e.tags,brand:e.brand||null}}):[]};
-API._attach=attachTo;API._prep=prepBody;API._choose=chooseOutfit;API._state=function(){return STATE};API._body=function(){return BODY};API._piece=function(){return PIECE};
+API._attach=attachTo;API._exact=dressPlayerExact;API._prep=prepBody;API._choose=chooseOutfit;API._state=function(){return STATE};API._body=function(){return BODY};API._piece=function(){return PIECE};
 window.BPOUT=API;boot();
 })();
