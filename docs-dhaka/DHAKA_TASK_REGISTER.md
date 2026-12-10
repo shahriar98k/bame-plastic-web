@@ -40,3 +40,4 @@ T4 turned out duplicated: account 1 pushed `dhaka-bldg.js` while I wrote `bldglb
 | S1 | Schools: inspect 4 models, plan, place 44 in Dhaka | 1 session (Shahriar approved) | schools.js, models/school-* | done (headless test), Android not tested |
 | T7 | Gulshan/Banani plan | 2 (on Shahriar's instruction; account 3 had not started) | bldglb.js, dhaka-roads-a2.js | done on branch for the southern fringe only (road data ends at z -4450); offline-verified, not run in game |
 | T15 | Map extension north for the real Gulshan/Banani | open | | needs OSM road data (sandbox cannot reach it) or Shahriar's decision to generate synthetic streets |
+| T15 | Real Gulshan/Banani area north of the road data | 2 | dhaka-roads-a2.js, bldglb.js | done with generated streets (Shahriar decided), offline-verified only |
