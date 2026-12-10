@@ -52,3 +52,17 @@ char.js (playable human, `window.BPCHAR`; 'man' and 'monk') | wanted.js damage.j
 - `schools.js` places 3 Kaptai + 44 Dhaka schools at runtime (same pattern as `mosques.js`): lazy-loaded models `models/school-*-v1.glb` with LOD, courtyard mesh, colliders in `XBB`, plot reserved in `OCC`.
 - Positions and names: `SCHOOL_PLACEMENT_REPORT.md`. Console: `BPSCH.list()`. Models: 4 designs (pdb, art, campus, amer).
 - Dhaka school names are generic (area + school), not real names.
+
+## [driving-poses] 2026-12-10 — ড্রাইভিং পোজ (char.js)
+- মূল কারণ: গাড়ি ও CNG-র মডেলে স্টিয়ারিং-হুইল/হ্যান্ডেল মেশ নেই, তাই হাত শূন্যে ভাসত। `ensureCtl()` দিয়ে নিজস্ব হুইল (গাড়ি) ও হ্যান্ডেল (CNG) বসানো; স্টিয়ারিংয়ের সঙ্গে ঘোরে।
+- CNG এখন আলাদা `hb` পোজ পায় (হ্যান্ডেলে দুই হাত), গাড়ির হুইল-পোজ নয়।
+- গতিশীল: ব্রেক/ত্বরণে ধড়ের ঝোঁক, গতিতে মাথা ঘোরা ও ঝাঁকি, বাইকে মোড়ে শরীর কাত ও গতিতে সামনে ঝোঁকা।
+- যাচাই (সফটওয়্যার WebGL, হেডলেস Chromium): ঢাকা ও কাপ্তাই — car/cng-এ স্টিয়ারিং -1/0/+1 এ হাত নিয়ন্ত্রণের ২–৪ সেমির মধ্যে। car, bike, cng ছবিতে দেখা।
+- যাচাই হয়নি: ফোন/Android, গতি; ব্রেক/ত্বরণের ঝোঁক চোখে দেখা হয়নি; বাইকের গ্রিপ ক্লোজআপ; bus/rksa/cycle/mtb/boat; ওঠা-নামার অ্যানিমেশন; টাচ-কন্ট্রোলে হুইলের আকার।
+- sw.js ক্যাশ bp-v104। কোনো নতুন ফাইল যোগ হয়নি।
+
+### Round 2 — 2026-12-10
+- Bike: brake and turn driven by simulated input; torso leans forward on braking (acS -4.35, Spine.x 0.27), counter-roll on turns. Screenshot of braking checked by eye: hands on grips, foot on peg.
+- Car: brake numbers only (no image reviewed during motion).
+- bus and rksa tried with the car-class pose and REVERTED: bus driver floats with hanging legs; rksa is a pedal rickshaw and got a car seat + wheel. They keep the game's built-in rider. They need dedicated rider configs (bus seat height from floor, rksa saddle + pedalling + handlebar). cycle/mtb/boat not touched.
+- Not verified: phone/Android, performance, entry/exit animation, first-person camera, other car models.
