@@ -7,7 +7,7 @@
 (function(){
 if(window.__PED2||typeof THREE==='undefined'||!THREE.GLTFLoader||typeof WLK==='undefined')return;window.__PED2=1;
 const K=!!window.KMODE,rnd=Math.random,PI=Math.PI,TAU=PI*2,cl=(v,a,b)=>v<a?a:v>b?b:v;
-const NEAR2=85*85,FARSIM2=150*150,LOD1_2=34*34,HIDE2=118*118,LOWMEM=((navigator.deviceMemory||4)<=3);
+const PQ=(window.BPQ&&BPQ.ped)||1,NEAR2=85*85*PQ*PQ,FARSIM2=150*150*PQ*PQ,LOD1_2=34*34*PQ*PQ,HIDE2=118*118*PQ*PQ,LOWMEM=((navigator.deviceMemory||4)<=3);
 const CFG=K?{pool:WLK.length,idle:.035,cross:.012,edge:.55,hurry:.002,spd:[.8,1.3],turn:.003}:{pool:WLK.length,idle:.02,cross:.03,edge:.3,hurry:.004,spd:[.95,1.5],turn:.004};
 const EV={escape:0,cross:0,wait:0,dodge:0,turn:0,idle:0,junction:0,stuck:0,hurry:0,stepback:0,vehPush:0,respawn:0};
 const Qn=()=>new THREE.Quaternion(),Vn=()=>new THREE.Vector3(),AX=Vn().set(1,0,0),AY=Vn().set(0,1,0),AZ=Vn().set(0,0,1);

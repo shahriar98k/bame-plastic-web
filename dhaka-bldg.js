@@ -9,6 +9,7 @@ var ZONES=[[-4100,-2780,-4500,-2760],[-3900,-1900,-2760,-250],[-1900,-150,-1900,
 var SPEC=[{k:'p9',f:'models/dhaka-p9-v1.glb',w:6,max:4,rots:[1],rb:[.5,1.5]} /* windowed long side is local X: rot 1 turns it to face the road */,{k:'t22',f:'models/dhaka-t22-v1.glb',w:2,max:2},{k:'sv',f:'models/dhaka-soviet-v1.glb',w:1,max:1,gate:.35},
   {k:'bg',f:'models/dhaka-bungalow-v1.glb',w:3,max:3,rots:[0],ra:[.5,1.5],rb:[.5,1.5],front:'z',bright:1.6} /* small house, windowed front is local +Z, turned to face the road */];
 var TINT=[[1,1,1],[1.05,.97,.9],[.92,.95,1.02],[1,.93,.85],[.96,1,.94]];
+var MQ=(window.BPQ&&BPQ.mdl)||1,NEARC=Math.max(1,(window.BPCHKR||2)-1);
 var G=window.BPGLB={on:true,ready:false,zones:ZONES,models:[],far:new Set(),stats:{placed:0,chunks:0,tris:0},dbg:[]};
 function inZ(x,z){for(var i=0;i<ZONES.length;i++){var r=ZONES[i];if(x>r[0]&&x<r[1]&&z>r[2]&&z<r[3])return true}return false}
 function inExc(x,z){var L=window.BPEXC;if(!L)return false;for(var i=0;i<L.length;i++){var r=L[i];if(x>r[0]&&x<r[1]&&z>r[2]&&z<r[3])return true}return false}
@@ -33,14 +34,14 @@ G.begin=function(cx,cz){
   for(var i=0;i<ZONES.length;i++){var r=ZONES[i];if(x1>r[0]&&x0<r[1]&&z1>r[2]&&z0<r[3]){hit=true;break}}
   if(!hit)return null;
   var key=cx+','+cz;
-  try{var pcx=Math.floor(S.x/300),pcz=Math.floor(S.z/300);if(Math.max(Math.abs(cx-pcx),Math.abs(cz-pcz))>1){G.far.add(key);return null}}catch(e){}
+  try{var pcx=Math.floor(S.x/300),pcz=Math.floor(S.z/300);if(Math.max(Math.abs(cx-pcx),Math.abs(cz-pcz))> NEARC){G.far.add(key);return null}}catch(e){}
   G.far.delete(key);
-  var acc={},used={},total=0,CAP=9,trisN=0,svOK=hash(cx,cz,9)<.35;
+  var acc={},used={},total=0,CAP=Math.round(9*MQ),trisN=0,svOK=hash(cx,cz,9)<.35;
   return{
     put:function(x,z,tx,tz,hw,hd,h,k,fx,fz){
-      if(total>=CAP||trisN>28000||!inZ(x,z)||inExc(x,z)||nearPillar(x,z,Math.hypot(hw,hd)+18))return false;
+      if(total>=CAP||trisN>28000*MQ||!inZ(x,z)||inExc(x,z)||nearPillar(x,z,Math.hypot(hw,hd)+18))return false;
       var lw=2*hw,ld=2*hd,cand=[],sum=0;
-      for(var mi=0;mi<G.models.length;mi++){var m=G.models[mi];if((used[m.k]||0)>=m.max||(m.gate&&!svOK))continue;
+      for(var mi=0;mi<G.models.length;mi++){var m=G.models[mi];if((used[m.k]||0)>=Math.round(m.max*MQ)||(m.gate&&!svOK))continue;
         for(var ri=0;ri<(m.rots||[0,1]).length;ri++){var rot=(m.rots||[0,1])[ri],a=rot?ld:lw,b=rot?lw:ld,ra=a/m.fx,rb=b/m.fz,rbr=m.rb||[.62,1.5],rar=m.ra||[.62,1.5];
           if(ra>=rar[0]&&ra<=rar[1]&&rb>=rbr[0]&&rb<=rbr[1]){cand.push({m:m,rot:rot,ra:ra,rb:rb});sum+=m.w}}}
       if(!cand.length)return false;
@@ -66,5 +67,5 @@ G.begin=function(cx,cz){
 setInterval(function(){try{if(!G.on||!G.ready||!G.far.size||typeof CHK==='undefined')return;
   var pcx=Math.floor(S.x/300),pcz=Math.floor(S.z/300);
   for(var k of G.far){if(!CHK.has(k)){G.far.delete(k);continue}var q=k.split(',').map(Number);
-    if(Math.max(Math.abs(q[0]-pcx),Math.abs(q[1]-pcz))<=1){unloadChunk(k);G.far.delete(k);lastCk='';G.stats.upgraded=(G.stats.upgraded||0)+1;break}}}catch(e){}},800);
+    if(Math.max(Math.abs(q[0]-pcx),Math.abs(q[1]-pcz))<=NEARC){unloadChunk(k);G.far.delete(k);lastCk='';G.stats.upgraded=(G.stats.upgraded||0)+1;break}}}catch(e){}},800);
 })();
