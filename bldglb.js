@@ -71,6 +71,7 @@ function place(models){
    const c={k,zn:Z.n,cx:s.x+nx*off,cz:s.z+nz*off,tx:s.tx,tz:s.tz,a,b,h:m.h*sc0,s:sc0};
    if(!inR(Z.r,c.cx,c.cz))continue;
    let ok=clear(c.cx,c.cz,b+1)&&!keepOut(c.cx,c.cz);if(ok)for(const q of corners(c))if(!clear(q[0],q[1],1.2)||keepOut(q[0],q[1])){ok=false;break}
+   if(ok&&c.a*c.b>300){const nx2=-c.tz,nz2=c.tx;for(let u=-c.a+5;u<c.a&&ok;u+=10)for(let v=-c.b+5;v<c.b;v+=10)if(!clear(c.cx+c.tx*u+nx2*v,c.cz+c.tz*u+nz2*v,0.5)){ok=false;break}}   // big footprints: no street may cross the middle
    if(ok)for(const o of P)if(sat(c,o,7)){ok=false;break}
    if(!ok)continue;P.push(c);left[k]--;cnt++;break}}}
 }

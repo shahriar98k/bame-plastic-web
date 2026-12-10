@@ -17,3 +17,4 @@
 - 2026-12-08 account 2: +10 building designs (join-prims + gentle simplify tools), 15 designs in bldglb.js, sw bp-v103. Container crash lost local work once; rebuilt from sources, all work now pushed.\n- 2026-12-08 account 2: last 9 designs added (24 total in bldglb.js), zone limits raised, sw bp-v104.
 - 2026-12-08 account 1: shalwar kameez tried through the outfit pipeline (append_outfits.py), not shipped (looks like a polo); outfit data unchanged. Findings in HANDOFF_shalwar_garment.md.
 - 2026-12-08 account 1: 3 shalwar-kameez pedestrians (ped-pk1/pk2/pksit, rigged on the game's 20-bone layout) added to ped2.js DEFS, both maps; sw bp-v102+. Tested headless: spawn in Dhaka and Kaptai, man 1 posed OK. Not tested: walk animation in real play, phone speed, men 2 and 3 posed.
+- 2026-12-09 account 2: Banani + Gulshan zones, villa estate (block2564), streets regenerated (175 polylines), interior clearance check, sw bp-v106.
