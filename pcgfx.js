@@ -4,10 +4,10 @@
 (function(){
 var K=!!window.KMODE;
 var T={
- low:  {dpr:1.25,sh:2048,shr:95, fogN:150,fogF:560, far:900, chk:2,ped:1,  mdl:1,aniso:4, minfps:36},
- med:  {dpr:1.75,sh:2048,shr:95, fogN:150,fogF:560, far:900, chk:2,ped:1,  mdl:1,aniso:8, minfps:36},
- high: {dpr:2,   sh:4096,shr:130,fogN:260,fogF:1000,far:1500,chk:3,ped:1.5,mdl:2,aniso:16,minfps:24},
- ultra:{dpr:2.5, sh:8192,shr:150,fogN:360,fogF:1400,far:2000,chk:4,ped:2,  mdl:3,aniso:16,minfps:18}};
+ low:  {fx:{},dpr:1.25,sh:2048,shr:95, fogN:150,fogF:560, far:900, chk:2,ped:1,  mdl:1,aniso:4, minfps:36},
+ med:  {fx:{},dpr:1.75,sh:2048,shr:95, fogN:150,fogF:560, far:900, chk:2,ped:1,  mdl:1,aniso:8, minfps:36},
+ high: {fx:{env:1,wet:1},dpr:2,   sh:4096,shr:130,fogN:260,fogF:1000,far:1500,chk:3,ped:1.5,mdl:2,aniso:16,minfps:24},
+ ultra:{fx:{srgb:1,csm:1,post:1,ao:1,env:1,wet:1},dpr:2.5, sh:8192,shr:150,fogN:360,fogF:1400,far:2000,chk:4,ped:2,  mdl:3,aniso:16,minfps:18}};
 var Q0='',ORDER=['low','med','high','ultra'],name=null;
 try{var m=/[?&]q=(low|med|high|ultra)\b/.exec(location.search);if(m){name=m[1];localStorage.setItem('bp_q',name)}else name=localStorage.getItem('bp_q')}catch(e){}
 function gpu(){try{var c=document.createElement('canvas'),g=c.getContext('webgl')||c.getContext('experimental-webgl'),e=g&&g.getExtension('WEBGL_debug_renderer_info');return e?String(g.getParameter(e.UNMASKED_RENDERER_WEBGL)):''}catch(x){return ''}}
@@ -15,7 +15,8 @@ if(!T[name]){var touch=false;try{touch=matchMedia('(pointer:coarse)').matches}ca
   var gr=gpu(),strong=/nvidia|geforce|rtx|gtx|radeon rx|radeon pro|apple m[0-9]|arc a[0-9]/i.test(gr),weak=/swiftshader|llvmpipe|software|basic render/i.test(gr);
   name=touch?'med':weak?'low':strong?'high':'med'; /* unknown or integrated GPUs stay on med (the old look); F10 or ?q=high to force */
   Q0=gr}
-var Q=T[name];Q.name=name;
+var Q=T[name];Q.name=name;Q.fx=JSON.parse(JSON.stringify(Q.fx||{}));
+try{['srgb','csm','post','ao','env','wet'].forEach(function(k){var mm=new RegExp('[?&]'+k+'=([01])').exec(location.search);if(mm)Q.fx[k]=+mm[1]})}catch(e){}
 try{['mdl','ped','chk','far','sh','dpr','aniso'].forEach(function(k){var mm=new RegExp('[?&]'+k+'=([0-9.]+)').exec(location.search);if(mm)Q[k]=+mm[1]})}catch(e){} /* advanced: ?q=high&mdl=1&ped=1 overrides single values (for testing) */
 window.BPQ=Q;
 if(!K&&Q.chk>2)window.BPCHKR=Q.chk;

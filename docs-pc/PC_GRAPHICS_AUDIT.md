@@ -39,3 +39,15 @@ Proper fix (needs a look-test, changes the whole game look): `renderer.outputEnc
 6. City density: lift the 28k-triangle per-chunk model budget, add `street.glb` pieces as real props, more model variety (Dhanmondi villa, shops).
 7. Textures: building window atlas is canvas-generated at low resolution; generate at 1024+ on PC and add normal/roughness for the new GLB buildings.
 8. Draw-call work: merge static props per chunk, instance street lamps/trees (at radius 3 the street view is about 1,800 draw calls).
+
+## Effects pass (9 Dec 2026): `pcgfx-fx.js` + `lib/post-r128.js`
+All are switches in `BPQ.fx`. Ultra turns every one on; High turns on env + wet; `?srgb=1&csm=1&post=1&ao=1&env=1&wet=1` (0 = off) force them on any tier. If a patched shader fails to compile the game switches srgb/csm off by itself.
+| Switch | What it does | Headless test result (software GL, 800x450) |
+|--------|--------------|---------------------------------------------|
+| srgb | Gamma-correct colours: converts the game's colours to linear in the shader (material colour, vertex colour, canvas textures, fog and light colours), sRGB output + ACES tone mapping (exposure 1.12). Imported GLBs now show their real colours. | Compiles and renders, no errors. Look: deeper contrast, richer sky, darker asphalt, no wash-out. Exposure raised after the first screenshot. |
+| csm | Two sun shadow cascades (near +-62 m, far +-320 m, 4096 maps each) blended in the shadow shader (second shadow-casting light, patched `getShadowMask` and `lights_fragment_begin`). | Compiles and renders, no errors. The difference was subtle in the test view; sharper near shadows need a real-GPU look. |
+| post | Bloom (UnrealBloomPass) in a multisampled half-float target, own ACES + sRGB final pass. | Runs, no errors. Bloom is subtle in daylight (little exceeds the threshold); it will show on night lights. |
+| ao | SSAO pass (three's SSAOPass, re-renders normals, so it adds a second scene pass) on top of post. | Runs, no errors. Effect faint in the test view. Skinned characters are not skinned in the normal pass (known three r128 limit), so AO around people can look odd. |
+| env | Redrawn sky + skyline + street reflection cube (day and night versions, refreshed on day/night change); car paint materials get stronger reflections and lower roughness. | Env drawn without errors. Car paint NOT checked visually (no car in my test view). |
+| wet | Asphalt meshes get a reflective standard material that blends from dry to wet: rain = fully wet, night = partly, day = slight. | Road shows a sky sheen. Dry-weather amount was too strong at first and has been lowered. |
+Not done / honest limits: no real-GPU test, no frame rates, no night or rain screenshots (so bloom and wet at their strongest are unseen), no new city props or models in this pass (city detail only scales up through the Ultra model/pedestrian multipliers).
