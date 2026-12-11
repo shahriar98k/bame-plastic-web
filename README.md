@@ -110,3 +110,6 @@ Scores are checked for range (0 – 100,000,000) and limited to one submit per 2
   - "School building" by swjeta, CC BY 4.0 — https://sketchfab.com/swjeta
   - "American High School" by novusod, CC BY 4.0 — https://sketchfab.com/novusod
 - Pedestrian models "Pakistani salwar kameez man 1", "Pakistani salwar kameez man with beard", "Man in Shalwar Kameez Sitting Idle" (Sketchfab downloads supplied by Shahriar Kamal; credit: Shahriar Kamal; original authors and licences to be confirmed by him) — models/ped-pk1-v1.glb, ped-pk2-v1.glb, ped-pksit-v1.glb (rigged and optimised copies; the sitting-idle man is used as a walking pedestrian).
+
+## Police station and barricade models
+Supplied by the owner (police_station.glb, police_station_3d_building.glb, a_modern_indian_police_station_design.glb, barricade.glb, police_barricade.glb); author/licence not recorded in the uploads. Optimised copies in models/police-*.

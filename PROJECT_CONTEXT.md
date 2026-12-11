@@ -66,3 +66,11 @@ char.js (playable human, `window.BPCHAR`; 'man' and 'monk') | wanted.js damage.j
 - Car: brake numbers only (no image reviewed during motion).
 - bus and rksa tried with the car-class pose and REVERTED: bus driver floats with hanging legs; rksa is a pedal rickshaw and got a car seat + wheel. They keep the game's built-in rider. They need dedicated rider configs (bus seat height from floor, rksa saddle + pedalling + handlebar). cycle/mtb/boat not touched.
 - Not verified: phone/Android, performance, entry/exit animation, first-person camera, other car models.
+
+
+## Police infrastructure (police.js) — added
+- `police.js` (after schools.js in index.html): Dhaka 39 thana compounds (`ST_D`), Kaptai 1 (`ST_K`), jurisdiction table `JUR` (50 DMP thanas), barricade factory. Global `BPPOL`: `thanaAt(x,z)`, `barricade(kind,x,z,theta,solid)`, `barricadeSet`, `barricadeDispose`, `list()`, `stationOf(id)`, `nearestStation`, `ready()`.
+- Stations are added once a road exists in front of the gate (Dhaka roads load in packs; retry every 2 s). Models load lazily by distance; furniture is one merged mesh per station.
+- `wanted.js roadblock()`: barricades in front of cars, roadblock from 1 star. Details in POLICE_BARRICADE_REPORT.md. game1.js untouched.
+- Data/limits: see POLICE_JURISDICTION_REPORT.md (approximate, Voronoi), POLICE_STATION_PLACEMENT_REPORT.md.
+- Debug: `BPPOL.dbg.log`, `BPPOL.ld` (GLB load state), `BPPOL.inst`, `BPPOL.bars`.

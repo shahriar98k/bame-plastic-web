@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## Police stations, thana jurisdiction, barricades (not yet pushed when written)
+- New: police.js, 5 models/police-*.glb, POLICE_*.md reports. Changed: wanted.js (barricades, roadblock from 1 star, thana in toast), index.html (script tag), sw.js (cache bp-v107 + files).
+- Dhaka: 39 thana stations; Kaptai: Kaptai Thana only. Jurisdiction = nearest of 50 DMP thana centres (approximate).
+- Known: thana lat/lon from memory (approximate); no building for Airport, Dakshin Khan, Khilkhet, Uttar Khan, Vatara, Cantonment, Kafrul; occasional roadblock without barricades; physical car collision, police AI around barricades, police-vehicle/station link untested; desktop headless only.
+
 ## Kaptai transformation, pilot (branch feature/kaptai-account-1, local only)
 - Added kcity_cfg.js (before game1.js) and kcity.js (after GLTFLoader.js). They put new GLB buildings in Brick Field.
 - game1.js: one hook in the road-side house loop (claim a slot) and one line so claimed buildings keep a height under 5 for shops.
