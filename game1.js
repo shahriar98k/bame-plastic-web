@@ -1606,7 +1606,7 @@ function endCheck(dt){if(G.fuel<=0&&G.cash<12&&Math.abs(S.vf)<.1){idle+=dt;if(id
 $('bE').onclick=()=>{if(!G.started)return;if(armed){endTrip('আপনি নিজে শেষ করলেন')}else{armed=1;toast('আবার চাপুন — ট্রিপ শেষ হবে',2);setTimeout(()=>armed=0,3000)}};
 /* frame-rate guard: lowers quality by itself if the phone struggles */
 let qa=0,qc=0,ql=0;
-function qual(dt){if(!G.started)return;qa+=dt;qc++;if(qa>2.5){const f=qc/qa;qa=qc=0;if(f<(window.BPQ?BPQ.minfps:36)&&ql<2){ql++;if(ql===1){R.setPixelRatio(1.25);rs()}else{sun.castShadow=false;R.shadowMap.enabled=false;sc.traverse(o=>{if(o.material)o.material.needsUpdate=true})}}}}
+function qual(dt){if(!G.started)return;qa+=dt;qc++;if(qa>2.5){const f=qc/qa;qa=qc=0;if(f<36&&ql<2){ql++;if(ql===1){R.setPixelRatio(1.25);rs()}else{sun.castShadow=false;R.shadowMap.enabled=false;sc.traverse(o=>{if(o.material)o.material.needsUpdate=true})}}}}
 /* big map: buildings, footpaths, trees and poles are built around you as you drive */
 const CSZ=300,CHK=new Map(),XSG=new Map(),OCC=new Set();let EB=null;
 {let a0=1e9,a1=-1e9,b0=1e9,b1=-1e9;for(const r of D.r)for(let i=0;i<r[1].length;i+=2){if(window.KMODE&&(Math.abs(r[1][i])>3600||Math.abs(r[1][i+1])>3200))continue;a0=Math.min(a0,r[1][i]);a1=Math.max(a1,r[1][i]);b0=Math.min(b0,r[1][i+1]);b1=Math.max(b1,r[1][i+1])}EB=[a0-45,a1+45,b0-45,b1+45]}
@@ -1660,7 +1660,7 @@ return{meshes,keys,ck:cx+','+cz,nb:BBs.length}}
 function unloadChunk(k){const c=CHK.get(k);if(!c)return;hgDirty();for(const m of c.meshes){sc.remove(m);m.geometry.dispose()}for(const q of c.keys)OCC.delete(q);for(let i=CARTS.length-1;i>=0;i--)if(CARTS[i].ck===k)CARTS.splice(i,1);for(let i=OBS.length-1;i>=0;i--)if(OBS[i].ck===k)OBS.splice(i,1);for(let i=XBB.length-1;i>=0;i--)if(XBB[i].ck===k)XBB.splice(i,1);CHK.delete(k)}
 
 let lastCk='',cq=[];
-function chunkTick(){if(!XSG.size)return;const pcx=Math.floor(S.x/CSZ),pcz=Math.floor(S.z/CSZ),key=pcx+','+pcz;if(key!==lastCk){lastCk=key;cq=[];const RR=window.BPCHKR||2;for(let a=-RR;a<=RR;a++)for(let b=-RR;b<=RR;b++){const k=(pcx+a)+','+(pcz+b);if(!CHK.has(k))cq.push([a*a+b*b,pcx+a,pcz+b,k])}cq.sort((u,v)=>u[0]-v[0]);for(const k of[...CHK.keys()]){const q=k.split(',').map(Number);if(Math.abs(q[0]-pcx)>RR+1||Math.abs(q[1]-pcz)>RR+1)unloadChunk(k)}}
+function chunkTick(){if(!XSG.size)return;const pcx=Math.floor(S.x/CSZ),pcz=Math.floor(S.z/CSZ),key=pcx+','+pcz;if(key!==lastCk){lastCk=key;cq=[];for(let a=-2;a<=2;a++)for(let b=-2;b<=2;b++){const k=(pcx+a)+','+(pcz+b);if(!CHK.has(k))cq.push([a*a+b*b,pcx+a,pcz+b,k])}cq.sort((u,v)=>u[0]-v[0]);for(const k of[...CHK.keys()]){const q=k.split(',').map(Number);if(Math.abs(q[0]-pcx)>3||Math.abs(q[1]-pcz)>3)unloadChunk(k)}}
 if(cq.length){const q=cq.shift();if(!CHK.has(q[3]))CHK.set(q[3],buildChunk(q[1],q[2]))}}
 for(let i=0;i<9;i++)chunkTick();
 initTraffic();
