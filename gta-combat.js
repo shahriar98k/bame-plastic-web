@@ -30,10 +30,14 @@ function report(w,amt,msg,force){/* crime only counts if someone can see it (wit
  const s=ps(w);let wit=force;if(!wit)for(const q of WLK){if(q===w||!q.placed||ps(q).st!=='normal')continue;if(Math.hypot(q.g.position.x-w.g.position.x,q.g.position.z-w.g.position.z)<24){wit=true;const qs=ps(q);if(qs.k!=='brave')qs.k=qs.k==='angry'?'angry':'caller';break}}
  if(!wit&&s.k!=='caller')return;setTimeout(()=>{try{if(G.started&&!G.over)crime(amt,msg,'ped')}catch(e){}},wit?1200:2500)}
 /* ---------- attacks ---------- */
-function attack(kind){if(!foot()||P.atk||P.cdA>0||P.ko>0)return;const m=M();P.atk={k:kind,t:0,hit:false,dur:kind==='kick'?.55:.4};P.cdA=P.atk.dur+.1}
-function strike(kind){const reach=kind==='kick'?1.9:1.55,dmg=kind==='kick'?24:14,fx=Math.sin(S.h),fz=-Math.cos(S.h);let best=null,bd=1e9;
+function lock(){let best=null,bd=3.4;const fx=Math.sin(S.h),fz=-Math.cos(S.h);for(const w of WLK){if(!w.placed||w.cr)continue;const s=ps(w);if(s.st==='ko'||s.st==='down')continue;const dx=w.g.position.x-S.x,dz=w.g.position.z-S.z,d=Math.hypot(dx,dz);if(d>bd||d<.01)continue;if((dx*fx+dz*fz)/d<.3)continue;bd=d;best=[dx,dz]}if(best){S.h=Math.atan2(best[0],-best[1]);return true}return false}
+function attack(kind){if(!foot()||P.ko>0)return;if(P.atk){if(P.atk.t>P.atk.dur*.5&&!P.q)P.q=kind;return}if(P.cdA>0)return;
+ const now=performance.now();P.combo=(now-(P.lastEnd||0)<700)?((P.combo||0)+1)%3:0;lock();
+ const dur=kind==='kick'?.62:(P.combo===2?.62:.46);P.atk={k:kind,t:0,hit:false,dur,i:P.combo,lx:Math.sin(S.h),lz:-Math.cos(S.h)};sfx(120,.05,.05)}
+function sfx(f,d,v){try{const A=window.__bpac||(window.__bpac=new(window.AudioContext||window.webkitAudioContext)());const o=A.createOscillator(),g=A.createGain();o.type='triangle';o.frequency.setValueAtTime(f,A.currentTime);o.frequency.exponentialRampToValueAtTime(40,A.currentTime+d*3);g.gain.setValueAtTime(v,A.currentTime);g.gain.exponentialRampToValueAtTime(.001,A.currentTime+d*3);o.connect(g);g.connect(A.destination);o.start();o.stop(A.currentTime+d*3+.02)}catch(e){}}
+function strike(kind){const cb=P.atk?P.atk.i:0,reach=kind==='kick'?2.1:1.8,dmg=kind==='kick'?26:(cb===2?24:12),big=kind==='kick'||cb===2,fx=Math.sin(S.h),fz=-Math.cos(S.h);let best=null,bd=1e9;
  for(const w of WLK){if(!w.placed||w.cr)continue;const s=ps(w);if(s.st==='ko')continue;const dx=w.g.position.x-S.x,dz=w.g.position.z-S.z,d=Math.hypot(dx,dz);if(d>reach)continue;if((dx*fx+dz*fz)/(d||1)<.35)continue;if(d<bd){bd=d;best=w}}
- if(best)hurtPed(best,dmg,S.x,S.z,kind==='kick')}
+ if(best){hurtPed(best,dmg,S.x,S.z,big);sfx(big?70:100,.08,.25);try{shake(big?.7:.4)}catch(e){}}else sfx(220,.03,.03)}
 addEventListener('keydown',e=>{if(e.target&&e.target.tagName==='INPUT'||e.repeat)return;const k=e.key.toLowerCase();if(k==='j')attack('punch');else if(k==='k')attack('kick')});
 function bindMouse(){const el=R.domElement;let dn=null;
  el.addEventListener('pointerdown',e=>{if(e.button===2){e.preventDefault();attack('kick')}else if(e.button===0)dn={x:e.clientX,y:e.clientY,t:performance.now()}});
@@ -41,12 +45,15 @@ function bindMouse(){const el=R.domElement;let dn=null;
  el.addEventListener('contextmenu',e=>e.preventDefault())}
 bindMouse();
 /* ---------- procedural arm / leg swing (added after the animation mixer) ---------- */
-function pose(){const m=M();if(!P.atk||!m||!m.B)return;const B=m.B,a=P.atk,u=Math.min(1,a.t/a.dur),s=Math.sin(Math.PI*u);const arm=B.UpperArm_R,low=B.LowerArm_R,leg=B.UpperLeg_R;
- if(a.k==='punch'){if(arm)arm.rotation.x-=s*1.9;if(low)low.rotation.x-=s*.2;if(B.Spine)B.Spine.rotation.y+=s*.25}else{if(leg)leg.rotation.x-=s*1.5;if(B.Spine)B.Spine.rotation.x-=s*.12}}
+const wv=u=>u<.25?-.35*(u/.25):u<.5?-.35+1.35*((u-.25)/.25):u<.7?1:1-(u-.7)/.3;/* wind-up, strike, hold, recover */
+function pose(){const m=M();if(!P.atk||!m||!m.B)return;const B=m.B,a=P.atk,u=Math.min(1,a.t/a.dur),w=wv(u);const rot=(b,ax,v)=>{if(b)b.rotation[ax]+=v};
+ if(a.k==='kick'){rot(B.UpperLeg_R,'x',-w*1.75);rot(B.LowerLeg_R,'x',w*.25);rot(B.Hips,'x',w*.18);rot(B.Spine,'x',w*.22);rot(B.UpperArm_L,'z',-w*.8);rot(B.UpperArm_R,'z',w*.8);return}
+ const R=a.i%2===0,UA=R?B.UpperArm_R:B.UpperArm_L,LA=R?B.LowerArm_R:B.LowerArm_L,GA=R?B.UpperArm_L:B.UpperArm_R,GL=R?B.LowerArm_L:B.LowerArm_R,H=a.i===2?1.2:1,sd=R?1:-1;
+ rot(UA,'x',-w*1.9*H);rot(LA,'x',w>0?.1*w:-.5*w);rot(GA,'x',-.9);rot(GL,'x',-1.1);rot(B.Spine,'y',sd*w*.5*H);rot(B.Chest,'y',sd*w*.35*H);rot(B.Hips,'y',-sd*w*.25);rot(B.Spine,'x',w*.12);if(a.i===2)rot(UA,'z',-sd*w*.5)}
 /* ---------- per-frame ---------- */
 const prev=window.BPBUSTCAM;let lastT=performance.now();
 window.BPBUSTCAM=function(dt){if(prev)prev(dt);dt=Math.min(dt||.016,.05);bloodTick(dt);if(P.cdA>0)P.cdA-=dt;if(P.cdH>0)P.cdH-=dt;
- if(P.atk){P.atk.t+=dt;if(!P.atk.hit&&P.atk.t>P.atk.dur*.4){P.atk.hit=true;strike(P.atk.k)}pose();if(P.atk.t>=P.atk.dur)P.atk=null}
+ if(P.atk){const u0=P.atk.t/P.atk.dur;if(u0>.15&&u0<.5&&foot()){const sp=(P.atk.k==='kick'?2.2:3)*dt,nx=S.x+P.atk.lx*sp,nz=S.z+P.atk.lz*sp;let ok=true;try{ok=!blocked(nx,nz)}catch(e){}for(const w of WLK){if(w.placed&&Math.hypot(w.g.position.x-nx,w.g.position.z-nz)<.7)ok=false}if(ok){S.x=nx;S.z=nz}}P.atk.t+=dt;if(!P.atk.hit&&P.atk.t>P.atk.dur*.4){P.atk.hit=true;strike(P.atk.k)}pose();if(P.atk.t>=P.atk.dur){P.atk=null;P.lastEnd=performance.now();P.cdA=.05;if(P.q){const q=P.q;P.q=null;attack(q)}}}
  if(!(typeof G!=='undefined'&&G.started)||G.over)return;
  const onF=foot();
  for(let i=P.list.length-1;i>=0;i--){const w=P.list[i],s=P.ped.get(w);if(!w.placed){P.ped.delete(w);P.list.splice(i,1);continue}
