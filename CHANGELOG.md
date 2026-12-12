@@ -24,6 +24,9 @@
 - Rollback: delete the two script tags in index.html. Or set ZONES to [] in kcity_cfg.js. Old boxes come back.
 # CHANGELOG (newest first)
 
+## 12 Dec 2026 - Combat: real mocap punches and reactions (gta-combat.js, models/combat-v1.json)
+**Added**: CC0 Quaternius clips retargeted to the player (jab, cross, hit chest/head, knockdown). Hand-position hit detection. Manual blend with idle. Docs in `docs-gta/`.
+**Not done**: kicks, hooks, uppercut (no clips), fists, NPC clips. **Tested**: headless Chromium only.
 ## 10 Dec 2026 - GTA-style gameplay (gta.js, gta-combat.js, gta-map.js)  [branch feature/gta]
 **Added**: B look-behind, V first person, M GPS map with road routing, punch/kick, pedestrian reactions, blood, witness crimes, enter/exit for all player vehicles. Details: `docs-gta/GTA_GAMEPLAY.md`.
 **Small edits in shared files** (announce): `game1.js` (ped-hit line), `ped2.js` (player vehicle entry), `extras.js` (prop hit), `wanted.js` (`contact`), `char.js` (`ENTK`, `cls`, `nearVeh`), `index.html`, `sw.js`.

@@ -15,6 +15,8 @@ The anon key is meant to be public. Players can only call two functions (`submit
 Scores are checked for range (0 – 100,000,000) and limited to one submit per 20 s per device, but a determined cheater can still send fake scores.
 
 ## Credits
+
+- Combat animations (jab, cross, hit reactions, knockdown): **Universal Animation Library [Standard]** by Quaternius, https://quaternius.com/packs/universalanimationlibrary.html, licence CC0 1.0. Retargeted to the player skeleton (`models/combat-v1.json`).
 - GLTFLoader.js: three.js r128 examples (MIT).
 - Car model "2027 Lamborghini Revuelto SV" by HYPR:IMPS 3D (Sketchfab), licence CC BY 4.0 — https://sketchfab.com/3d-models/2027-lamborghini-revuelto-sv-031cf08c87154c228d1eee6f9d582cca (file: models/revuelto-sv-v1.glb, optimised copy: fewer triangles, smaller textures, wheel pivots added; paint/design unchanged).
 - Car model "2014 Mercedes-Benz C 63 AMG DTM" by Ddiaz Design (Sketchfab), licence CC BY-NC-SA 4.0 (non-commercial; this modified copy is shared under the same licence) — https://sketchfab.com/3d-models/2014-mercedes-benz-c-63-amg-dtm-9657f0b80ad34a319d30a8fe085eef4f (file: models/c63-2014-dtm-v1.glb, optimised copy: fewer triangles, wheel pivots, nose to -Z; livery unchanged).
