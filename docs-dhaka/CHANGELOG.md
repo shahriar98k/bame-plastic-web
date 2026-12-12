@@ -10,3 +10,4 @@
 - 2026-12-08 account 1: shalwar kameez tried through the outfit pipeline (append_outfits.py), not shipped (looks like a polo); outfit data unchanged. Findings in HANDOFF_shalwar_garment.md.
 - 2026-12-08 account 1: 3 shalwar-kameez pedestrians (ped-pk1/pk2/pksit, rigged on the game's 20-bone layout) added to ped2.js DEFS, both maps; sw bp-v102+. Tested headless: spawn in Dhaka and Kaptai, man 1 posed OK. Not tested: walk animation in real play, phone speed, men 2 and 3 posed.
 - 2026-12-09 account 1: PC graphics pass: pcgfx.js tiers (low/med/high/ultra, F10 or ?q=), hooks in game1.js (chunk radius, quality guard), ped2.js distances, dhaka-bldg.js scaling; docs-pc/PC_GRAPHICS_AUDIT.md. High/ultra NOT verified on a real GPU.
+- 2026-12-09 account 1: effects pass (pcgfx-fx.js: srgb, csm, post/ao, env, wet) + lib/post-r128.js; Ultra enables all. Headless-tested only.

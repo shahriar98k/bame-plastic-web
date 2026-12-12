@@ -130,7 +130,7 @@ const sgv=u.v>=0?1:-1;if(Math.abs(u.v)>.3&&blk(u,nx+Math.sin(u.h)*sgv*u.L*.5,nz-
 if(dp>560){u.gone=1;return}if(u.stuck>4&&dp>60){const sp=spawnPt(u.kind==='boat'?110:50,u.kind==='boat'?260:110,u.kind==='boat');if(sp&&!W.units.concat(W.rbu).some(o=>o!==u&&dist(o.x,o.z,sp.x,sp.z)<9)){u.x=sp.x;u.z=sp.z;u.h=sp.h;u.v=0;u.stuck=0}else u.stuck=0}
 u.g.position.set(u.x,u.kind==='boat'?Math.sin(performance.now()*.002+u.x)*.05:0,u.z);u.g.rotation.y=-u.h;u.g.rotation.z=u.dis>0?Math.sin(performance.now()*.02)*.08:0}
 const RES={a:.3,b:.4,c:.45,d:.55,e:.65,f:.72,g:.72,h:.75};
-function contact(u,dt){if(u.kind==='boat'||G.over)return;u.hc-=dt;const sh=Math.sin(S.h),ch=Math.cos(S.h),hw=(typeof PV!=='undefined'&&PV.hw)||.9,ol=(typeof PV!=='undefined'&&PV.ol)||2,k=u.L*.33,uf=[Math.sin(u.h),-Math.cos(u.h)],rn=u.Wd*.5;
+function contact(u,dt){if(u.kind==='boat'||G.over)return;u.hc-=dt;if(window.BPCHAR&&BPCHAR.mode!=='veh'){/* on foot: body is a small circle; no vehicle crash, no car damage */const r=.35+(u.Wd||1.8)*.5,L=(u.L||4)*.5,uf0=[Math.sin(u.h),-Math.cos(u.h)];for(const q of[-L*.6,0,L*.6]){const dx=S.x-(u.x+uf0[0]*q),dz=S.z-(u.z+uf0[1]*q),d=Math.hypot(dx,dz);if(d<r){const k=(r-d)/(d||1),qx=S.x+dx*k,qz=S.z+dz*k;if(!blocked(qx,qz)){S.x=qx;S.z=qz}}}return}const sh=Math.sin(S.h),ch=Math.cos(S.h),hw=(typeof PV!=='undefined'&&PV.hw)||.9,ol=(typeof PV!=='undefined'&&PV.ol)||2,k=u.L*.33,uf=[Math.sin(u.h),-Math.cos(u.h)],rn=u.Wd*.5;
 if(dist(u.x,u.z,S.x,S.z)>ol+u.L*.5+hw+rn+1)return;
 let best=null;for(const o of[-ol,-ol/2,0,ol/2,ol]){const px=S.x+sh*o,pz=S.z-ch*o;for(const q of[-k,0,k]){const dx=px-(u.x+uf[0]*q),dz=pz-(u.z+uf[1]*q),d=Math.hypot(dx,dz),pen=hw+.05+rn-d;if(pen>0&&(!best||pen>best.pen))best={pen,nx:dx/(d||1),nz:dz/(d||1)}}}
 if(!best)return;

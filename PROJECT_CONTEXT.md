@@ -66,6 +66,8 @@ char.js (playable human, `window.BPCHAR`; 'man' and 'monk') | wanted.js damage.j
 - Car: brake numbers only (no image reviewed during motion).
 - bus and rksa tried with the car-class pose and REVERTED: bus driver floats with hanging legs; rksa is a pedal rickshaw and got a car seat + wheel. They keep the game's built-in rider. They need dedicated rider configs (bus seat height from floor, rksa saddle + pedalling + handlebar). cycle/mtb/boat not touched.
 - Not verified: phone/Android, performance, entry/exit animation, first-person camera, other car models.
+## GTA-style gameplay (added 2026-12-10)
+- `gta.js` (on-foot is not a vehicle, B/V cameras), `gta-combat.js` (punch/kick, ped reactions, blood), `gta-map.js` (M map + GPS). See `docs-gta/GTA_GAMEPLAY.md`. M key = map (music button only).
 
 
 ## Police infrastructure (police.js) — added

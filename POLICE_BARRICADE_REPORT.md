@@ -40,7 +40,7 @@ Also tested: barricade moved from Motijheel to Mirpur changes its name to Mirpur
 - Level 3+ units (sedan, patrol, armoured) and the roadblock cars still spawn as before; they are not tied to stations.
 
 ## Known issues / not tested
-- Occasionally a roadblock on an awkward road spawns with cars/spikes but no barricades (all segments `blocked`).
+- A roadblock can spawn with cars/spikes but no barricades if every segment is `blocked` (e.g. leftovers of a previous roadblock on the same road). In the final merged-tree test (Dhaka and Kaptai, stars 1-5, cleaning up between levels) every level got barricades with the right thana name; the empty cases seen earlier came from test runs that did not clear the previous roadblock.
 - A closed full-width barricade wall is a dead end for police units (they stop and keep retrying). Real roadblocks keep the 3.8 m opening.
 - Not tested: pedestrians actually walking into a barricade, traffic (civilian) vehicles at a barricade, driving at an angle/high speed through the opening, mobile.
 - Sandbox harness caveat: units are removed when the wanted level decays, so tests pinned `W.stars`.

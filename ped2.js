@@ -7,7 +7,7 @@
 (function(){
 if(window.__PED2||typeof THREE==='undefined'||!THREE.GLTFLoader||typeof WLK==='undefined')return;window.__PED2=1;
 const K=!!window.KMODE,rnd=Math.random,PI=Math.PI,TAU=PI*2,cl=(v,a,b)=>v<a?a:v>b?b:v;
-const PQ=(window.BPQ&&BPQ.ped)||1,NEAR2=85*85*PQ*PQ,FARSIM2=150*150*PQ*PQ,LOD1_2=34*34*PQ*PQ,HIDE2=118*118*PQ*PQ,LOWMEM=((navigator.deviceMemory||4)<=3);
+const NEAR2=85*85,FARSIM2=150*150,LOD1_2=34*34,HIDE2=118*118,LOWMEM=((navigator.deviceMemory||4)<=3);
 const CFG=K?{pool:WLK.length,idle:.035,cross:.012,edge:.55,hurry:.002,spd:[.8,1.3],turn:.003}:{pool:WLK.length,idle:.02,cross:.03,edge:.3,hurry:.004,spd:[.95,1.5],turn:.004};
 const EV={escape:0,cross:0,wait:0,dodge:0,turn:0,idle:0,junction:0,stuck:0,hurry:0,stepback:0,vehPush:0,respawn:0};
 const Qn=()=>new THREE.Quaternion(),Vn=()=>new THREE.Vector3(),AX=Vn().set(1,0,0),AY=Vn().set(0,1,0),AZ=Vn().set(0,0,1);
@@ -238,7 +238,7 @@ function vehicles(dt){VL.length=0;const VT=VT_(),dm=95*95;
   let vx=0,vz=0;if(v._t&&dt>0){vx=(x-v._x)/dt;vz=(z-v._z)/dt;if(vx*vx+vz*vz>900)vx=vz=0}v._x=x;v._z=z;v._t=1;
   const sp=Math.hypot(vx,vz),hx=Math.sin(v.hd),hz=-Math.cos(v.hd),t=VT[v.type]||{l:4,w:1.8};
   VL.push({x,z,fx:hx,fz:hz,hl:Math.max(.5,t.l/2),hw:Math.max(.4,t.w/2),sp,mx:sp>.5?vx/sp:hx,mz:sp>.5?vz/sp:hz,pl:0})}
- {const vf=S.vf||0,sp=Math.abs(vf),sg=vf<0?-1:1,fx=Math.sin(S.h)*sg,fz=-Math.cos(S.h)*sg;VL.push({x:S.x,z:S.z,fx:Math.sin(S.h),fz:-Math.cos(S.h),hl:PV.ol,hw:PV.hw,sp,mx:fx,mz:fz,pl:1})}
+ if(!(window.BPCHAR&&BPCHAR.mode!=='veh')){const vf=S.vf||0,sp=Math.abs(vf),sg=vf<0?-1:1,fx=Math.sin(S.h)*sg,fz=-Math.cos(S.h)*sg;VL.push({x:S.x,z:S.z,fx:Math.sin(S.h),fz:-Math.cos(S.h),hl:PV.ol,hw:PV.hw,sp,mx:fx,mz:fz,pl:1})}
  try{const us=window.BPW&&BPW.W&&BPW.W.units;if(us)for(const u of us){if(u.kind==='boat'||u.wrk)continue;const dx=u.x-S.x,dz=u.z-S.z;if(dx*dx+dz*dz>dm)continue;VL.push({x:u.x,z:u.z,fx:Math.sin(u.h),fz:-Math.cos(u.h),hl:(u.L||4)/2,hw:(u.Wd||1.8)/2,sp:Math.abs(u.v||0),mx:Math.sin(u.h),mz:-Math.cos(u.h),pl:0})}}catch(e){}}
 function nearVeh(x,z,r){for(const v of VEH){if(!v.placed)continue;const t=VT_()[v.type],h=t?t.l/2:2.5;if(Math.abs(v.px-x)<h+r&&Math.abs(v.pz-z)<h+r)return true}return false}
 function nearPed(x,z,r,self){for(const q of WLK){if(q===self||!q.placed)continue;const p=q.g.position;if(Math.abs(p.x-x)<r&&Math.abs(p.z-z)<r)return true}return false}

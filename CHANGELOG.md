@@ -1,11 +1,11 @@
 # CHANGELOG
 
-## Police stations, thana jurisdiction, barricades (not yet pushed when written)
+## Police stations, thana jurisdiction, barricades (merged into main on top of the GTA/combat work; cache bp-v118)
 - New: police.js, 5 models/police-*.glb, POLICE_*.md reports. Changed: wanted.js (barricades, roadblock from 1 star, thana in toast), index.html (script tag), sw.js (cache bp-v107 + files).
 - Dhaka: 39 thana stations; Kaptai: Kaptai Thana only. Jurisdiction = nearest of 50 DMP thana centres (approximate).
 - Station vehicles: parked level-1/2 pickups at each station; level-1/2 response units are dispatched from the nearest station gate (90-520 m from the player). Parking bays moved clear of the entrance path.
 - Tested: car stops at barricade wall, passes through the opening, police unit blocked by wall / passes the opening, ped collision function, dispatch on both maps.
-- Known: thana lat/lon from memory (approximate); no building for Airport, Dakshin Khan, Khilkhet, Uttar Khan, Vatara, Cantonment, Kafrul; occasional roadblock without barricades; physical car collision, police AI around barricades, police-vehicle/station link untested; desktop headless only.
+- Known: thana lat/lon from memory (approximate); no building for Airport, Dakshin Khan, Khilkhet, Uttar Khan, Vatara, Cantonment, Kafrul; a roadblock can have no barricades when its spots are blocked; physical car collision, police AI around barricades, police-vehicle/station link untested; desktop headless only.
 
 ## Kaptai transformation, pilot (branch feature/kaptai-account-1, local only)
 - Added kcity_cfg.js (before game1.js) and kcity.js (after GLTFLoader.js). They put new GLB buildings in Brick Field.
@@ -31,6 +31,13 @@
 - Rollback: delete the two script tags in index.html. Or set ZONES to [] in kcity_cfg.js. Old boxes come back.
 # CHANGELOG (newest first)
 
+## 12 Dec 2026 - Combat: real mocap punches and reactions (gta-combat.js, models/combat-v1.json)
+**Added**: CC0 Quaternius clips retargeted to the player (jab, cross, hit chest/head, knockdown). Hand-position hit detection. Manual blend with idle. Docs in `docs-gta/`.
+**Not done**: kicks, hooks, uppercut (no clips), fists, NPC clips. **Tested**: headless Chromium only.
+## 10 Dec 2026 - GTA-style gameplay (gta.js, gta-combat.js, gta-map.js)  [branch feature/gta]
+**Added**: B look-behind, V first person, M GPS map with road routing, punch/kick, pedestrian reactions, blood, witness crimes, enter/exit for all player vehicles. Details: `docs-gta/GTA_GAMEPLAY.md`.
+**Small edits in shared files** (announce): `game1.js` (ped-hit line), `ped2.js` (player vehicle entry), `extras.js` (prop hit), `wanted.js` (`contact`), `char.js` (`ENTK`, `cls`, `nearVeh`), `index.html`, `sw.js`.
+**Tested**: headless Chromium only. Android and phone speed not tested.
 ## 8 Dec 2026 - Schools (schools.js)  [one session]
 **Added**: `schools.js` (+ script tag, sw.js bp-v100), `models/school-*` (4 designs, each with a low-detail file). 3 Kaptai schools (PDB High School, Kaptai High School, Shishu Niketon) + 44 Dhaka schools. Docs: SCHOOL_PLACEMENT_REPORT.md, docs-kaptai/*, docs-dhaka/*.
 **Not changed**: `game1.js`, roads, metro, mosques, protected landmarks.

@@ -23,7 +23,8 @@ const M={mode:'veh',rig:null,mix:null,A:{},cur:null,ready:false,speed:0,vy:0,air
 const Q1=new THREE.Quaternion(),Q2=new THREE.Quaternion(),Q3=new THREE.Quaternion(),Va=new THREE.Vector3(),Vb=new THREE.Vector3(),Vc=new THREE.Vector3(),Vd=new THREE.Vector3(),Ve=new THREE.Vector3();
 const sm=t=>{t=Math.min(1,Math.max(0,t));return t*t*(3-2*t)};
 const key=()=>{const c=PCFG[PKIND];return(c&&c.models&&c.models[PVAR])||PKIND};
-const cls=()=>{const k=PV&&PV.kind;return k==='bike'?'bike':(k==='car'||k==='cng')?'car':null};
+const ENTK={car:1,cng:1,bike:1,cycle:1,mtb:1,rksa:1,bus:1,boat:1,truck:1};
+const cls=()=>{const k=PV&&PV.kind;return(k==='bike'||k==='cycle'||k==='mtb'||k==='rksa')?'bike':(k==='car'||k==='cng'||k==='bus'||k==='boat'||k==='truck')?'car':null};
 /* ---------- লোড ---------- */
 function buildChar(g){const rig=new THREE.Group(),mod=g.scene;mod.position.y=.5;rig.add(mod);rig.scale.setScalar(HS);
  mod.traverse(o=>{if(o.isSkinnedMesh||o.isMesh){o.frustumCulled=false;o.castShadow=true;o.receiveShadow=false;o.userData.own=1;const m=o.material;if(m){if(m.map){m.map.encoding=THREE.LinearEncoding;m.map.anisotropy=4;m.map.needsUpdate=true}m.roughness=.82;m.metalness=0;if(typeof ENV!=='undefined'){m.envMap=ENV;m.envMapIntensity=.35;if(typeof ENVM!=='undefined')ENVM.push(m)}m.needsUpdate=true}}});
@@ -119,7 +120,7 @@ function applyVehIK(w,dt){dt=dt||.016;const si=M.seat,B=M.B;if(!si||!B.Hips||w<=
 /* ---------- হেঁটে চলা ---------- */
 function blocked(x,z){const r=.3;for(const p of[[0,0],[r,0],[-r,0],[0,r],[0,-r]])if(hit(x+p[0],z+p[1]))return true;
  for(const p of M.parked){const c=Math.cos(p.h),s=Math.sin(p.h),dx=x-p.x,dz=z-p.z,lx=dx*c+dz*s,lz=-dx*s+dz*c;if(Math.abs(lx)<p.cfg.hw+.2&&Math.abs(lz)<p.cfg.ol+.1)return true}return false}
-function nearVeh(){let b=null,bd=3.2;for(const p of M.parked){if(!(p.cfg.kind==='car'||p.cfg.kind==='cng'||p.cfg.kind==='bike'))continue;const c=Math.cos(p.h),s=Math.sin(p.h),dx=S.x-p.x,dz=S.z-p.z,lx=dx*c+dz*s,lz=-dx*s+dz*c,ex=Math.max(0,Math.abs(lx)-p.cfg.hw),ez=Math.max(0,Math.abs(lz)-p.cfg.ol),d=Math.hypot(ex,ez);if(d<bd){bd=d;b=p}}return b}
+function nearVeh(){let b=null,bd=3.2;for(const p of M.parked){if(!ENTK[p.cfg.kind])continue;const c=Math.cos(p.h),s=Math.sin(p.h),dx=S.x-p.x,dz=S.z-p.z,lx=dx*c+dz*s,lz=-dx*s+dz*c,ex=Math.max(0,Math.abs(lx)-p.cfg.hw),ez=Math.max(0,Math.abs(lz)-p.cfg.ol),d=Math.hypot(ex,ez);if(d<bd){bd=d;b=p}}return b}
 function footTick(dt){const L=inp.L?1:0,R=inp.R?1:0,fw=inp.G?1:0,bk=inp.V?1:0,run=inp.P?1:0;
  const ix=R-L,iy=fw-bk,has=(ix!==0||iy!==0),air=M.air,mv=Math.abs(M.speed);
  /* ক্যামেরার সাপেক্ষে ইচ্ছা-দিক: চরিত্র ধীরে সেদিকে ঘুরে হাঁটে (আগে তীর চাপলে সরাসরি ঘুরত, ▼ উল্টো হাঁটত) */
