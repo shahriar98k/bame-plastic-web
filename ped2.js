@@ -238,7 +238,7 @@ function vehicles(dt){VL.length=0;const VT=VT_(),dm=95*95;
   let vx=0,vz=0;if(v._t&&dt>0){vx=(x-v._x)/dt;vz=(z-v._z)/dt;if(vx*vx+vz*vz>900)vx=vz=0}v._x=x;v._z=z;v._t=1;
   const sp=Math.hypot(vx,vz),hx=Math.sin(v.hd),hz=-Math.cos(v.hd),t=VT[v.type]||{l:4,w:1.8};
   VL.push({x,z,fx:hx,fz:hz,hl:Math.max(.5,t.l/2),hw:Math.max(.4,t.w/2),sp,mx:sp>.5?vx/sp:hx,mz:sp>.5?vz/sp:hz,pl:0})}
- {const vf=S.vf||0,sp=Math.abs(vf),sg=vf<0?-1:1,fx=Math.sin(S.h)*sg,fz=-Math.cos(S.h)*sg;VL.push({x:S.x,z:S.z,fx:Math.sin(S.h),fz:-Math.cos(S.h),hl:PV.ol,hw:PV.hw,sp,mx:fx,mz:fz,pl:1})}
+ if(!(window.BPCHAR&&BPCHAR.mode!=='veh')){const vf=S.vf||0,sp=Math.abs(vf),sg=vf<0?-1:1,fx=Math.sin(S.h)*sg,fz=-Math.cos(S.h)*sg;VL.push({x:S.x,z:S.z,fx:Math.sin(S.h),fz:-Math.cos(S.h),hl:PV.ol,hw:PV.hw,sp,mx:fx,mz:fz,pl:1})}
  try{const us=window.BPW&&BPW.W&&BPW.W.units;if(us)for(const u of us){if(u.kind==='boat'||u.wrk)continue;const dx=u.x-S.x,dz=u.z-S.z;if(dx*dx+dz*dz>dm)continue;VL.push({x:u.x,z:u.z,fx:Math.sin(u.h),fz:-Math.cos(u.h),hl:(u.L||4)/2,hw:(u.Wd||1.8)/2,sp:Math.abs(u.v||0),mx:Math.sin(u.h),mz:-Math.cos(u.h),pl:0})}}catch(e){}}
 function nearVeh(x,z,r){for(const v of VEH){if(!v.placed)continue;const t=VT_()[v.type],h=t?t.l/2:2.5;if(Math.abs(v.px-x)<h+r&&Math.abs(v.pz-z)<h+r)return true}return false}
 function nearPed(x,z,r,self){for(const q of WLK){if(q===self||!q.placed)continue;const p=q.g.position;if(Math.abs(p.x-x)<r&&Math.abs(p.z-z)<r)return true}return false}

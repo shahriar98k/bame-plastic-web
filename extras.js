@@ -78,7 +78,7 @@ if(it.kind==='tyre'){const f=g.userData.flame;if(f){f.scale.y=.8+Math.sin(X.t*18
 if(!it.run&&it.R&&d<it.R&&(it.away||it.march))it.run=1;
 if(it.run&&it.kind==='ped'){if(!it.away){const sg=it.sgn||1,p=g.position,nx=-e.uz,nz=e.ux;it.away={x:p.x+nx*sg*7,z:p.z+nz*sg*7}}const dx=it.away.x-g.position.x,dz=it.away.z-g.position.z,dd=Math.hypot(dx,dz);if(dd>.6){g.position.x+=dx/dd*4*dt;g.position.z+=dz/dd*4*dt;g.rotation.y=Math.atan2(dx,dz);it.ph+=dt*9;V6.animH(g,it.ph,1)}else{V6.animH(g,0,0)}}
 else if(it.march&&it.kind==='ped'){g.position.x+=it.march.x*1.0*dt;g.position.z+=it.march.z*1.0*dt;it.ph+=dt*6;V6.animH(g,it.ph,1)}
-if(Math.abs(S.vf)>.8){const dx=g.position.x-S.x,dz=g.position.z-S.z,lat=dx*Math.cos(S.h)+dz*Math.sin(S.h),lon=dx*Math.sin(S.h)-dz*Math.cos(S.h);if(Math.abs(lat)<PV.hw+it.r&&Math.abs(lon)<PV.ol+it.r+.1)hitIt(it,e)}}
+if(Math.abs(S.vf)>.8&&!(window.BPCHAR&&BPCHAR.mode!=='veh')){const dx=g.position.x-S.x,dz=g.position.z-S.z,lat=dx*Math.cos(S.h)+dz*Math.sin(S.h),lon=dx*Math.sin(S.h)-dz*Math.cos(S.h);if(Math.abs(lat)<PV.hw+it.r&&Math.abs(lon)<PV.ol+it.r+.1)hitIt(it,e)}}
 function evTick(dt){if(!X.ev){X.evCd-=dt;if(X.evCd<=0)spawnEv();return}const e=X.ev;e.age+=dt;let d=dist(S.x,S.z,e.cx,e.cz);if(e.age>e.ttl||d>950){clearEv();X.evCd=rnd(60,110);return}
 if(e.its[0]){e.cx=e.its[0].g.position.x;e.cz=e.its[0].g.position.z}
 if(!e.ux){const p=e.its[0];e.ux=Math.sin(p.g.rotation.y);e.uz=Math.cos(p.g.rotation.y)}

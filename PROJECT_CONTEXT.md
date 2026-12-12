@@ -54,3 +54,28 @@ char.js (playable human, `window.BPCHAR`; 'man' and 'monk') | wanted.js damage.j
 - Dhaka school names are generic (area + school), not real names.
 - Global name KST is taken by the game; our street module uses window.KSTREET. KROADS.fix(D) runs before the road mesh (game1.js). Debug: localStorage bp_nokst=1 turns kstreet off.
 - Trees: never on roads (edge distance > 4.2 m), Kaptai only. Shahriar wants a lot of trees (greenery). Old ball-on-stick trees and palms are off.
+
+## [driving-poses] 2026-12-10 — ড্রাইভিং পোজ (char.js)
+- মূল কারণ: গাড়ি ও CNG-র মডেলে স্টিয়ারিং-হুইল/হ্যান্ডেল মেশ নেই, তাই হাত শূন্যে ভাসত। `ensureCtl()` দিয়ে নিজস্ব হুইল (গাড়ি) ও হ্যান্ডেল (CNG) বসানো; স্টিয়ারিংয়ের সঙ্গে ঘোরে।
+- CNG এখন আলাদা `hb` পোজ পায় (হ্যান্ডেলে দুই হাত), গাড়ির হুইল-পোজ নয়।
+- গতিশীল: ব্রেক/ত্বরণে ধড়ের ঝোঁক, গতিতে মাথা ঘোরা ও ঝাঁকি, বাইকে মোড়ে শরীর কাত ও গতিতে সামনে ঝোঁকা।
+- যাচাই (সফটওয়্যার WebGL, হেডলেস Chromium): ঢাকা ও কাপ্তাই — car/cng-এ স্টিয়ারিং -1/0/+1 এ হাত নিয়ন্ত্রণের ২–৪ সেমির মধ্যে। car, bike, cng ছবিতে দেখা।
+- যাচাই হয়নি: ফোন/Android, গতি; ব্রেক/ত্বরণের ঝোঁক চোখে দেখা হয়নি; বাইকের গ্রিপ ক্লোজআপ; bus/rksa/cycle/mtb/boat; ওঠা-নামার অ্যানিমেশন; টাচ-কন্ট্রোলে হুইলের আকার।
+- sw.js ক্যাশ bp-v104। কোনো নতুন ফাইল যোগ হয়নি।
+
+### Round 2 — 2026-12-10
+- Bike: brake and turn driven by simulated input; torso leans forward on braking (acS -4.35, Spine.x 0.27), counter-roll on turns. Screenshot of braking checked by eye: hands on grips, foot on peg.
+- Car: brake numbers only (no image reviewed during motion).
+- bus and rksa tried with the car-class pose and REVERTED: bus driver floats with hanging legs; rksa is a pedal rickshaw and got a car seat + wheel. They keep the game's built-in rider. They need dedicated rider configs (bus seat height from floor, rksa saddle + pedalling + handlebar). cycle/mtb/boat not touched.
+- Not verified: phone/Android, performance, entry/exit animation, first-person camera, other car models.
+## GTA-style gameplay (added 2026-12-10)
+- `gta.js` (on-foot is not a vehicle, B/V cameras), `gta-combat.js` (punch/kick, ped reactions, blood), `gta-map.js` (M map + GPS). See `docs-gta/GTA_GAMEPLAY.md`. M key = map (music button only).
+
+
+## Police infrastructure (police.js) — added
+- `police.js` (after schools.js in index.html): Dhaka 39 thana compounds (`ST_D`), Kaptai 1 (`ST_K`), jurisdiction table `JUR` (50 DMP thanas), barricade factory. Global `BPPOL`: `thanaAt(x,z)`, `barricade(kind,x,z,theta,solid)`, `barricadeSet`, `barricadeDispose`, `list()`, `stationOf(id)`, `nearestStation`, `ready()`.
+- Stations are added once a road exists in front of the gate (Dhaka roads load in packs; retry every 2 s). Models load lazily by distance; furniture is one merged mesh per station.
+- `wanted.js roadblock()`: barricades in front of cars, roadblock from 1 star. Details in POLICE_BARRICADE_REPORT.md. game1.js untouched.
+- Data/limits: see POLICE_JURISDICTION_REPORT.md (approximate, Voronoi), POLICE_STATION_PLACEMENT_REPORT.md.
+- Debug: `BPPOL.dbg.log`, `BPPOL.ld` (GLB load state), `BPPOL.inst`, `BPPOL.bars`.
+- Station vehicles: `BPPOL.dispatch(px,pz,kind)` (called from `wanted.js spawn()` for kinds a/b) and parked pickups per station (`BPW.mkUnit` is exported for this). Details in POLICE_BARRICADE_REPORT.md.

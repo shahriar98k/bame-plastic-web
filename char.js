@@ -23,7 +23,8 @@ const M={mode:'veh',rig:null,mix:null,A:{},cur:null,ready:false,speed:0,vy:0,air
 const Q1=new THREE.Quaternion(),Q2=new THREE.Quaternion(),Q3=new THREE.Quaternion(),Va=new THREE.Vector3(),Vb=new THREE.Vector3(),Vc=new THREE.Vector3(),Vd=new THREE.Vector3(),Ve=new THREE.Vector3();
 const sm=t=>{t=Math.min(1,Math.max(0,t));return t*t*(3-2*t)};
 const key=()=>{const c=PCFG[PKIND];return(c&&c.models&&c.models[PVAR])||PKIND};
-const cls=()=>{const k=PV&&PV.kind;return k==='bike'?'bike':(k==='car'||k==='cng')?'car':null};
+const ENTK={car:1,cng:1,bike:1,cycle:1,mtb:1,rksa:1,bus:1,boat:1,truck:1};
+const cls=()=>{const k=PV&&PV.kind;return(k==='bike'||k==='cycle'||k==='mtb'||k==='rksa')?'bike':(k==='car'||k==='cng'||k==='bus'||k==='boat'||k==='truck')?'car':null};
 /* ---------- লোড ---------- */
 function buildChar(g){const rig=new THREE.Group(),mod=g.scene;mod.position.y=.5;rig.add(mod);rig.scale.setScalar(HS);
  mod.traverse(o=>{if(o.isSkinnedMesh||o.isMesh){o.frustumCulled=false;o.castShadow=true;o.receiveShadow=false;o.userData.own=1;const m=o.material;if(m){if(m.map){m.map.encoding=THREE.LinearEncoding;m.map.anisotropy=4;m.map.needsUpdate=true}m.roughness=.82;m.metalness=0;if(typeof ENV!=='undefined'){m.envMap=ENV;m.envMapIntensity=.35;if(typeof ENVM!=='undefined')ENVM.push(m)}m.needsUpdate=true}}});
@@ -51,7 +52,7 @@ function seatInfo(){const c=cls();if(!c)return null;
  if(c==='bike'){const P=BIKEP[PKIND]||BIKEP[key()]||BIKE0,s=HS;return{c:'bike',s,ss:1,hip:[0,P.hipY,P.hipZ],P,side:-1,door:[-(PV.hw+.55),0,P.hipZ+.05],clip:'sit_bike',enter:'mount_bike',gl:[-P.gx,P.gy,P.gz],gr:[P.gx,P.gy,P.gz],feet:P.feet}}
  const cab=PV.cab||[0,1.2,.3],ss=Math.min(1,Math.max(.78,(cab[1]-.22)/.9)),s=HS*ss,hy=Math.max(.2,cab[1]-.775*ss),hz=cab[2]+.1,hx=cab[0],side=hx>0?1:-1,W=WHEEL[key()];
  const wc=W?W.c:[hx,hy+.32*ss,hz-.46*ss];
- return{c:'car',s,ss,hip:[hx,hy,hz],side,door:[hx+side*(PV.hw+.5),0,hz],clip:'sit_car',enter:'enter_car',wc,wr:W?W.r:.17,
+ return{c:'car',hb:PV.kind==='cng'?1:0,s,ss,hip:[hx,hy,hz],side,door:[hx+side*(PV.hw+.5),0,hz],clip:'sit_car',enter:'enter_car',wc,wr:W?W.r:.17,
   feet:[[hx-.1,.12,hz-.56*ss],[hx+.1,.1,hz-.58*ss]]}}
 function seatPos(si){return Va.set(si.hip[0],si.hip[1]-HIPH*si.s,si.hip[2])}
 function hideBuiltInRider(o){/* গাড়ি/বাইকের মডেলে বসানো পুরনো রাইডার (V6.mkHuman) লুকানো — আমাদের চরিত্র বসবে */
@@ -59,9 +60,17 @@ function hideBuiltInRider(o){/* গাড়ি/বাইকের মডেল�
  if(o.userData.rdr&&o.userData.rdr.parent&&hid.indexOf(o.userData.rdr)<0)hid.push(o.userData.rdr);
  if(o.userData.cyc&&o.userData.cyc.h)hid.push(o.userData.cyc.h);
  hid.forEach(c=>{c.visible=false;c.userData.chOff=1})}
+/* গাড়ির মডেলে স্টিয়ারিং-হুইল/CNG-র হ্যান্ডেল নেই (যাচাই করা) — হাত যাতে শূন্যে না ভাসে তাই নিজস্ব হুইল/হ্যান্ডেল বসানো, স্টিয়ারিংয়ের সঙ্গে ঘোরে */
+const WN=new THREE.Vector3(0,.4,.92).normalize();
+function ensureCtl(si){if(!si||si.c!=='car'||!bus||bus.userData.ctl)return;const mt=new THREE.MeshStandardMaterial({color:0x1b1b1b,roughness:.7,metalness:.1}),g=new THREE.Group(),inn=new THREE.Group(),r=si.wr*si.ss,wc=si.wc;g.add(inn);
+ if(si.hb){const bar=new THREE.Mesh(new THREE.CylinderGeometry(.018,.018,.56,8),mt);bar.rotation.z=Math.PI/2;inn.add(bar);const st=new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,.3,8),mt);st.position.y=-.15;inn.add(st);g.position.set(wc[0],wc[1],wc[2])}
+ else{const u=new THREE.Vector3(1,0,0),v=new THREE.Vector3().crossVectors(WN,u);g.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(u,v,WN));g.position.set(wc[0],wc[1],wc[2]);
+  inn.add(new THREE.Mesh(new THREE.TorusGeometry(r,.016,6,20),mt));const hub=new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,.03,10),mt);hub.rotation.x=Math.PI/2;inn.add(hub);
+  for(const a of[0,Math.PI*2/3,Math.PI*4/3]){const sp=new THREE.Mesh(new THREE.BoxGeometry(r,.014,.012),mt);sp.position.set(Math.cos(a)*r/2,Math.sin(a)*r/2,0);sp.rotation.z=a;inn.add(sp)}}
+ bus.add(g);bus.userData.ctl={g,inn,hb:si.hb}}
 function attachIfDriving(){if(!M.ready)return;if(M.mode!=='veh')return;const si=seatInfo();M.seat=si;
  if(!si||!bus){M.rig.visible=false;if(M.rig.parent)M.rig.parent.remove(M.rig);return}
- hideBuiltInRider(bus);bus.add(M.rig);M.rig.visible=true;M.rig.rotation.set(0,Math.PI,0);M.rig.scale.setScalar(si.s);seatPos(si);M.rig.position.copy(Va);
+ hideBuiltInRider(bus);ensureCtl(si);bus.add(M.rig);M.rig.visible=true;M.rig.rotation.set(0,Math.PI,0);M.rig.scale.setScalar(si.s);seatPos(si);M.rig.position.copy(Va);
  play(si.clip,{fade:.01});M.state='sit';M.ikw=1}
 /* ---------- দুই-হাড় IK (বিশ্ব-স্থানাঙ্কে) ---------- */
 function rotBone(b,from,to,w){Q1.setFromUnitVectors(from,to);b.getWorldQuaternion(Q2);Q2.premultiply(Q1);b.parent.getWorldQuaternion(Q3);Q3.invert();Q2.premultiply(Q3);if(w<1)b.quaternion.slerp(Q2,w);else b.quaternion.copy(Q2);b.updateMatrixWorld(true)}
@@ -75,16 +84,21 @@ function ik(a,b,c,tg,pole,w,off){if(w<=.001)return;a.updateMatrixWorld(true);con
  rotBone(b,pc2.sub(pb2).normalize(),tp.clone().sub(pb2).normalize(),w)}
 function L2W(v){return bus.localToWorld(new THREE.Vector3(v[0],v[1],v[2]))}
 function keepQ(bs){if(!M.undo)M.undo=[];for(const b of bs){if(b&&!M.undo.some(e=>e[0]===b))M.undo.push([b,b.quaternion.clone()])}}
-function applyVehIK(w){const si=M.seat,B=M.B;if(!si||!B.Hips||w<=0)return;bus.updateMatrixWorld(true);M.rig.updateMatrixWorld(true);
+function applyVehIK(w,dt){dt=dt||.016;const si=M.seat,B=M.B;if(!si||!B.Hips||w<=0)return;bus.updateMatrixWorld(true);M.rig.updateMatrixWorld(true);
  const fw=bus.localToWorld(new THREE.Vector3(0,0,-1)).sub(bus.getWorldPosition(new THREE.Vector3())).normalize();
  const st0=(typeof S!=='undefined'?S.st:0)||0;M.stS=(M.stS||0)+(st0-(M.stS||0))*.25;const st=M.stS;keepQ([B.Spine,B.Chest,B.Neck,B.Head,B.Shoulder_L,B.Shoulder_R]);/* স্টিয়ারিং মসৃণ */
  const bike=si.c==='bike';
- if(bike){const lean=si.P.lean-.62;B.Spine.rotation.x+=lean*.55;B.Chest.rotation.x+=lean*.45;B.Chest.rotation.z=-st*.06;B.Head.rotation.z=st*.05;B.Head.rotation.x-=lean*.4;B.Chest.rotation.y=-st*.1}
+ const vf=(typeof S!=='undefined'?S.vf:0)||0,ac=(vf-(M._vf===undefined?vf:M._vf))/dt;M._vf=vf;M.acS=(M.acS||0)+(Math.max(-30,Math.min(30,ac))-(M.acS||0))*Math.min(1,dt*5);M.tt=(M.tt||0)+dt;
+ const pit=Math.max(-.14,Math.min(.14,-M.acS*.008)),spd=Math.min(1,Math.abs(vf)/20),tt=M.tt;/* ব্রেকে সামনে ঝোঁকা, ত্বরণে পিছনে; গতিতে মাথা ঘোরা ও সামান্য ঝাঁকি */
+ B.Spine.rotation.x+=pit*.5;B.Chest.rotation.x+=pit*.5;B.Head.rotation.x+=-pit*.6+Math.sin(tt*9)*.01*spd;B.Head.rotation.y+=Math.sin(tt*.55)*.05*spd;B.Chest.rotation.x+=Math.sin(tt*1.6)*.006;
+ const ct=bus.userData.ctl;if(ct){const sa=ct.hb?-st*.5:-st*2.3;if(ct.hb)ct.inn.rotation.y=sa;else ct.inn.rotation.z=sa}
+ if(bike){B.Spine.rotation.z-=st*spd*.1;B.Chest.rotation.z-=st*spd*.08;B.Spine.rotation.x+=spd*.06+pit*.3;const lean=si.P.lean-.62;B.Spine.rotation.x+=lean*.55;B.Chest.rotation.x+=lean*.45;B.Chest.rotation.z=-st*.06;B.Head.rotation.z=st*.05;B.Head.rotation.x-=lean*.4;B.Chest.rotation.y=-st*.1}
  else{B.Chest.rotation.y=-st*.12;B.Head.rotation.y=-st*.18}
  B.Hips.updateMatrixWorld(true);
  /* হাতের লক্ষ্য: বাইকে হ্যান্ডেল ঘোরে (স্টেম থেকে), গাড়িতে হুইল */
  let gl,gr;
  if(bike){const th=-st*.42,c=Math.cos(th),sn=Math.sin(th),zs=si.gl[2]-.12,rt=v=>{const dx=v[0],dz=v[2]-zs;return[dx*c+dz*sn,v[1],-dx*sn+dz*c+zs]};gl=L2W(rt(si.gl));gr=L2W(rt(si.gr))}
+ else if(si.hb){const wc=si.wc,th=-st*.5,c=Math.cos(th),sn=Math.sin(th),hp=dx=>bus.localToWorld(new THREE.Vector3(wc[0]+dx*c,wc[1],wc[2]-dx*sn));gl=hp(-.27);gr=hp(.27)}
  else{const wc=si.wc,n=new THREE.Vector3(0,.4,.92).normalize(),u=new THREE.Vector3(1,0,0),v=new THREE.Vector3().crossVectors(n,u),ang=-st*2.3;
   const hp=a=>{const p=new THREE.Vector3(wc[0],wc[1],wc[2]).addScaledVector(u,Math.cos(a)*si.wr*si.ss*1.0).addScaledVector(v,Math.sin(a)*si.wr*si.ss);return bus.localToWorld(p)};
   gl=hp(Math.PI+ang+.18);gr=hp(ang-.18)}
@@ -106,7 +120,7 @@ function applyVehIK(w){const si=M.seat,B=M.B;if(!si||!B.Hips||w<=0)return;bus.up
 /* ---------- হেঁটে চলা ---------- */
 function blocked(x,z){const r=.3;for(const p of[[0,0],[r,0],[-r,0],[0,r],[0,-r]])if(hit(x+p[0],z+p[1]))return true;
  for(const p of M.parked){const c=Math.cos(p.h),s=Math.sin(p.h),dx=x-p.x,dz=z-p.z,lx=dx*c+dz*s,lz=-dx*s+dz*c;if(Math.abs(lx)<p.cfg.hw+.2&&Math.abs(lz)<p.cfg.ol+.1)return true}return false}
-function nearVeh(){let b=null,bd=3.2;for(const p of M.parked){if(!(p.cfg.kind==='car'||p.cfg.kind==='cng'||p.cfg.kind==='bike'))continue;const c=Math.cos(p.h),s=Math.sin(p.h),dx=S.x-p.x,dz=S.z-p.z,lx=dx*c+dz*s,lz=-dx*s+dz*c,ex=Math.max(0,Math.abs(lx)-p.cfg.hw),ez=Math.max(0,Math.abs(lz)-p.cfg.ol),d=Math.hypot(ex,ez);if(d<bd){bd=d;b=p}}return b}
+function nearVeh(){let b=null,bd=3.2;for(const p of M.parked){if(!ENTK[p.cfg.kind])continue;const c=Math.cos(p.h),s=Math.sin(p.h),dx=S.x-p.x,dz=S.z-p.z,lx=dx*c+dz*s,lz=-dx*s+dz*c,ex=Math.max(0,Math.abs(lx)-p.cfg.hw),ez=Math.max(0,Math.abs(lz)-p.cfg.ol),d=Math.hypot(ex,ez);if(d<bd){bd=d;b=p}}return b}
 function footTick(dt){const L=inp.L?1:0,R=inp.R?1:0,fw=inp.G?1:0,bk=inp.V?1:0,run=inp.P?1:0;
  const ix=R-L,iy=fw-bk,has=(ix!==0||iy!==0),air=M.air,mv=Math.abs(M.speed);
  /* ক্যামেরার সাপেক্ষে ইচ্ছা-দিক: চরিত্র ধীরে সেদিকে ঘুরে হাঁটে (আগে তীর চাপলে সরাসরি ঘুরত, ▼ উল্টো হাঁটত) */
@@ -228,7 +242,7 @@ window.BPBUSTCAM=function(dt){if(prevH)prevH(dt);if(!M.ready)return;dt=Math.min(
   B.Spine.rotation.z+=bank*.6;B.Chest.rotation.z+=bank*.4;B.Hips.rotation.z+=bank*.25;B.Head.rotation.y-=Math.max(-.35,Math.min(.35,tr*.1));B.Neck.rotation.y-=Math.max(-.2,Math.min(.2,tr*.06));
   B.Spine.rotation.x+=sl*.1+Math.min(.04,sp*.01);B.Chest.rotation.x+=sl*.08;B.Head.rotation.x-=sl*.12}
  if((M.mode==='enter'||M.mode==='exit')&&M.tr&&M.B&&M.B.Spine&&M.tr.si.c==='car'){keepQ([M.B.Spine,M.B.Chest,M.B.Head]);const k=M.tr.k==='enter'?Math.max(0,(M.tr.t/M.tr.dur-.2)/.8):Math.min(1,M.tr.t/(M.tr.dur*.72)),d=Math.sin(Math.PI*Math.min(1,k));M.B.Spine.rotation.x+=d*.32;M.B.Chest.rotation.x+=d*.28;M.B.Head.rotation.x-=d*.22}
- if((M.mode==='veh'||M.mode==='enter'||M.mode==='exit')&&M.seat&&M.rig.visible)applyVehIK(M.mode==='veh'?1:(M.ikw||0));
+ if((M.mode==='veh'||M.mode==='enter'||M.mode==='exit')&&M.seat&&M.rig.visible)applyVehIK(M.mode==='veh'?1:(M.ikw||0),dt);
  if(M.mode==='foot'&&M.rig.parent!==sc)sc.add(M.rig);
  setBtn()};
 /* ---------- UI ও ইনপুট ---------- */

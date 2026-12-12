@@ -97,8 +97,9 @@ let best=null;for(let i=0;i<(front?150:50)&&P.length;i++){const p=P[Math.floor(M
 if(!best){if(typeof nrt==='function'){for(let i=0;i<60;i++){const a=rnd(0,6.283),r=rnd(mn,mx),x=S.x+Math.cos(a)*r,z=S.z+Math.sin(a)*r;let q=null;try{q=nrt(x,z)}catch(e){}if(q&&q[0]<q[3]/2-1&&!blocked(x,z)&&(!front||((x-S.x)*fx+(z-S.z)*fz)/r>.4))return{x,z,h:Math.atan2(S.x-x,-(S.z-z))}}}return null}let dx=S.x-best[0],dz=S.z-best[1];const dir=(best[2]*dx+best[3]*dz)>=0?1:-1;return{x:best[0],z:best[1],h:Math.atan2(best[2]*dir,-best[3]*dir),dx:best[2],dz:best[3],w:best[5]}}
 /* ---------- ইউনিট ---------- */
 function spawn(kind,front){if(kind==='heli'){if(W.heli)return;W.heli=mkHeli();W.heli.x=S.x+rnd(-60,60);W.heli.z=S.z+rnd(-60,60);toast('🚁 পুলিশ হেলিকপ্টার আকাশে!',2.4);return}
-const es=W.cc>16,sp=front&&kind!=='boat'&&!es?(spawnPt(45,95,false,true)||spawnPt(40,90,false)):spawnPt(kind==='boat'?110:(es?120:105),kind==='boat'?260:(es?220:190),kind==='boat');if(!sp||W.units.concat(W.rbu).some(o=>dist(o.x,o.z,sp.x,sp.z)<9))return;const m=mkUnit(kind);
-const u={kind,g:m.g,L:m.L,Wd:m.Wd,x:sp.x,z:sp.z,h:sp.h,v:0,stuck:0,dis:0,pref:Math.random()<.5?1:-1,hc:0,spin:0,top:0,kx:0,kz:0};m.g.position.set(u.x,0,u.z);m.g.rotation.y=-u.h;W.units.push(u)}
+let sp0=null;if((kind==='a'||kind==='b')&&window.BPPOL&&BPPOL.dispatch){try{sp0=BPPOL.dispatch(S.x,S.z,kind)}catch(e){}}
+const es=W.cc>16,sp=sp0||(front&&kind!=='boat'&&!es?(spawnPt(45,95,false,true)||spawnPt(40,90,false)):spawnPt(kind==='boat'?110:(es?120:105),kind==='boat'?260:(es?220:190),kind==='boat'));if(!sp||W.units.concat(W.rbu).some(o=>dist(o.x,o.z,sp.x,sp.z)<9))return;const m=mkUnit(kind);
+const u={kind,g:m.g,L:m.L,Wd:m.Wd,x:sp.x,z:sp.z,h:sp.h,v:0,stuck:0,dis:0,pref:Math.random()<.5?1:-1,hc:0,spin:0,top:0,kx:0,kz:0};m.g.position.set(u.x,0,u.z);m.g.rotation.y=-u.h;u.stn=sp0?sp0.stn:undefined;if(sp0&&W.lastStn!==sp0.stn){W.lastStn=sp0.stn;toast('🚓 '+sp0.bn+' থেকে পুলিশ আসছে!',2.4)}W.units.push(u)}
 function remove(u){kill(u.g);const i=W.units.indexOf(u);if(i>=0)W.units.splice(i,1)}
 function clearAll(){rbClear();for(const u of W.units.slice())remove(u);if(W.heli){kill(W.heli.g);kill(W.heli.beam);W.heli=null}}
 function antiStuck(dt){if(typeof inp==='undefined'||typeof VEH==='undefined')return;const go=inp.G||inp.V;if(go&&Math.abs(S.vf)<1.2)W.stk=(W.stk||0)+dt;else W.stk=Math.max(0,(W.stk||0)-dt*2);
@@ -129,7 +130,7 @@ const sgv=u.v>=0?1:-1;if(Math.abs(u.v)>.3&&blk(u,nx+Math.sin(u.h)*sgv*u.L*.5,nz-
 if(dp>560){u.gone=1;return}if(u.stuck>4&&dp>60){const sp=spawnPt(u.kind==='boat'?110:50,u.kind==='boat'?260:110,u.kind==='boat');if(sp&&!W.units.concat(W.rbu).some(o=>o!==u&&dist(o.x,o.z,sp.x,sp.z)<9)){u.x=sp.x;u.z=sp.z;u.h=sp.h;u.v=0;u.stuck=0}else u.stuck=0}
 u.g.position.set(u.x,u.kind==='boat'?Math.sin(performance.now()*.002+u.x)*.05:0,u.z);u.g.rotation.y=-u.h;u.g.rotation.z=u.dis>0?Math.sin(performance.now()*.02)*.08:0}
 const RES={a:.3,b:.4,c:.45,d:.55,e:.65,f:.72,g:.72,h:.75};
-function contact(u,dt){if(u.kind==='boat'||G.over)return;u.hc-=dt;const sh=Math.sin(S.h),ch=Math.cos(S.h),hw=(typeof PV!=='undefined'&&PV.hw)||.9,ol=(typeof PV!=='undefined'&&PV.ol)||2,k=u.L*.33,uf=[Math.sin(u.h),-Math.cos(u.h)],rn=u.Wd*.5;
+function contact(u,dt){if(u.kind==='boat'||G.over)return;u.hc-=dt;if(window.BPCHAR&&BPCHAR.mode!=='veh'){/* on foot: body is a small circle; no vehicle crash, no car damage */const r=.35+(u.Wd||1.8)*.5,L=(u.L||4)*.5,uf0=[Math.sin(u.h),-Math.cos(u.h)];for(const q of[-L*.6,0,L*.6]){const dx=S.x-(u.x+uf0[0]*q),dz=S.z-(u.z+uf0[1]*q),d=Math.hypot(dx,dz);if(d<r){const k=(r-d)/(d||1),qx=S.x+dx*k,qz=S.z+dz*k;if(!blocked(qx,qz)){S.x=qx;S.z=qz}}}return}const sh=Math.sin(S.h),ch=Math.cos(S.h),hw=(typeof PV!=='undefined'&&PV.hw)||.9,ol=(typeof PV!=='undefined'&&PV.ol)||2,k=u.L*.33,uf=[Math.sin(u.h),-Math.cos(u.h)],rn=u.Wd*.5;
 if(dist(u.x,u.z,S.x,S.z)>ol+u.L*.5+hw+rn+1)return;
 let best=null;for(const o of[-ol,-ol/2,0,ol/2,ol]){const px=S.x+sh*o,pz=S.z-ch*o;for(const q of[-k,0,k]){const dx=px-(u.x+uf[0]*q),dz=pz-(u.z+uf[1]*q),d=Math.hypot(dx,dz),pen=hw+.05+rn-d;if(pen>0&&(!best||pen>best.pen))best={pen,nx:dx/(d||1),nz:dz/(d||1)}}}
 if(!best)return;
@@ -161,16 +162,21 @@ if(c>4.5){const heavy=mv>12;v.cr={vx:r[1]*c*.55+ufx*u.v*.25,vz:r[2]*c*.55+ufz*u.
 if(!u.rb){u.v*=1-.25*Math.min(1,c/12);u.kx-=r[1]*c*.1*(1-sv);u.kz-=r[2]*c*.1*(1-sv)}
 const pd=dist(v.px,v.pz,S.x,S.z);if(pd<45&&typeof crashSnd==='function')crashSnd(Math.min(.8,c/12)*(1-pd/45))}}}
 /* ---------- রোডব্লক ও স্পাইক ---------- */
-function rbClear(){for(const u of W.rbu)kill(u.g);for(const q of W.rbs)kill(q.g);W.rbu=[];W.rbs=[];W.rbp=null}
-function roadblock(){const k=W.stars>=5?['f','g','h']:W.stars>=4?['d','d','e']:['c','c'],sp=spawnPt(120,210,false,true);if(!sp||!sp.w)return false;
+function rbClear(){for(const u of W.rbu)kill(u.g);for(const q of W.rbs)kill(q.g);if(W.rbb&&window.BPPOL)for(const b of W.rbb)BPPOL.barricadeDispose(b);W.rbb=[];W.rbu=[];W.rbs=[];W.rbp=null}
+function roadblock(){const k=W.stars>=5?['f','g','h']:W.stars>=4?['d','d','e']:W.stars>=3?['c','c']:['c'],sp=spawnPt(120,210,false,true);if(!sp||!sp.w)return false;
 const nx=-sp.dz,nz=sp.dx,c=k.length,gap=Math.min(5.2,(sp.w+3)/c);let made=0;
 for(let i=0;i<c;i++){const o=(i-(c-1)/2)*gap,x=sp.x+nx*o,z=sp.z+nz*o;if(blocked(x,z))continue;const m=mkUnit(k[i]),h=Math.atan2(-sp.dz,-sp.dx)+(i-(c-1)/2)*.12;
 const u={kind:k[i],g:m.g,L:m.L,Wd:m.Wd,x,z,h,v:0,stuck:0,dis:0,pref:1,hc:0,spin:0,top:0,kx:0,kz:0,rb:1};m.g.position.set(x,0,z);m.g.rotation.y=-h;W.rbu.push(u);made++}
 if(!made)return false;const sgn=((S.x-sp.x)*sp.dx+(S.z-sp.z)*sp.dz)>=0?1:-1;W.rbp={x:sp.x,z:sp.z,dx:sp.dx,dz:sp.dz,sgn};
+/* police barricades (police.js): a line across the road 4.4 m in front of the cars (player side), with a 3.8 m opening; each shows the name of the thana responsible for this spot */
+if(window.BPPOL){try{const fx=sgn*sp.dx,fz=sgn*sp.dz,th=Math.atan2(fx,fz),half=sp.w/2-.35,os=Math.random()<.5?-1:1,room=sp.w-.7-3.8,k0=Math.random()<.5?1:0;W.rbb=W.rbb||[];
+for(const fd of[4.4,5.8,3.4,7.2]){const bx=sp.x+fx*fd,bz=sp.z+fz*fd;let used=0,kk=0;
+while(kk<6){const kind=(kk+k0)%2?'spike':'panel',len=kind==='spike'?3.2:2.28;if(kk>0&&used+len>room+.01)break;const c=-os*half+os*(used+len/2),x=bx+nx*c,z=bz+nz*c;used+=len+.15;kk++;if(blocked(x,z))continue;W.rbb.push(BPPOL.barricade(kind,x,z,th,true))}
+if(W.rbb.length)break}}catch(e){}}
 if(W.stars>=4){const sx=sp.x+sp.dx*sgn*7,sz=sp.z+sp.dz*sgn*7,g=new THREE.Group(),w=sp.w+2,n=Math.floor(w/.6);const bs=new THREE.Mesh(geo(w,.05,1.1),mat(0x202225));bs.position.y=.03;g.add(bs);
 if(!WG.sk)WG.sk=new THREE.ConeGeometry(.09,.34,4);for(let i=0;i<n;i++)for(const zz of[-.3,.3]){const t=new THREE.Mesh(WG.sk,mat(0xc8ccd0));t.position.set((i-(n-1)/2)*.6,.2,zz);g.add(t)}
 g.position.set(sx,0,sz);g.rotation.y=Math.atan2(-nz,nx);g.userData.own=1;sc.add(g);W.rbs.push({g,x:sx,z:sz,dx:sp.dx,dz:sp.dz,nx,nz,w,hit:0})}
-toast(W.stars>=4?'🚧 সামনে পুলিশের রোডব্লক — রাস্তায় স্পাইক আছে!':'🚧 সামনে পুলিশের রোডব্লক!',3);return true}
+{const tn=window.BPPOL?' — '+BPPOL.nameBn(BPPOL.thanaAt(sp.x,sp.z)):'';toast(W.stars>=4?'🚧 সামনে পুলিশের রোডব্লক'+tn+' — রাস্তায় স্পাইক আছে!':'🚧 সামনে পুলিশের রোডব্লক'+tn+'!',3)}return true}
 function rbTick(dt){if(W.rbp){const p=W.rbp,d=dist(p.x,p.z,S.x,S.z),side=((S.x-p.x)*p.dx+(S.z-p.z)*p.dz)*p.sgn;if(d>400||side<-70||(W.stars===0&&d>45))rbClear()}
 for(const q of W.rbs){if(q.hit)continue;const ex=S.x-q.x,ez=S.z-q.z,a=ex*q.dx+ez*q.dz,b=ex*q.nx+ez*q.nz;if(Math.abs(a)<1.8&&Math.abs(b)<q.w/2+1){q.hit=1;W.flat=7;toast('🛞 স্পাইকে টায়ার ফেটে গেছে! গতি কমে গেছে',3);if(window.BPD){BPD.sparks(S.x,.3,S.z,18);BPD.hurt(.1)}shake&&shake(.5)}}
 if(W.flat>0){W.flat-=dt;const cap=TOP()*.38;if(Math.abs(S.vf)>cap)S.vf=Math.sign(S.vf)*cap}}
@@ -351,7 +357,7 @@ if((W.ped||W.cop)&&W.cc>14){const nr=nearest(),rate=nr<75?.5:(nr>130?5:2);W.dec+
 const tg=need(W.stars);W.spT-=dt;
 if(W.stars>0){W.nx-=dt;W.arr=Math.max(0,(W.arr||0)-dt);if(!W.arr&&W.cc<14&&nearestGround()>110)W.nx=Math.min(W.nx,1.2);if(tg.heli&&!W.heli)spawn('heli');
 if(W.nx<=0){let k=null;for(const q of UK)if(q!=='boat'&&W.units.filter(u=>u.kind===q).length<tg[q]){k=q;break}
-if(!k)W.nx=2;else{W.nx=SPI[W.stars]*(W.cc>16&&nearestGround()>110?1.5:1);W.alt=!W.alt;if(!(W.stars>=3&&W.alt&&!W.rbu.length&&roadblock()))spawn(k,Math.random()<.5)}}}
+if(!k)W.nx=2;else{W.nx=SPI[W.stars]*(W.cc>16&&nearestGround()>110?1.5:1);W.alt=!W.alt;if(!(W.stars>=1&&W.alt&&!W.rbu.length&&(W.stars>=3||Math.random()<.4)&&roadblock()))spawn(k,Math.random()<.5)}}}
 if(W.spT<=0){W.spT=1.1;if(tg.boat&&W.units.filter(u=>u.kind==='boat').length<tg.boat)spawn('boat');
 if(W.stars===0&&W.units.length){for(const u of W.units.slice())if(dist(u.x,u.z,S.x,S.z)>45)remove(u)}
 for(const k of UK){const l=W.units.filter(u=>u.kind===k);if(l.length>tg[k]){l.sort((a,b)=>dist(b.x,b.z,S.x,S.z)-dist(a.x,a.z,S.x,S.z));if(dist(l[0].x,l[0].z,S.x,S.z)>70)remove(l[0])}}
@@ -375,5 +381,5 @@ function cleanup(){W.mp=null;W.hz=null;W.hid=0;clearAll();W.flat=0;W.nx=0;W.arr=
 function after(name,fn){const o=window[name];if(typeof o!=='function')return;window[name]=function(){const r=o.apply(this,arguments);try{fn.apply(null,arguments)}catch(e){console.error('BPW',name,e)}return r}}
 function before(name,fn){const o=window[name];if(typeof o!=='function')return;window[name]=function(){try{fn.apply(null,arguments)}catch(e){console.error('BPW',name,e)}return o.apply(this,arguments)}}
 after('crime',function(a,m,k){window.BPHK=k||'prop';window.BPHK_t=performance.now();if(typeof FXL!=='undefined'){const t=hitTex(hk(window.BPHK));for(const f of FXL)if(f.t<.05&&f.s.material.map!==t){f.s.material.map=t;f.s.material.needsUpdate=true}}addHeat(k||'prop')});after('gameTick',tick);after('hud',hudTick);after('drawMini',mini);before('endTrip',cleanup);
-window.BPW={W,addHeat,spawn,tick,placeGar,starsOf,need,roadblock};
+window.BPW={W,addHeat,spawn,tick,placeGar,starsOf,need,roadblock,mkUnit};
 })();
