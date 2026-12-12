@@ -216,7 +216,7 @@ function ball(m,cx,cy,cz,rx,ry,rz,hex){const k=col(hex),p=IG.attributes.position
 function cone(m,cx,y0,cz,r,h,hex,n){const k=col(hex);n=n||8;for(let i=0;i<n;i++){const a0=i/n*6.2832,a1=(i+1)/n*6.2832;tri(m,[cx+Math.cos(a0)*r,y0,cz+Math.sin(a0)*r],[cx+Math.cos(a1)*r,y0,cz+Math.sin(a1)*r],[cx,y0+h,cz],k,[Math.cos((a0+a1)/2),.5,Math.sin((a0+a1)/2)])}}
 function cyl(m,cx,y0,cz,r,h,hex,n,top){const k=col(hex),kt=top?col(top):k;n=n||10;for(let i=0;i<n;i++){const a0=i/n*6.2832,a1=(i+1)/n*6.2832,am=(a0+a1)/2,A=[cx+Math.cos(a0)*r,0,cz+Math.sin(a0)*r],B=[cx+Math.cos(a1)*r,0,cz+Math.sin(a1)*r];
  quad(m,[A[0],y0,A[2]],[B[0],y0,B[2]],[B[0],y0+h,B[2]],[A[0],y0+h,A[2]],k,[Math.cos(am),0,Math.sin(am)]);tri(m,[cx,y0+h,cz],[A[0],y0+h,A[2]],[B[0],y0+h,B[2]],kt,[0,1,0])}}
-function tree(m,x,z,kind,sc_){const s=sc_||1;
+function tree(m,x,z,kind,sc_){if(window.KMODE)return;const s=sc_||1;
  if(kind===1){const h=(6.5+rn()*2.5)*s;box(m,x,0,z,.28*s,h,.28*s,'#7a6a52');for(let i=0;i<7;i++){const a=i/7*6.2832+rn()*.4,L=3.2*s,dx=Math.cos(a),dz=Math.sin(a),k=col(i%2?'#2f7d32':'#3a8f3c'),b=[x,h,z],t=[x+dx*L,h-1.1*s,z+dz*L],w=.55*s,p1=[x+dx*L*.5-dz*w,h+.35*s,z+dz*L*.5+dx*w],p2=[x+dx*L*.5+dz*w,h+.35*s,z+dz*L*.5-dx*w];
    tri(m,b,p1,t,k,[0,1,0]);tri(m,b,p1,t,k,[0,-1,0]);tri(m,b,p2,t,k,[0,1,0]);tri(m,b,p2,t,k,[0,-1,0])}}
  else{const h=(2.4+rn()*1.2)*s;box(m,x,0,z,.4*s,h,.4*s,'#6b5a45');const r=(2+rn()*.9)*s;ball(m,x,h+r*.6,z,r,r*.8,r,rn()<.5?'#3f8a3a':'#4a9a42');ball(m,x+r*.5,h+r*.3,z-r*.3,r*.7,r*.6,r*.7,'#357a33')}}

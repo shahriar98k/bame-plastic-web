@@ -42,3 +42,14 @@ How the two homes were shrunk: surface points were sampled, filled into a solid 
 | modern_residential_city_block__4_buildings.glb | 18 MB | Block of 4 modern apartment buildings with trees and cars, 66 x 21 x 47 m, 219k tris, 180 parts | models/kc-block-v1.glb (30k tris, vertex colours) | USED: 1 free landmark in the Project area (C-Block). A smooth-shell try looked melted, so it is rebuilt from the original parts |
 
 Both hotels keep their Bengali signboards (made in kcity.js with the game's own sign maker) and their old collision size. The old boxes are hidden, not deleted.
+
+## Batch 5: roads, lamps, trees (16 files, author Shahriar Kamal)
+
+| Supplied file | What it is | Game file | Status |
+|---|---|---|---|
+| dam_road.glb | Road kit on a huge curve (grass, road lines, corrugated metal rail, edge colour). Not a placeable piece | models/tex/dam_Metal_Corrugated_009_basecolor.jpg etc. | Used: guardrail texture along the dam road. Dam road itself = map road 116 |
+| spill.glb | Spillway dam with gates, powerhouse, road deck (29 x 13 x 12 m) | models/kc-spill-v1.glb (deck + parapet only, 0.5 MB) | Used: scaled 5.06, deck lies at road level over the spillway; gates and powerhouse are below the flat ground and dropped |
+| american_road.glb | Road kit: asphalt with yellow double line and white edges, sidewalk concrete | models/tex/am_RoadLines.jpg, asphalt.jpg, am_Sidewalk01.jpg | Used: textured roads (width 6 m and up), junction patches |
+| road_hd.glb | Road marking atlas (crosswalks, arrows, junction boxes) | none yet | Not used yet: crosswalk marks planned |
+| lamp_post_game_ready_asset, lamp_post__1_, low_poly_lamp_post, lamp_post (4 files) | 4 street lamps (hanging lantern, double ornate, classic, modern with signs) | models/kc-lamp1..4-v1.glb (scaled to 6 m) | Used: both maps |
+| mango_tree, realistic_tree_models_for_games, jungle_tree, pine_tree, tree_gn, tree_animate, low_poly_big_old_tree, maple_tree (8 files) | 8 trees, 5k to 130k tris | models/kc-tree1..8-v1.glb (about 650 tris each, solid shape, vertex colours recoloured to green) | Used: Kaptai only. tree_animate (3 bushes) used as bushes. Autumn orange and dark leaf colours were changed to green on purpose |

@@ -20,7 +20,7 @@ function part(b,cx,cz,ry,lx,ly,lz,sx,sy,sz,geo,col){const cr=Math.cos(ry),sr=Mat
 function okBox(cx,cz,w,d,ry){const cr=Math.cos(ry),sr=Math.sin(ry),pts=[[0,0],[w/2,d/2],[-w/2,d/2],[w/2,-d/2],[-w/2,-d/2],[w/2,0],[-w/2,0],[0,d/2],[0,-d/2]],rad=Math.max(w,d)/2;
 for(const q of pts){const x=cx+q[0]*cr+q[1]*sr,z=cz-q[0]*sr+q[1]*cr;if(hit(x,z)||water(x,z))return false}return roadClear(cx,cz)>rad+1.5}
 function reg(cx,cz,w,d,ry){const cr=Math.cos(ry),sr=Math.sin(ry),c=[[-w/2,-d/2],[w/2,-d/2],[w/2,d/2],[-w/2,d/2]].map(q=>[cx+q[0]*cr+q[1]*sr,cz-q[0]*sr+q[1]*cr]),xs=c.map(q=>q[0]),zs=c.map(q=>q[1]);XBB.push({p:c.flat(),x0:Math.min(...xs),x1:Math.max(...xs),z0:Math.min(...zs),z1:Math.max(...zs)})}
-function treeAt(b,mesh,x,z){if(hit(x,z)||water(x,z)||roadClear(x,z)<3)return false;const s=rr(.9,1.3),a=b.add(CYL,x,1.3*s,z,0,.4*s,2.6*s,.4*s,'#6d4c2a'),c=b.add(ICO,x,3.5*s,z,rn()*6,3.2*s,3*s,3.2*s,pk(['#2e7d32','#388e3c','#558b2f','#1b5e20']));
+function treeAt(b,mesh,x,z){if(window.KMODE)return false;if(hit(x,z)||water(x,z)||roadClear(x,z)<3)return false;const s=rr(.9,1.3),a=b.add(CYL,x,1.3*s,z,0,.4*s,2.6*s,.4*s,'#6d4c2a'),c=b.add(ICO,x,3.5*s,z,rn()*6,3.2*s,3*s,3.2*s,pk(['#2e7d32','#388e3c','#558b2f','#1b5e20']));
 const o=[x,z,.55,a[0],c[1],'tree'];mesh.push(o);return true}
 /* বাড়ি/দোকান: একটাই ব্লক */
 function house(b,cx,cz,ry,w,d,h,shop,front){const wall=pk(WALL);part(b,cx,cz,ry,0,h/2,0,w,h,d,BOX,wall);part(b,cx,cz,ry,0,h+.12,0,w+.5,.26,d+.5,BOX,pk(ROOF));

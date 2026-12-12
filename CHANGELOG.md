@@ -21,6 +21,9 @@
 - Hotels: Kamal Boarding (KB.glb) and Hotel Al Rayhan (Al_rayhan.glb) replace the hand-built boxes (boxes hidden, collision kept, signs re-made). game1.js: 2 hook lines.
 - Modern residential block placed in the Project area (C-Block) as a free landmark.
 - sw.js bp-v101.
+- Roads (kroads.js + kstreet.js): near-miss road ends joined and given shared junction points (26 joined, 109 snapped); roads 6 m and wider drawn with american_road lines; junction patches; game's own dashed lines off in Kaptai; dam-road guardrails; spillway deck (spill.glb).
+- Lamps: 4 designs along streets on both maps (not on roads, not in buildings). Trees: 8 new trees, Kaptai only, about 31,000; old tree systems turned off in Kaptai (game1.js x4, kfill.js, mosques.js, schools.js).
+- sw.js bp-v105.
 - Rollback: delete the two script tags in index.html. Or set ZONES to [] in kcity_cfg.js. Old boxes come back.
 # CHANGELOG (newest first)
 

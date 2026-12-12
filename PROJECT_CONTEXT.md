@@ -52,3 +52,5 @@ char.js (playable human, `window.BPCHAR`; 'man' and 'monk') | wanted.js damage.j
 - `schools.js` places 3 Kaptai + 44 Dhaka schools at runtime (same pattern as `mosques.js`): lazy-loaded models `models/school-*-v1.glb` with LOD, courtyard mesh, colliders in `XBB`, plot reserved in `OCC`.
 - Positions and names: `SCHOOL_PLACEMENT_REPORT.md`. Console: `BPSCH.list()`. Models: 4 designs (pdb, art, campus, amer).
 - Dhaka school names are generic (area + school), not real names.
+- Global name KST is taken by the game; our street module uses window.KSTREET. KROADS.fix(D) runs before the road mesh (game1.js). Debug: localStorage bp_nokst=1 turns kstreet off.
+- Trees: never on roads (edge distance > 4.2 m), Kaptai only. Shahriar wants a lot of trees (greenery). Old ball-on-stick trees and palms are off.

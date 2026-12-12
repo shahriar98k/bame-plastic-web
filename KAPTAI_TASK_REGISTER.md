@@ -35,4 +35,9 @@ Before you edit a file, add a line here. Status: proposed, assigned, ongoing, do
 | Android test | - | - | skipped (Shahriar: not needed now) |
 | Hand-built boxes still left (Log Gate boards etc.) | - | game1.js | proposed |
 | Modern residential block in the Project area (C-Block) | 1 | kcity_cfg.js FREE | done |
-| Roads: improve | - | - | not done: no road model supplied; options listed in report |
+| Roads: join gaps, junctions, textured lines | 1 | kroads.js, kstreet.js, game1.js (2 hooks) | done (26 gaps joined, 109 ends snapped, 135 junction patches) |
+| Dam road, guardrail, spillway deck | 1 | kstreet.js | done |
+| 4 lamp designs, both maps | 1 | kstreet.js | done (Kaptai 1,055, Dhaka 443+) |
+| 8 trees, Kaptai only; old trees removed | 1 | kstreet.js, game1.js, kfill.js, mosques.js, schools.js | done (about 31,000 trees) |
+| Crosswalks from road_hd atlas | - | - | proposed |
+| Android / phone speed test | - | - | not done |
