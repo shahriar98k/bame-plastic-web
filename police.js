@@ -88,7 +88,8 @@ function furniture(s){const g=new THREE.Group(),F=mk(),L=mk(),WH=1.9,T=.45,WW=s.
  const wall='#e9e4d6',cap='#8f8a7b',blue='#0b3a82';
  quad(F,[-WW,.06,-WD],[WW,.06,-WD],[WW,.06,WD],[-WW,.06,WD],col('#a9a69d'),[0,1,0]);
  // parking bays (right side of the forecourt) with white lines
- const bx0=WW-17,bz0=s.bd+1.5,bays=Math.max(2,Math.min(6,Math.floor((WD-bz0-1)/6.2)));
+ const bx0=Math.max(WW-17,4.4),bz0=s.bd+1.5,bays=Math.max(2,Math.min(6,Math.floor((WD-bz0-1)/6.2)));
+ s.bay=WD-bz0>8?{x0:bx0,z0:bz0,n:bays}:null;
  if(WD-bz0>8){for(let i=0;i<=bays;i++)quad(F,[bx0+i*2.6-.07,.075,bz0],[bx0+i*2.6+.07,.075,bz0],[bx0+i*2.6+.07,.075,bz0+5],[bx0+i*2.6-.07,.075,bz0+5],col('#f3f3f3'),[0,1,0]);}
  // entrance path + driveway to the road
  quad(F,[-3.4,.085,WD],[3.4,.085,WD],[3.4,.085,s.bd],[-3.4,.085,s.bd],col('#cfc9b8'),[0,1,0]);
@@ -123,8 +124,17 @@ function addStation(s){const md=MD[s.model];s.hw=md.hw;s.hd=md.hd;{const gx=s.x+
 function attachModel(i){const s=i.s,md=MD[s.model];loadModel(md.f,o=>{if(!o||i.m)return;const w=placed(md.f,md.s);w.position.z=s.by;i.g.add(w);i.m=w;i.g.updateMatrixWorld(true);w.traverse(q=>{q.matrixAutoUpdate=false});
  if(!i.bars){i.bars=[];const WD=s.hd-.6;/* a stored panel barricade and a spike barricade inside the gate */
   const mkb=(kind,lx,lz,rot)=>{const p=wpt(s,lx,lz);const b=barricade(kind,p[0],p[1],s.th+rot,false);i.bars.push(b)};mkb('panel',-6.2,WD-3.2,0);mkb('spike',6.4,WD-3.4,Math.PI/2*0)}})}
+/* ---------- station vehicles: level-1 (black pickup) and level-2 (blue pickup) units belong to a station ---------- */
+function parkMake(i){const s=i.s;if(i.pk||!s.bay||!(window.BPW&&BPW.mkUnit))return;i.pk=[];
+ [[0,'a'],[1,'b']].forEach(([n,k])=>{if(n>=s.bay.n)return;const u=BPW.mkUnit(k),pt=wpt(s,s.bay.x0+(n+.5)*2.6,s.bay.z0+2.5);u.g.position.set(pt[0],0,pt[1]);u.g.rotation.y=s.th+Math.PI;u.g.userData.stn=s.id;
+  const o=xbb(pt[0],pt[1],s.th,u.Wd*.5,u.L*.5);o.pk=1;i.pk.push({k,g:u.g,col:o})});hgDirty()}
+function parkKill(i){if(!i.pk)return;for(const c of i.pk){sc.remove(c.g);const x=XBB.indexOf(c.col);if(x>=0)XBB.splice(x,1)}i.pk=null;hgDirty()}
+/* a level-1/2 response unit starts inside the gate of a station 90-520 m from the player and drives out; its parked twin disappears for 2 minutes */
+function dispatch(px,pz,kind){const c=[];for(const i of INST){const d=Math.hypot(px-i.s.x,pz-i.s.z);if(d>=90&&d<=520)c.push([d,i])}if(!c.length)return null;c.sort((a,b)=>a[0]-b[0]);
+ const i=c[Math.floor(Math.random()*Math.min(2,c.length))][1],s=i.s,p=wpt(s,0,s.hd-.6-5);i.until=performance.now()+120000;i.out=kind;
+ return{x:p[0],z:p[1],h:Math.atan2(Math.sin(s.th),-Math.cos(s.th)),stn:s.id,en:nameEn(s.t),bn:nameBn(s.t)}}
 const R=KM?{f:520,ld:900}:{f:420,ld:760};
-function tick(){const px=S.x,pz=S.z;for(const i of INST){const s=i.s,d=Math.hypot(px-s.x,pz-s.z);i.fg.visible=d<R.f;if(i.m)i.m.visible=d<R.f*1.4;if(d<R.ld&&!i.m)attachModel(i);if(i.bars)for(const b of i.bars)b.g.visible=d<R.f*.6}}
+function tick(){const px=S.x,pz=S.z;for(const i of INST){const s=i.s,d=Math.hypot(px-s.x,pz-s.z);i.fg.visible=d<R.f;if(i.m)i.m.visible=d<R.f*1.4;if(d<R.ld&&!i.m)attachModel(i);if(i.bars)for(const b of i.bars)b.g.visible=d<R.f*.6;if(d<260&&!i.pk)parkMake(i);else if(d>340&&i.pk)parkKill(i);if(i.pk){const now=performance.now();for(const c of i.pk)c.g.visible=!(i.until>now&&i.out===c.k)}}}
 /* ---------- start ---------- */
 loadModel(BM.panel.f,()=>{});loadModel(BM.spike.f,()=>{});
 const want=(KM?ST_K:ST_D).map(r=>{const t=KM?KAP:JUR.find(j=>j[0]===r[0]);const T=KM?KAP:{id:t[0],en:t[1],bn:t[2]};return{id:r[0],model:r[1],x:r[2],z:r[3],th:r[4],off:r[5],t:T}});
@@ -135,7 +145,7 @@ function addReady(){const rest=[];for(const s of pend){if(!KM){const q=nrt(s.x+M
 addReady();const pt=setInterval(()=>{tries++;addReady();if(!pend.length||tries>90){clearInterval(pt);if(pend.length)dbg.log.push('no road, not added: '+pend.map(p=>p.id).join(','))}},2000);
 hgDirty();tick();setInterval(tick,300);
 function nearestStation(x,z){let b=1e18,r=null;for(const i of INST){const d=(x-i.s.x)**2+(z-i.s.z)**2;if(d<b){b=d;r=i.s}}return r}
-window.BPPOL={KAP,JUR,MD,BM,dbg,ld:LD,inst:INST,bars:BAR,thanaAt,nameEn,nameBn,barricade,barricadeSet,barricadeDispose,relabel,nearestStation,
+window.BPPOL={KAP,JUR,MD,BM,dbg,ld:LD,inst:INST,bars:BAR,thanaAt,nameEn,nameBn,barricade,barricadeSet,dispatch,barricadeDispose,relabel,nearestStation,
  stationOf:id=>INST.find(i=>i.s.id===id)||null,
  list:()=>INST.map(i=>({id:i.s.id,name:nameEn(i.s.t),model:i.s.model,x:+i.s.x.toFixed(1),z:+i.s.z.toFixed(1),rotY:+i.s.th.toFixed(4),scale:MD[i.s.model].s,offset:i.s.off})),
  ready:()=>LD[BM.panel.f]&&LD[BM.panel.f].st===2&&LD[BM.spike.f]&&LD[BM.spike.f].st===2};

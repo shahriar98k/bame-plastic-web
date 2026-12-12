@@ -24,7 +24,23 @@ Roadblock barricades are created at runtime on the road chosen by the wanted sys
 (*counts in the Dhaka run were cumulative, the run did not clear between levels.)
 Also tested: barricade moved from Motijheel to Mirpur changes its name to Mirpur Model; collider added and removed on dispose.
 
+## Collision and AI tests (headless Chromium, software GL; game `step()`/`BPW.tick()` stepped manually; Dhaka straight road 14 m wide near (-1800,-2100))
+| Test | Control (no barricade) | With barricades |
+|---|---|---|
+| Player car (bus, throttle held) vs closed wall of 8 panels at 24 m | drove 200 m, 17.8 m/s | **stopped at 20.3 m, speed 0**, centre never inside a collider |
+| Same, wall with a 3.8 m opening, car in the opening lane | 200+ m | **passed through at 17.8 m/s** (208 m) |
+| Police unit (kind c, chasing a stationary player 70 m beyond) vs closed wall at 22 m | reached 50 m | **stopped at 17-19.5 m, tried to reverse/steer, never crossed, centre never inside a collider (45 s sim)** |
+| Police unit vs wall with 3.8 m opening | - | **steered through the opening** (49 m) |
+| Pedestrians | - | `PED.blocked(x,z)` (the function pedestrians use for every step, spawn and path check) is true on the barricade collider and false outside / after dispose. **Pedestrians were not run walking into a barricade; this is the same `hit()` check, not a walking simulation.** |
+
+## Station vehicles (levels 1 and 2)
+- Every station with a parking bay shows two parked unit models (level-1 black pickup `a`, level-2 blue pickup `b`), built only within 260 m of the player (removed beyond 340 m), solid (`XBB`, `pk:1`).
+- `spawn()` for kind `a` (1 star) and `b` (2 stars) calls `BPPOL.dispatch()`: if a station is 90-520 m from the player, the unit starts 5 m inside that station's gate, facing out, and the parked twin of that kind disappears for 2 minutes; otherwise the old random road spawn is used. Toast: "<thana> থানা থেকে পুলিশ আসছে!".
+- Tested: Dhanmondi (Dhaka) unit started 13 m from the station centre (the gate), drove out and reached a player 230 m away in ~15 s of sim time; the parked level-2 pickup was hidden after a level-2 dispatch while level-1 stayed. Kaptai Thana: parked a+b present, unit dispatched from the gate and left the compound (71 m in 10 s).
+- Level 3+ units (sedan, patrol, armoured) and the roadblock cars still spawn as before; they are not tied to stations.
+
 ## Known issues / not tested
-- Occasionally a roadblock on an awkward road spawns with cars/spikes but no barricades (all segments `blocked`). Seen once on Kaptai before adding the fallback offsets.
-- Not tested: a driven car physically stopping at a barricade, police AI routing around them, pedestrians.
-- Police vehicles are not tied to stations (only `BPPOL.nearestStation()` exists).
+- Occasionally a roadblock on an awkward road spawns with cars/spikes but no barricades (all segments `blocked`).
+- A closed full-width barricade wall is a dead end for police units (they stop and keep retrying). Real roadblocks keep the 3.8 m opening.
+- Not tested: pedestrians actually walking into a barricade, traffic (civilian) vehicles at a barricade, driving at an angle/high speed through the opening, mobile.
+- Sandbox harness caveat: units are removed when the wanted level decays, so tests pinned `W.stars`.

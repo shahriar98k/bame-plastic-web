@@ -3,6 +3,8 @@
 ## Police stations, thana jurisdiction, barricades (not yet pushed when written)
 - New: police.js, 5 models/police-*.glb, POLICE_*.md reports. Changed: wanted.js (barricades, roadblock from 1 star, thana in toast), index.html (script tag), sw.js (cache bp-v107 + files).
 - Dhaka: 39 thana stations; Kaptai: Kaptai Thana only. Jurisdiction = nearest of 50 DMP thana centres (approximate).
+- Station vehicles: parked level-1/2 pickups at each station; level-1/2 response units are dispatched from the nearest station gate (90-520 m from the player). Parking bays moved clear of the entrance path.
+- Tested: car stops at barricade wall, passes through the opening, police unit blocked by wall / passes the opening, ped collision function, dispatch on both maps.
 - Known: thana lat/lon from memory (approximate); no building for Airport, Dakshin Khan, Khilkhet, Uttar Khan, Vatara, Cantonment, Kafrul; occasional roadblock without barricades; physical car collision, police AI around barricades, police-vehicle/station link untested; desktop headless only.
 
 ## Kaptai transformation, pilot (branch feature/kaptai-account-1, local only)

@@ -74,3 +74,4 @@ char.js (playable human, `window.BPCHAR`; 'man' and 'monk') | wanted.js damage.j
 - `wanted.js roadblock()`: barricades in front of cars, roadblock from 1 star. Details in POLICE_BARRICADE_REPORT.md. game1.js untouched.
 - Data/limits: see POLICE_JURISDICTION_REPORT.md (approximate, Voronoi), POLICE_STATION_PLACEMENT_REPORT.md.
 - Debug: `BPPOL.dbg.log`, `BPPOL.ld` (GLB load state), `BPPOL.inst`, `BPPOL.bars`.
+- Station vehicles: `BPPOL.dispatch(px,pz,kind)` (called from `wanted.js spawn()` for kinds a/b) and parked pickups per station (`BPW.mkUnit` is exported for this). Details in POLICE_BARRICADE_REPORT.md.
